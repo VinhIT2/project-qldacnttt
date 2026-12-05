@@ -4,7 +4,7 @@
 - **Học phần:** Quản Lý Dự Án Công Nghệ Thông Tin (QLDACNTT)
 - **Đề tài NCKH:** *Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu*
 - **Phiên bản mục tiêu:** `v1.0` (Hệ thống nghiên cứu & thực nghiệm cốt lõi)
-- **Người phụ trách tài liệu:** Thành viên 3
+- **Người phụ trách tài liệu:** Nguyễn Hữu Luân
 - **Tài liệu liên kết:**
   - [`01_tong_quan_va_muc_tieu.md`](./01_tong_quan_va_muc_tieu.md)
   - [`03_wbs_phan_ra_cong_viec.md`](./03_wbs_phan_ra_cong_viec.md)
