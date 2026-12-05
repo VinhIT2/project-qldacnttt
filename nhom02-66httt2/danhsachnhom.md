@@ -2,10 +2,10 @@
 
 ## 1. Thông Tin Chung
 
-- **Tên nhóm:** [Điền tên nhóm theo định dạng: `nhom02-66htt2`]
-- **Tên lớp học phần:** [Điền mã hoặc tên lớp học phần Quản Lý Dự Án CNTT]
-- **Tên đề tài / dự án:** [Điền tên đề tài đồ án / dự án CNTT]
-- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
+- **Tên nhóm:** nhom02-66htt2
+- **Tên lớp học phần:** 66HTT2
+- **Tên đề tài / dự án:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu
+- **Giảng viên hướng dẫn:** TS.Đỗ Oanh Cường
 
 ---
 
@@ -16,7 +16,8 @@
 | 1 | [Bùi Quang Vinh] | [2451160852] | [66HTTT2] | Nhóm trưởng | chưa phân | 0% | vinhbuidz2k6@gmail.com |
 | 2 | [Nguyễn Huy Hoàng] | [2451160781] | [66HTTT2] | Thành viên | chưa phân | 0% | Hoangbknk241@gmail.com |
 | 3 | [Nguyễn Hữu Luân] | [2451160808] | [66HTTT2] | Thành viên | chưa phân | 0% | nguyenluan03042006@gmail.com |
-| 4 | [Hà Thị My] | [2451160812] | [66HTTT2] | Thành viên | chưa phân | 0% | nguyenluan03042006@gmail.com |
+| 4 | [Hà Thị My] | [2451160812] | [66HTTT2] | Thành viên | chưa phân | 0% | hamy14122006@gmail.com |
+| 5 | [Trần Đức Lập] | [2451160812] | [66HTTT2] | Thành viên | chưa phân | 0% | @gmail.com |
 
 ---
 
@@ -25,7 +26,7 @@
 Toàn bộ hồ sơ quản lý dự án và mã nguồn (nếu có) phải được đặt trong thư mục nhóm theo cấu trúc khuyến nghị:
 
 ```text
-nhom02-<66httt2/
+nhom02-66httt2/
 ├── danhsachnhom.md              # Tệp tin thông tin nhóm này
 ├── README.md                    # (Tùy chọn) Tổng quan dự án và hướng dẫn xem tài liệu/chạy demo
 ├── docs/                        # Hồ sơ quản lý dự án và báo cáo đồ án
