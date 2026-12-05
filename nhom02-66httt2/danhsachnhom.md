@@ -17,7 +17,7 @@
 | 2 | [Nguyễn Huy Hoàng] | [2451160781] | [66HTTT2] | Thành viên | chưa phân | 0% | Hoangbknk241@gmail.com |
 | 3 | [Nguyễn Hữu Luân] | [2451160808] | [66HTTT2] | Thành viên | chưa phân | 0% | nguyenluan03042006@gmail.com |
 | 4 | [Hà Thị My] | [2451160812] | [66HTTT2] | Thành viên | chưa phân | 0% | hamy14122006@gmail.com |
-| 5 | [Trần Đức Lập] | [2251172404] | [64KTPM2] | Thành viên | chưa phân | 0% | lapdz1969@gmail.com.com |
+| 5 | [Trần Đức Lập] | [2251172404] | [64KTPM2] | Thành viên | chưa phân | 0% | lapdz1969@gmail.com |
 
 ---
 
