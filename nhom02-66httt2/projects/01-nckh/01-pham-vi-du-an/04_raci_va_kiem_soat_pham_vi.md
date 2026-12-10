@@ -1,6 +1,6 @@
 # 04. Ma Trận RACI Và Cơ Chế Kiểm Soát Phạm Vi (RACI & Scope Control)
 
-- **Tên đề tài NCKH:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (`v1.0`)
+- **Tên đề tài:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (`v1.0`)
 - **Nhóm thực hiện:** Nhóm 02 — Lớp `66HTTT2` (`Vinh, Hoàng, Luân, My, Lập`)
 - **Người phụ trách tài liệu:** Trần Đức Lập
 - **Tài liệu liên kết:**
@@ -12,100 +12,86 @@
 
 ---
 
-## 1. Mục tiêu tài liệu & Quy ước vai trò RACI
+## 1. Mục Tiêu Tài Liệu & Quy Ước Vai Trò RACI
 
-Tài liệu này xác lập phân công trách nhiệm minh bạch cho **05 thành viên Nhóm 02** trên toàn bộ **18 gói công việc WBS cấp 3 (`1.1.1` → `1.6.2`)** đã định nghĩa tại [`02_tuyen_bo_pham_vi.md`](./02_tuyen_bo_pham_vi.md) và [`03_wbs_phan_ra_cong_viec.md`](./03_wbs_phan_ra_cong_viec.md), đồng thời quy định cơ chế vận hành kiểm soát phạm vi trong quá trình thực hiện đề tài `v1.0`.
+Tài liệu này phân công trách nhiệm minh bạch cho **05 thành viên Nhóm 02** trên toàn bộ **18 gói công việc WBS cấp 3 (`1.1.1` → `1.6.2`)** đã định nghĩa tại [`03_wbs_phan_ra_cong_viec.md`](./03_wbs_phan_ra_cong_viec.md), đồng thời thiết lập cơ chế kiểm soát phạm vi bám sát bảng **MoSCoW** của dự án.
 
 ### 1.1. Quy ước ký hiệu RACI
 | Ký hiệu | Vai trò | Ý nghĩa & Quy tắc áp dụng |
 | :---: | :--- | :--- |
-| **R** | **Responsible** *(Thực hiện)* | Người trực tiếp triển khai công việc (soạn tài liệu, chuẩn bị dữ liệu, viết code, chạy thực nghiệm). Mỗi gói công việc có **ít nhất 01 `R`**. |
-| **A** | **Accountable** *(Chịu trách nhiệm cuối cùng)* | Người kiểm tra chất lượng đầu ra, nghiệm thu và chịu trách nhiệm cuối cùng cho gói việc. Mỗi gói công việc chỉ có **duy nhất 01 `A`**. |
-| **A/R** | **Accountable & Responsible** | Cá nhân vừa trực tiếp thực hiện chính, vừa chịu trách nhiệm phê duyệt/chốt đầu ra cuối cùng của gói việc đó. |
-| **C** | **Consulted** *(Tham vấn)* | Người được hỏi ý kiến chuyên môn hoặc phối hợp kiểm tra giao diện kỹ thuật trước khi hoàn thiện đầu ra (trao đổi 2 chiều). |
-| **I** | **Informed** *(Được thông báo)* | Người được cập nhật tiến độ và kết quả sau khi gói việc hoàn thành hoặc có thay đổi (thông tin 1 chiều). |
+| **R** | **Responsible** *(Thực hiện)* | Người trực tiếp triển khai công việc. Mỗi gói công việc có **ít nhất 01 `R`**. |
+| **A** | **Accountable** *(Chịu trách nhiệm cuối)* | Người kiểm tra, nghiệm thu và chịu trách nhiệm cuối cùng. Mỗi gói công việc chỉ có **duy nhất 01 `A`**. |
+| **A/R** | **Accountable & Responsible** | Cá nhân vừa trực tiếp thực hiện chính, vừa chịu trách nhiệm phê duyệt đầu ra của gói việc đó. |
+| **C** | **Consulted** *(Tham vấn)* | Người được trao đổi chuyên môn hoặc phối hợp kiểm tra giao diện dữ liệu/kỹ thuật trước khi chốt đầu ra. |
+| **I** | **Informed** *(Được thông báo)* | Người được cập nhật tiến độ và kết quả sau khi gói việc hoàn thành hoặc có thay đổi. |
 
 ### 1.2. Danh sách thành viên tham gia ma trận
-1. **Vinh** — Bùi Quang Vinh *(Nhóm trưởng)*
-2. **Hoàng** — Nguyễn Huy Hoàng *(Thành viên)*
-3. **Luân** — Nguyễn Hữu Luân *(Thành viên)*
-4. **My** — Hà Thị My *(Thành viên)*
-5. **Lập** — Trần Đức Lập *(Thành viên)*
+1. **Vinh** — Bùi Quang Vinh *(PM / Nhóm trưởng)*
+2. **Hoàng** — Nguyễn Huy Hoàng *(Hạ tầng / Frontend)*
+3. **Luân** — Nguyễn Hữu Luân *(BA / Data & Đánh giá)*
+4. **My** — Hà Thị My *(AI SFT & Theo dõi tiến độ)*
+5. **Lập** — Trần Đức Lập *(Backend / QA SymPy)*
 
 ---
 
-## 2. Ma trận RACI theo gói công việc WBS (`1.1.1` → `1.6.2`)
+## 2. Ma Trận RACI Theo Gói Công Việc WBS (`1.1.1` → `1.6.2`)
 
-> **Lưu ý đồng bộ:** Ma trận dưới đây ánh xạ trực tiếp theo **18 gói WBS cấp 3** và **18 sản phẩm bàn giao (`DEL-01` → `DEL-18`)** trong `02_tuyen_bo_pham_vi.md`. Mọi điều chỉnh phân công nhân sự hoặc thêm/bớt gói WBS phát sinh trong các tuần sau sẽ được cập nhật thông qua quy trình Change Request tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md).
-
-| Mã WBS | Tên gói công việc (Work Package) | DEL / REQ liên quan | Mức MoSCoW | Vinh | Hoàng | Luân | My | Lập |
+| Mã WBS | Tên gói công việc (Work Package) | DEL / Mã MoSCoW | Mức MoSCoW | Vinh | Hoàng | Luân | My | Lập |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`1.1.1`** | Phân tích phạm vi, tổng quan mục tiêu & tuyên bố phạm vi (`01`, `02`, `moscow`) | `DEL-01` | Bắt buộc | **A** | C | **R** | **R** | C |
-| **`1.1.2`** | Xây dựng WBS, Ma trận RACI, Quy trình kiểm soát thay đổi & Danh sách nhóm (`03`, `04`, `05`) | `DEL-02` | Bắt buộc | **A/R** | C | C | C | **R** |
-| **`1.1.3`** | Thiết lập kho Git nhóm (`nhom02-66httt2`) & Môi trường thực nghiệm GPU | `DEL-03` | Bắt buộc | **A** | **R** | I | C | C |
-| **`1.2.1`** | Thu thập, biên soạn & chuẩn hóa bộ dữ liệu Giải tích tiếng Việt LaTeX | `DEL-04` / `REQ-01` | **Must** | C | **R** | **A/R** | C | C |
-| **`1.2.2`** | Làm sạch, khử trùng lặp & chia tập `Train (SFT/RL) / Val / Test` | `DEL-05` / `REQ-02` | **Must** | **A** | C | **R** | I | I |
-| **`1.2.3`** | Xây dựng tập CoT mẫu tiếng Việt & Huấn luyện khởi động `Cold-start SFT` | `DEL-06` / `REQ-03` | **Must** | **A** | C | C | **R** | I |
-| **`1.3.1`** | Xây dựng bộ trích xuất `LaTeX → SymPy Parser` & từ khóa tiếng Việt | `DEL-07` / `REQ-04` | **Must** | I | C | C | I | **A/R** |
-| **`1.3.2`** | Xây dựng `Symbolic Verifier` (Timeout, fallback) & Bộ `pytest` Unit Test | `DEL-08` / `REQ-05` | **Must** | **A** | C | C | I | **R** |
-| **`1.3.3`** | Tích hợp cơ chế tự gọi SymPy trong sandbox (`TIR`) | `DEL-09` / `REQ-06` | **Should** | **A** | **R** | I | C | C |
-| **`1.4.1`** | Thiết kế & kiểm thử bộ hàm phần thưởng (`Format + Symbolic Accuracy`) | `DEL-10` / `REQ-07` | **Must** | C | I | I | **A/R** | C |
-| **`1.4.2`** | Thiết lập & chạy pipeline huấn luyện RL `GRPO + LoRA/QLoRA` | `DEL-11` / `REQ-08` | **Must** | **A/R** | C | I | C | I |
-| **`1.4.3`** | Thử nghiệm mở rộng `Process Reward / Reward Shaping` | `DEL-12` / `REQ-09` | **Could** | **A** | C | I | **R** | C |
-| **`1.5.1`** | Xây dựng pipeline đánh giá tự động & Đối chứng 3 mốc (`Baseline → SFT → SFT+RL`) | `DEL-13` / `REQ-10` | **Must** | **A** | I | **R** | C | C |
-| **`1.5.2`** | Thực hiện `Ablation Study` & `Error Analysis` định tính chuỗi suy luận | `DEL-14` / `REQ-11` | **Should** | C | I | C | C | **A/R** |
-| **`1.5.3`** | Ghi nhận nhật ký huấn luyện (`reward curve`) & Bảng số liệu 5 chuyên đề | `DEL-15` / `REQ-12` | **Should** | **A** | I | C | **R** | I |
-| **`1.5.4`** | Xây dựng Demo Web (`Gradio/Streamlit`) & Tối ưu `Quantization/vLLM` | `DEL-16` / `REQ-13, 14` | **Should/Could** | I | **A/R** | I | I | C |
-| **`1.6.1`** | Tổng hợp Báo cáo NCKH & Bộ hồ sơ quản lý dự án QLDACNTT | `DEL-17` | Bắt buộc | **A/R** | **R** | **R** | **R** | **R** |
-| **`1.6.2`** | Chuẩn bị Slide bảo vệ, Kịch bản Demo & Biên bản nghiệm thu nội bộ | `DEL-18` | Bắt buộc | **A** | **R** | C | **R** | C |
+| **`1.1.1`** | Tôn chỉ dự án, Phân tích MoSCoW, Tổng quan & Tuyên bố phạm vi | `DEL-01` (`QL01`) | **Must** | **A** | C | **R** | **R** | C |
+| **`1.1.2`** | Lập WBS, Gantt/Milestones, RACI, Bảng rủi ro & Quy trình CR | `DEL-02` (`QL02–04`) | **Must** | **A/R** | C | C | C | **R** |
+| **`1.1.3`** | Thiết lập Git, kiến trúc 4 khối, lưu trữ checkpoint & GPU `16GB` | `DEL-03` (`HT01–02,04`) | **Must** | **A** | **R** | I | C | C |
+| **`1.2.1`** | Dữ liệu Giải tích tiếng Việt LaTeX & Chia tập sạch *(mở rộng `PV03`)* | `DEL-04` (`PV01–03,KT01–02`) | **Must** *(PV03: Should)* | C | **R** | **A/R** | C | C |
+| **`1.2.2`** | Huấn luyện khởi động Cold-start SFT (`1.5B–3B` QLoRA) | `DEL-05` (`CN01,CN03`) | **Must** | **A** | C | I | **R** | I |
+| **`1.2.3`** | Huấn luyện Học tăng cường GRPO với SymPy | `DEL-06` (`CN04`) | **Must** | **A/R** | I | C | C | I |
+| **`1.3.1`** | Xây dựng bộ chấm SymPy & cơ chế Timeout chống treo | `DEL-07` (`CN02,HT03`) | **Must** | I | C | C | I | **A/R** |
+| **`1.3.2`** | Kiểm thử bộ chấm SymPy trước khi chạy RL | `DEL-08` (`KT03`) | **Must** | **A** | C | I | I | **R** |
+| **`1.3.3`** | Nghiên cứu mở rộng TIR (Sandbox) & Chấm từng bước trung gian | `DEL-09` (`CN05–06,HT07`) | **Could** | **A** | C | I | **R** | C |
+| **`1.4.1`** | Giao diện Web Demo cơ bản: Nhập đề & Xem lời giải từng bước | `DEL-10` (`UI01–02`) | **Must** | I | **A/R** | C | I | C |
+| **`1.4.2`** | Hiển thị công thức KaTeX/MathJax & Báo đúng/sai SymPy | `DEL-11` (`UI03–04`) | **Should** | I | **A/R** | I | C | C |
+| **`1.4.3`** | Đóng gói Docker cho môi trường chạy Demo | `DEL-12` (`HT06`) | **Should** | **A** | **R** | I | I | C |
+| **`1.4.4`** | Tiện ích Demo: Bài mẫu, Lịch sử, Rate limit & Tăng tốc phản hồi | `DEL-13` (`UI05–07,HT08`) | **Could** | I | **A/R** | I | C | C |
+| **`1.5.1`** | Kiểm thử tích hợp toàn hệ thống (`Web ↔ Backend ↔ AI/SymPy`) | `DEL-14` (`KT04`) | **Must** | **A** | **R** | **R** | I | **R** |
+| **`1.5.2`** | Đánh giá đối chứng 3 mốc (`Gốc vs. SFT vs. RL + SymPy`) & KPI | `DEL-15` (`KT05`) | **Must** | **A** | I | **R** | C | C |
+| **`1.5.3`** | Nhật ký/Biểu đồ Reward curve, Phân tích lỗi & Đối chứng mở rộng | `DEL-16` (`HT05,KT06–07`) | **Should** *(KT07: Could)* | C | I | C | **R** | **A/R** |
+| **`1.6.1`** | Biên bản họp nhóm, theo dõi tiến độ & Hướng dẫn sử dụng Demo | `DEL-17` (`QL06–07`) | **Should / Could** | C | C | C | **A/R** | I |
+| **`1.6.2`** | Báo cáo tổng kết cuối kỳ, Slide bảo vệ & Hồ sơ nộp QLDA | `DEL-18` (`QL05`) | **Must** | **A/R** | **R** | **R** | **R** | **R** |
 
 ---
 
-## 3. Phân tích cân bằng tải công việc & Phối hợp liên module
+## 3. Thống Kê Phân Bổ Vai Trò & Phối Hợp Liên Khối
 
-### 3.1. Thống kê phân bổ vai trò trên 18 gói WBS
+### 3.1. Thống kê tải công việc trên 18 gói WBS
 | Thành viên | Số gói giữ `A` *(gồm `A/R`)* | Số gói trực tiếp `R` *(gồm `A/R`)* | Số gói tham vấn `C` | Số gói nhận tin `I` | Mảng trọng tâm phụ trách |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Vinh** *(NT)* | **13** | **3** | 3 | 2 | Điều phối chung, Quy trình CR (`05`), Pipeline `GRPO` (`1.4.2`), Báo cáo tổng kết |
-| **Hoàng** | **1** | **6** | 8 | 4 | Hạ tầng GPU (`1.1.3`), Dữ liệu (`1.2.1`), Sandbox `TIR` (`1.3.3`), Demo Web & tối ưu (`1.5.4`) |
-| **Luân** | **1** | **5** | 7 | 6 | Tuyên bố phạm vi (`02`), Chuẩn hóa & chia dữ liệu (`1.2.1`, `1.2.2`), Đánh giá 3 mốc (`1.5.1`) |
-| **My** | **1** | **7** | 7 | 4 | CoT & `Cold-start SFT` (`1.2.3`), Hàm phần thưởng (`1.4.1`, `1.4.3`), Log/Biểu đồ (`1.5.3`) |
-| **Lập** | **2** | **5** | 9 | 4 | Ma trận RACI & Kiểm soát phạm vi (`04`), Module `SymPy` & Unit Test (`1.3.1`, `1.3.2`), `Ablation & Error Analysis` (`1.5.2`) |
-| **Tổng cộng** | **18** *(1 `A`/gói)* | **26** | **34** | **20** | Bao phủ 100% đường găng kỹ thuật và hồ sơ QLDA |
+| **Vinh** *(PM)* | **11** | **3** | 3 | 4 | Điều phối chung, Gantt/Rủi ro/CR (`05`), Huấn luyện GRPO (`1.2.3`), Báo cáo tổng kết |
+| **Hoàng** | **3** | **8** | 7 | 3 | Hạ tầng Git/GPU (`1.1.3`), Web Demo, KaTeX, Docker & Tiện ích (`1.4.1`–`1.4.4`), Kiểm thử tích hợp |
+| **Luân** | **1** | **5** | 6 | 7 | Tuyên bố phạm vi (`02`), Dữ liệu & chia tập sạch (`1.2.1`), Đối chứng 3 mốc (`1.5.2`), Kiểm thử tích hợp |
+| **My** | **1** | **6** | 7 | 5 | WBS (`03`), Cold-start SFT (`1.2.2`), Reward curve (`1.5.3`), Biên bản họp & Hướng dẫn Demo (`1.6.1`) |
+| **Lập** | **2** | **6** | 9 | 3 | RACI (`04`), Bộ chấm SymPy + Timeout & Kiểm thử (`1.3.1`, `1.3.2`), Phân tích lỗi (`1.5.3`) |
+| **Tổng cộng** | **18** *(1 `A`/gói)* | **28** | **32** | **22** | Bao phủ 100% 4 khối kiến trúc & hồ sơ QLDA CNTT |
 
-### 3.2. Các điểm giao diện kỹ thuật cần tham vấn (`C`) chặt chẽ
-1. **Dữ liệu (`1.2.1`) ↔ Parser (`1.3.1`):** Người làm dữ liệu (`Luân`, `Hoàng`) phải tham vấn người làm `LaTeX → SymPy Parser` (`Lập`) để thống nhất chuẩn `\boxed{...}` và từ khóa kết luận tiếng Việt ngay từ đầu, tránh sai lệch khi bóc tách đáp án.
-2. **Cold-start SFT (`1.2.3`) ↔ Reward Function (`1.4.1`) ↔ Verifier (`1.3.2`):** `My` và `Lập` rà soát chéo đầu ra `<think>...</think>` và mã trả về của SymPy để đảm bảo tín hiệu thưởng không bị sụp đổ hoặc treo vòng lặp `GRPO` (`1.4.2`).
-3. **Evaluation (`1.5.1`) ↔ Error Analysis (`1.5.2`):** `Luân` xuất log lỗi tập `Test` cho `Lập` phân tích định tính theo 5 chuyên đề Giải tích.
+### 3.2. Các điểm phối hợp (`C`) trọng yếu
+1. **Dữ liệu (`1.2.1`) ↔ SymPy (`1.3.1`):** `Luân`, `Hoàng` thống nhất định dạng đề bài/đáp án LaTeX với `Lập` để bộ chấm SymPy bóc tách chính xác.
+2. **Web Demo (`1.4.1`) ↔ AI/SymPy (`1.2.3`, `1.3.1`):** `Hoàng` thống nhất cấu trúc JSON đầu vào/đầu ra với `Vinh`, `Lập` để phát triển Web Demo song song bằng dữ liệu Mock mà không phải chờ huấn luyện xong.
+3. **SFT (`1.2.2`) ↔ SymPy (`1.3.2`) ↔ GRPO (`1.2.3`):** `My`, `Lập`, `Vinh` rà soát chéo trước khi chạy RL trên GPU `16GB` để tránh lỗi format hoặc treo tiến trình.
 
 ---
 
-## 4. Cơ chế Kiểm soát Phạm vi Dự án (Scope Control)
+## 4. Cơ Chế Kiểm Soát Phạm Vi Dự Án (Scope Control)
 
-Để đảm bảo các sản phẩm bàn giao đi đúng **Đường cơ sở phạm vi (Scope Baseline)** và không trượt sang các hạng mục ngoài phạm vi, nhóm áp dụng **03 lớp kiểm soát** phối hợp trực tiếp với quy trình thay đổi tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md):
-
-### 4.1. Xác minh phạm vi qua 3 Cổng kiểm soát (Validate Scope — Stage Gates)
-Trước khi chuyển pha kỹ thuật, người giữ vai trò **`A`** của cổng tương ứng phải nghiệm thu đầy đủ tiêu chí tại Mục 3.2 của `02_tuyen_bo_pham_vi.md`:
-
-| Cổng kiểm soát | Điều kiện đầu vào bắt buộc (Gate Criteria) | Người thực hiện (`R`) | Người phê duyệt cổng (`A`) |
+### 4.1. Xác minh phạm vi qua 3 Cổng kiểm soát (Stage Gates)
+| Cổng kiểm soát | Điều kiện đầu vào bắt buộc | Người thực hiện (`R`) | Người phê duyệt (`A`) |
 | :--- | :--- | :---: | :---: |
-| **Cổng 1:** Trước khi chạy `Cold-start SFT` (`1.2.3`) | Nghiệm thu xong dữ liệu LaTeX (`1.2.1`) và báo cáo `0% data leakage` sau khi chia tập (`1.2.2`). | Luân, Hoàng | **Vinh** |
-| **Cổng 2:** Trước khi chạy `GRPO` (`1.4.2`) | Đạt **100% pass** bộ `pytest` Unit Test của `latex_parser` + `symbolic_verifier` (`1.3.1`, `1.3.2`) và có checkpoint `Cold-start SFT` (`1.2.3`) ổn định định dạng. | Lập, My | **Vinh** |
-| **Cổng 3:** Trước khi mở `Should/Could-Have` | Vòng lặp **Must-Have** (`1.2.1 → 1.5.1`) chạy thông suốt, không OOM và có kết quả đối chứng dương rõ rệt trước khi làm `TIR` (`1.3.3`), `Process Reward` (`1.4.3`) hoặc `Demo Web` (`1.5.4`). | Toàn nhóm | **Vinh** |
+| **Cổng 1:** Trước khi chạy SFT (`1.2.2`) | Hoàn thiện bộ dữ liệu LaTeX (`PV01`, `PV02`, `KT01`) và chia tập sạch 0% trùng lặp (`KT02`). | Luân, Hoàng | **Vinh** |
+| **Cổng 2:** Trước khi chạy GRPO (`1.2.3`) | Bộ chấm SymPy + Timeout (`CN02`, `HT03`) đạt 100% ca kiểm thử (`KT03`) và có checkpoint SFT (`CN03`). | Lập, My | **Vinh** |
+| **Cổng 3:** Trước khi mở `Should / Could-Have` | Hoàn thành luồng chính Web Demo (`UI01`, `UI02`), kiểm thử tích hợp (`KT04`) và bảng đối chứng 3 mốc (`KT05`). | Toàn nhóm | **Vinh** |
 
 ### 4.2. Nguyên tắc phòng ngừa phình phạm vi (Scope Creep Prevention)
-1. **Bảo vệ ranh giới `In-Scope` / `Out-of-Scope`:**
-   - Giữ chặt phạm vi **5 chuyên đề Giải tích tiếng Việt** và mô hình kích thước **`1.5B – 7B`** trong ngân sách **`1–2 GPU` (`24GB–48GB VRAM/GPU`)**.
-   - Các đề xuất thuộc `Won't-Have` (`REQ-15` Math OCR, `REQ-16` phân môn toán khác/đa ngôn ngữ, `REQ-17` Mobile Native/LMS, hoặc pre-training/`> 7B`) bị từ chối mặc định khỏi `v1.0` theo Bước 2 của tệp `05`.
-2. **Kiểm soát cấu hình qua Git (`nhom02-66httt2`):**
-   - Mỗi thành viên chỉ tạo và chỉnh sửa tệp thuộc gói WBS mà mình giữ vai trò `R` hoặc `A/R`.
-   - Không merge hoặc chấp nhận code/tài liệu nằm ngoài 18 gói WBS đã duyệt nếu chưa có phiếu Change Request (`CR-XXX`) hợp lệ.
-3. **Rà soát chênh lệch phạm vi định kỳ hàng tuần:**
-   - Trong buổi họp tuần, **Vinh** đối chiếu tiến độ thực tế với `Scope Baseline`. Nếu phát hiện nguy cơ trễ mốc (ví dụ: không đủ thời gian làm `1.3.3` TIR hoặc `1.4.3` Process Reward), nhóm kích hoạt đánh giá tác động và lập phiếu `CR` cắt giảm/hoãn hạng mục `Could-Have` hoặc `Should-Have` kịp thời để bảo vệ nhóm `Must-Have`.
-
-### 4.3. Liên kết sang Quy trình Kiểm soát Thay đổi Phạm vi (Change Control)
-Mọi yêu cầu thêm, sửa, tách hoặc cắt giảm gói công việc WBS, thay đổi tiêu chí nghiệm thu hoặc điều chỉnh vai trò `R/A` trong ma trận ở Mục 2 **không được phép tự ý sửa trực tiếp**, mà phải đi qua **Quy trình 6 bước (`CR-XXX`)** và **3 cấp thẩm quyền CCB** quy định tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md):
-- **Mức 1 (Nhỏ):** Tinh chỉnh kỹ thuật nội bộ trong cùng 1 gói WBS → `Vinh` và người giữ `R` của gói đó duyệt.
-- **Mức 2 (Trung bình):** Bật/tắt gói `Should/Could-Have`, đổi phân công RACI hoặc tách gói WBS → Hội đồng 5 thành viên rà soát, `Vinh` ký duyệt trên phiếu `CR`.
-- **Mức 3 (Lớn):** Đổi tiêu chí `Must-Have`, vượt trần VRAM hoặc chạm `Out-of-Scope` → Lập báo cáo tác động trình **Giảng viên hướng dẫn (TS. Đỗ Oanh Cường)** phê duyệt.
-- Sau khi `CR` được duyệt, thực hiện **cập nhật đồng bộ 3 tệp** (`02_tuyen_bo_pham_vi.md`, `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`) và ghi vào Sổ theo dõi thay đổi tại tệp `05`.
+1. **Giữ chặt trần phạm vi `v1.0`:**
+   - Chỉ tập trung Giải tích tiếng Việt (`1.5B–3B` QLoRA trên GPU `16GB`).
+   - Từ chối mặc định các hạng mục `Won't-Have` (`PV04` môn toán khác, `PV05` đa ngôn ngữ, `CN07` pre-train/`>3B–7B`, `HT09` chịu tải cao, `UI08` đồ thị 2D/3D, `UI09` Math OCR, `UI10` Auth/Mobile/LMS, `QL08` bài báo khoa học).
+2. **Cắt giảm chủ động khi trễ lịch Gantt:**
+   - Trong họp tuần, `Vinh` đối chiếu tiến độ với bảng MoSCoW. Nếu thiếu GPU hoặc trễ tiến độ, kích hoạt cắt giảm **Could-Have** trước, tiếp đến **Should-Have**, giữ nguyên **Must-Have** và **Phương án dự phòng** để nghiệm thu đúng hạn.
+3. **Liên kết quy trình Change Request:**
+   - Mọi thay đổi gói WBS, mức MoSCoW hoặc phân công RACI phải đi qua quy trình 6 bước tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md) và cập nhật đồng bộ 3 tệp `02`, `03`, `04`.

@@ -1,6 +1,6 @@
 # 03. Phân Rã Cấu Trúc Công Việc (WBS — Work Breakdown Structure)
 
-- **Tên đề tài NCKH:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (`v1.0`)
+- **Tên đề tài:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (`v1.0`)
 - **Nhóm thực hiện:** Nhóm 02 — Lớp `66HTTT2` (`Vinh, Hoàng, Luân, My, Lập`)
 - **Người phụ trách tài liệu:** Hà Thị My *(MSV: `2451160812` — Lớp `66HTTT2`)*
 - **Tài liệu liên kết:**
@@ -12,150 +12,145 @@
 
 ---
 
-## 1. Mục tiêu & Quy ước cấu trúc WBS 3 cấp
+## 1. Mục Tiêu & Quy Ước Cấu Trúc WBS 3 Cấp
 
-Tài liệu này phân rã toàn bộ phạm vi phiên bản `v1.0` đã chốt tại [`02_tuyen_bo_pham_vi.md`](./02_tuyen_bo_pham_vi.md) thành **18 gói công việc (Work Packages)** để làm cơ sở lập lịch trình, gán trách nhiệm **RACI** tại [`04_raci_va_kiem_soat_pham_vi.md`](./04_raci_va_kiem_soat_pham_vi.md) và kiểm soát thay đổi tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md).
+Tài liệu này phân rã toàn bộ phạm vi phiên bản `v1.0` đã chốt tại [`02_tuyen_bo_pham_vi.md`](./02_tuyen_bo_pham_vi.md) thành **18 gói công việc (Work Packages)** để làm cơ sở lập lịch Gantt, phân công **RACI** tại [`04_raci_va_kiem_soat_pham_vi.md`](./04_raci_va_kiem_soat_pham_vi.md) và kiểm soát thay đổi tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md).
 
 ### Nguyên tắc xây dựng
 1. **Cấu trúc 3 cấp chuẩn:**
-   - **Cấp 1 (`1`):** Toàn bộ dự án NCKH `v1.0` & hồ sơ học phần QLDACNTT.
-   - **Cấp 2 (`1.1` → `1.6`):** **06 giai đoạn / hạng mục lớn** (Quản lý & Hạ tầng; Dữ liệu & SFT; Module SymPy; Phần thưởng & RL; Đánh giá & Demo; Báo cáo & Nghiệm thu).
-   - **Cấp 3 (`1.1.1` → `1.6.2`):** **18 gói công việc (Work Packages)** ánh xạ 1-1 với **18 sản phẩm bàn giao (`DEL-01` → `DEL-18`)**.
-2. **Quy tắc 100% (100% Rule):** Bao phủ toàn bộ hạng mục `In-Scope` (`REQ-01` → `REQ-14`) và nghĩa vụ quản lý dự án; **loại trừ hoàn toàn** các hạng mục `Out-of-Scope / Won't-Have` (`REQ-15` Math OCR, `REQ-16` phân môn toán khác/đa ngôn ngữ, `REQ-17` Mobile Native/LMS, Pre-training/`> 7B` tham số).
-3. **Phân tầng ưu tiên MoSCoW:** Phân biệt rõ gói **Bắt buộc (`Must-Have` / QLDA)** phải hoàn thành 100% với các gói **Mở rộng có điều kiện (`Should-Have`, `Could-Have`)** chỉ kích hoạt sau khi vượt qua các Cổng kiểm soát (Stage Gates).
+   - **Cấp 1 (`1`):** Toàn bộ dự án `v1.0` (MVP bàn giao cuối môn QLDA CNTT).
+   - **Cấp 2 (`1.1` → `1.6`):** **06 giai đoạn / hạng mục lớn** (Quản lý & Hạ tầng; Dữ liệu & Huấn luyện; Kiểm chứng SymPy; Ứng dụng Web Demo; Kiểm thử & Đánh giá; Báo cáo & Nghiệm thu).
+   - **Cấp 3 (`1.1.1` → `1.6.2`):** **18 gói công việc** ánh xạ 1-1 với **18 sản phẩm bàn giao (`DEL-01` → `DEL-18`)**.
+2. **Quy tắc 100% (100% Rule):** Bao phủ toàn bộ hạng mục `Must`, `Should`, `Could` trong bảng MoSCoW (`PV01–03`, `CN01–06`, `HT01–08`, `UI01–07`, `KT01–07`, `QL01–07`); **loại trừ hoàn toàn** nhóm `Won't-Have` (`PV04`, `PV05`, `CN07`, `HT09`, `UI08–10`, `QL08`).
+3. **Thứ tự ưu tiên MoSCoW:** Hoàn thành toàn bộ gói **Must-Have** trước khi làm **Should-Have**, sau đó mới xét **Could-Have**. Riêng giao diện Web (`1.4.1`) được phát triển song song bằng dữ liệu giả lập (Mock) để không bị chờ nhóm AI.
 
 ---
 
-## 2. Sơ đồ cây WBS 3 cấp
+## 2. Sơ Đồ Cây WBS 3 Cấp
 
 ### 2.1. Sơ đồ trực quan (Mermaid)
 
 ```mermaid
 flowchart TD
-    P["1. Dự án NCKH: LLM Giải tích tiếng Việt với RL & SymPy (v1.0)"]
+    P["1. Dự án QLDA CNTT: Web Giải toán Giải tích tiếng Việt (v1.0)"]
 
-    P --> G1["1.1 Quản lý dự án & Môi trường"]
-    P --> G2["1.2 Dữ liệu & Cold-start SFT"]
-    P --> G3["1.3 Module SymPy"]
-    P --> G4["1.4 Phần thưởng & Huấn luyện RL"]
-    P --> G5["1.5 Đánh giá & Demo"]
-    P --> G6["1.6 Báo cáo & Nghiệm thu"]
+    P --> G1["1.1 Quản lý dự án & Hạ tầng"]
+    P --> G2["1.2 Dữ liệu & Huấn luyện mô hình"]
+    P --> G3["1.3 Kiểm chứng SymPy"]
+    P --> G4["1.4 Ứng dụng Web Demo & Đóng gói"]
+    P --> G5["1.5 Kiểm thử & Đánh giá đối chứng"]
+    P --> G6["1.6 Báo cáo, Theo dõi & Nghiệm thu"]
 
-    G1 --> W111["1.1.1 Phân tích & Tuyên bố phạm vi (DEL-01)"]
-    G1 --> W112["1.1.2 WBS, RACI, Kiểm soát CR & DS nhóm (DEL-02)"]
-    G1 --> W113["1.1.3 Git nhóm & Môi trường GPU (DEL-03)"]
+    G1 --> W111["1.1.1 Charter, MoSCoW & Phạm vi (DEL-01 / QL01)"]
+    G1 --> W112["1.1.2 WBS, Gantt, RACI, Rủi ro & CR (DEL-02 / QL02-04)"]
+    G1 --> W113["1.1.3 Git, Lưu trữ & GPU 16GB (DEL-03 / HT01,02,04)"]
 
-    G2 --> W121["1.2.1 Thu thập & Chuẩn hóa LaTeX (DEL-04 / REQ-01)"]
-    G2 --> W122["1.2.2 Làm sạch & Chia Train/Val/Test (DEL-05 / REQ-02)"]
-    G2 --> W123["1.2.3 CoT mẫu & Cold-start SFT (DEL-06 / REQ-03)"]
+    G2 --> W121["1.2.1 Dữ liệu Giải tích & Chia tập sạch (DEL-04 / PV01-03,KT01-02)"]
+    G2 --> W122["1.2.2 Huấn luyện Cold-start SFT 1.5B-3B (DEL-05 / CN01,03)"]
+    G2 --> W123["1.2.3 Huấn luyện RL GRPO + SymPy (DEL-06 / CN04)"]
 
-    G3 --> W131["1.3.1 LaTeX -> SymPy Parser (DEL-07 / REQ-04)"]
-    G3 --> W132["1.3.2 Symbolic Verifier & Unit Test (DEL-08 / REQ-05)"]
-    G3 --> W133["1.3.3 Tích hợp TIR Sandbox (DEL-09 / REQ-06)"]
+    G3 --> W131["1.3.1 Bộ chấm SymPy & Timeout (DEL-07 / CN02,HT03)"]
+    G3 --> W132["1.3.2 Kiểm thử bộ chấm SymPy (DEL-08 / KT03)"]
+    G3 --> W133["1.3.3 Mở rộng TIR & Chấm từng bước (DEL-09 / CN05-06,HT07)"]
 
-    G4 --> W141["1.4.1 Bộ hàm phần thưởng Reward (DEL-10 / REQ-07)"]
-    G4 --> W142["1.4.2 Pipeline GRPO + LoRA/QLoRA (DEL-11 / REQ-08)"]
-    G4 --> W143["1.4.3 Process Reward / Shaping (DEL-12 / REQ-09)"]
+    G4 --> W141["1.4.1 Web Demo cơ bản: Nhập đề & Lời giải (DEL-10 / UI01-02)"]
+    G4 --> W142["1.4.2 KaTeX & Báo đúng/sai SymPy (DEL-11 / UI03-04)"]
+    G4 --> W143["1.4.3 Đóng gói Docker Demo (DEL-12 / HT06)"]
+    G4 --> W144["1.4.4 Bài mẫu, Lịch sử, Rate limit & Tăng tốc (DEL-13 / UI05-07,HT08)"]
 
-    G5 --> W151["1.5.1 Đánh giá tự động & Đối chứng 3 mốc (DEL-13 / REQ-10)"]
-    G5 --> W152["1.5.2 Ablation Study & Error Analysis (DEL-14 / REQ-11)"]
-    G5 --> W153["1.5.3 Nhật ký & Bảng số liệu 5 chuyên đề (DEL-15 / REQ-12)"]
-    G5 --> W154["1.5.4 Demo Web & Tối ưu suy luận (DEL-16 / REQ-13,14)"]
+    G5 --> W151["1.5.1 Kiểm thử tích hợp hệ thống (DEL-14 / KT04)"]
+    G5 --> W152["1.5.2 Đánh giá đối chứng 3 mốc & KPI (DEL-15 / KT05)"]
+    G5 --> W153["1.5.3 Reward curve & Phân tích lỗi (DEL-16 / HT05,KT06-07)"]
 
-    G6 --> W161["1.6.1 Báo cáo NCKH & Hồ sơ QLDACNTT (DEL-17)"]
-    G6 --> W162["1.6.2 Slide bảo vệ, Kịch bản Demo & Nghiệm thu (DEL-18)"]
+    G6 --> W161["1.6.1 Biên bản họp & Hướng dẫn Demo (DEL-17 / QL06-07)"]
+    G6 --> W162["1.6.2 Báo cáo tổng kết & Slide bảo vệ (DEL-18 / QL05)"]
 ```
 
 ### 2.2. Cấu trúc phân cấp dạng cây (Text Tree)
 
 ```text
-1. Dự án NCKH: Nâng cao năng lực lập luận toán Giải tích của LLM bằng RL & SymPy (v1.0)
-├── 1.1 Quản lý dự án & Môi trường
-│   ├── 1.1.1 Phân tích phạm vi, tổng quan mục tiêu & tuyên bố phạm vi (01, 02, moscow) [DEL-01 | Bắt buộc]
-│   ├── 1.1.2 Xây dựng WBS, Ma trận RACI, Quy trình kiểm soát thay đổi & Danh sách nhóm (03, 04, 05) [DEL-02 | Bắt buộc]
-│   └── 1.1.3 Thiết lập kho Git nhóm (nhom02-66httt2) & Môi trường thực nghiệm GPU [DEL-03 | Bắt buộc]
-├── 1.2 Dữ liệu & Cold-start SFT
-│   ├── 1.2.1 Thu thập, biên soạn & chuẩn hóa bộ dữ liệu Giải tích tiếng Việt LaTeX [DEL-04 / REQ-01 | Must]
-│   ├── 1.2.2 Làm sạch, khử trùng lặp & chia tập Train (SFT/RL) / Val / Test [DEL-05 / REQ-02 | Must]
-│   └── 1.2.3 Xây dựng tập CoT mẫu tiếng Việt & Huấn luyện khởi động Cold-start SFT [DEL-06 / REQ-03 | Must]
-├── 1.3 Module Tính toán ký hiệu (SymPy)
-│   ├── 1.3.1 Xây dựng bộ trích xuất LaTeX -> SymPy Parser & từ khóa tiếng Việt [DEL-07 / REQ-04 | Must]
-│   ├── 1.3.2 Xây dựng Symbolic Verifier (Timeout, fallback) & Bộ pytest Unit Test [DEL-08 / REQ-05 | Must]
-│   └── 1.3.3 Tích hợp cơ chế tự gọi SymPy trong sandbox (TIR) [DEL-09 / REQ-06 | Should]
-├── 1.4 Phần thưởng & Huấn luyện RL
-│   ├── 1.4.1 Thiết kế & kiểm thử bộ hàm phần thưởng (Format + Symbolic Accuracy) [DEL-10 / REQ-07 | Must]
-│   ├── 1.4.2 Thiết lập & chạy pipeline huấn luyện RL GRPO + LoRA/QLoRA [DEL-11 / REQ-08 | Must]
-│   └── 1.4.3 Thử nghiệm mở rộng Process Reward / Reward Shaping [DEL-12 / REQ-09 | Could]
-├── 1.5 Đánh giá, Phân tích & Demo
-│   ├── 1.5.1 Xây dựng pipeline đánh giá tự động & Đối chứng 3 mốc (Baseline -> SFT -> SFT+RL) [DEL-13 / REQ-10 | Must]
-│   ├── 1.5.2 Thực hiện Ablation Study & Error Analysis định tính chuỗi suy luận [DEL-14 / REQ-11 | Should]
-│   ├── 1.5.3 Ghi nhận nhật ký huấn luyện (reward curve) & Bảng số liệu 5 chuyên đề [DEL-15 / REQ-12 | Should]
-│   └── 1.5.4 Xây dựng Demo Web (Gradio/Streamlit) & Tối ưu Quantization/vLLM [DEL-16 / REQ-13, 14 | Should/Could]
-└── 1.6 Báo cáo & Nghiệm thu
-    ├── 1.6.1 Tổng hợp Báo cáo NCKH & Bộ hồ sơ quản lý dự án QLDACNTT [DEL-17 | Bắt buộc]
-    └── 1.6.2 Chuẩn bị Slide bảo vệ, Kịch bản Demo & Biên bản nghiệm thu nội bộ [DEL-18 | Bắt buộc]
+1. Dự án QLDA CNTT: Web Giải toán Giải tích tiếng Việt bằng LLM + RL + SymPy (v1.0)
+├── 1.1 Quản lý dự án & Hạ tầng
+│   ├── 1.1.1 Tôn chỉ dự án, Phân tích MoSCoW, Tổng quan & Tuyên bố phạm vi [DEL-01 / QL01 | Must]
+│   ├── 1.1.2 Lập WBS, lịch Gantt/Milestones, RACI, Bảng rủi ro & Quy trình CR [DEL-02 / QL02-04 | Must]
+│   └── 1.1.3 Thiết lập Git, kho lưu trữ dữ liệu/checkpoint & GPU 16GB [DEL-03 / HT01,02,04 | Must]
+├── 1.2 Dữ liệu & Huấn luyện mô hình
+│   ├── 1.2.1 Dữ liệu Giải tích tiếng Việt chuẩn LaTeX & Chia tập sạch [DEL-04 / PV01-03,KT01-02 | Must/Should]
+│   ├── 1.2.2 Huấn luyện khởi động Cold-start SFT trên model 1.5B-3B QLoRA [DEL-05 / CN01,03 | Must]
+│   └── 1.2.3 Huấn luyện Học tăng cường GRPO với phần thưởng SymPy [DEL-06 / CN04 | Must]
+├── 1.3 Kiểm chứng SymPy
+│   ├── 1.3.1 Xây dựng bộ chấm SymPy & cơ chế Timeout chống treo [DEL-07 / CN02,HT03 | Must]
+│   ├── 1.3.2 Kiểm thử bộ chấm SymPy trước khi chạy RL [DEL-08 / KT03 | Must]
+│   └── 1.3.3 Nghiên cứu mở rộng TIR trong Sandbox & Chấm từng bước [DEL-09 / CN05-06,HT07 | Could]
+├── 1.4 Ứng dụng Web Demo & Đóng gói
+│   ├── 1.4.1 Giao diện Web Demo nhập đề & hiển thị lời giải từng bước (Mock song song) [DEL-10 / UI01-02 | Must]
+│   ├── 1.4.2 Hiển thị công thức KaTeX/MathJax & Báo đúng/sai SymPy [DEL-11 / UI03-04 | Should]
+│   ├── 1.4.3 Đóng gói Docker cho môi trường chạy Demo [DEL-12 / HT06 | Should]
+│   └── 1.4.4 Tiện ích Demo: Bài mẫu, Lịch sử, Rate limit & Tăng tốc [DEL-13 / UI05-07,HT08 | Could]
+├── 1.5 Kiểm thử & Đánh giá đối chứng
+│   ├── 1.5.1 Kiểm thử tích hợp toàn hệ thống (Web <-> Backend <-> AI/SymPy) [DEL-14 / KT04 | Must]
+│   ├── 1.5.2 Đánh giá đối chứng 3 mốc (Gốc vs. SFT vs. RL + SymPy) & KPI [DEL-15 / KT05 | Must]
+│   └── 1.5.3 Lưu nhật ký/biểu đồ Reward curve, Phân tích lỗi & Đối chứng mở rộng [DEL-16 / HT05,KT06-07 | Should/Could]
+└── 1.6 Báo cáo, Theo dõi & Nghiệm thu
+    ├── 1.6.1 Biên bản họp nhóm, theo dõi tiến độ & Hướng dẫn sử dụng Demo [DEL-17 / QL06-07 | Should/Could]
+    └── 1.6.2 Báo cáo tổng kết cuối kỳ, Slide bảo vệ & Hồ sơ nộp QLDA [DEL-18 / QL05 | Must]
 ```
 
 ---
 
-## 3. Bảng phân rã WBS 3 cấp & Ánh xạ Sản phẩm bàn giao
+## 3. Bảng Phân Rã WBS 3 Cấp & Ánh Xạ MoSCoW
 
-| Cấp 1 | Cấp 2 (Giai đoạn) | Cấp 3 (Mã WBS) | Tên gói công việc (Work Package) | DEL / REQ | Mức MoSCoW | Cổng kiểm soát |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| `1` | `1.1` Quản lý dự án & Môi trường | **`1.1.1`** | Phân tích phạm vi, tổng quan mục tiêu & tuyên bố phạm vi (`01`, `02`, `moscow`) | `DEL-01` | Bắt buộc | Nền tảng Task 01 |
-| `1` | `1.1` Quản lý dự án & Môi trường | **`1.1.2`** | Xây dựng WBS, Ma trận RACI, Quy trình kiểm soát thay đổi & Danh sách nhóm (`03`, `04`, `05`) | `DEL-02` | Bắt buộc | Nền tảng Task 01 |
-| `1` | `1.1` Quản lý dự án & Môi trường | **`1.1.3`** | Thiết lập kho Git nhóm (`nhom02-66httt2`) & Môi trường thực nghiệm GPU | `DEL-03` | Bắt buộc | Trước pha dữ liệu/code |
-| `1` | `1.2` Dữ liệu & Cold-start SFT | **`1.2.1`** | Thu thập, biên soạn & chuẩn hóa bộ dữ liệu Giải tích tiếng Việt LaTeX | `DEL-04` / `REQ-01` | **Must** | Đầu vào Cổng 1 |
-| `1` | `1.2` Dữ liệu & Cold-start SFT | **`1.2.2`** | Làm sạch, khử trùng lặp & chia tập `Train (SFT/RL) / Val / Test` | `DEL-05` / `REQ-02` | **Must** | Đóng **Cổng 1** |
-| `1` | `1.2` Dữ liệu & Cold-start SFT | **`1.2.3`** | Xây dựng tập CoT mẫu tiếng Việt & Huấn luyện khởi động `Cold-start SFT` | `DEL-06` / `REQ-03` | **Must** | Đóng **Cổng 2** |
-| `1` | `1.3` Module SymPy | **`1.3.1`** | Xây dựng bộ trích xuất `LaTeX → SymPy Parser` & từ khóa tiếng Việt | `DEL-07` / `REQ-04` | **Must** | Đầu vào Cổng 2 |
-| `1` | `1.3` Module SymPy | **`1.3.2`** | Xây dựng `Symbolic Verifier` (Timeout, fallback) & Bộ `pytest` Unit Test | `DEL-08` / `REQ-05` | **Must** | Đóng **Cổng 2** |
-| `1` | `1.3` Module SymPy | **`1.3.3`** | Tích hợp cơ chế tự gọi SymPy trong sandbox (`TIR`) | `DEL-09` / `REQ-06` | **Should** | Sau **Cổng 3** |
-| `1` | `1.4` Phần thưởng & Huấn luyện RL | **`1.4.1`** | Thiết kế & kiểm thử bộ hàm phần thưởng (`Format + Symbolic Accuracy`) | `DEL-10` / `REQ-07` | **Must** | Trước `1.4.2` |
-| `1` | `1.4` Phần thưởng & Huấn luyện RL | **`1.4.2`** | Thiết lập & chạy pipeline huấn luyện RL `GRPO + LoRA/QLoRA` | `DEL-11` / `REQ-08` | **Must** | Đầu vào Cổng 3 |
-| `1` | `1.4` Phần thưởng & Huấn luyện RL | **`1.4.3`** | Thử nghiệm mở rộng `Process Reward / Reward Shaping` | `DEL-12` / `REQ-09` | **Could** | Sau **Cổng 3** |
-| `1` | `1.5` Đánh giá & Demo | **`1.5.1`** | Xây dựng pipeline đánh giá tự động & Đối chứng 3 mốc (`Baseline → SFT → SFT+RL`) | `DEL-13` / `REQ-10` | **Must** | Đóng **Cổng 3** |
-| `1` | `1.5` Đánh giá & Demo | **`1.5.2`** | Thực hiện `Ablation Study` & `Error Analysis` định tính chuỗi suy luận | `DEL-14` / `REQ-11` | **Should** | Sau **Cổng 3** |
-| `1` | `1.5` Đánh giá & Demo | **`1.5.3`** | Ghi nhận nhật ký huấn luyện (`reward curve`) & Bảng số liệu 5 chuyên đề | `DEL-15` / `REQ-12` | **Should** | Sau **Cổng 3** |
-| `1` | `1.5` Đánh giá & Demo | **`1.5.4`** | Xây dựng Demo Web (`Gradio/Streamlit`) & Tối ưu `Quantization/vLLM` | `DEL-16` / `REQ-13, 14` | **Should/Could** | Sau **Cổng 3** |
-| `1` | `1.6` Báo cáo & Nghiệm thu | **`1.6.1`** | Tổng hợp Báo cáo NCKH & Bộ hồ sơ quản lý dự án QLDACNTT | `DEL-17` | Bắt buộc | Kết thúc dự án |
-| `1` | `1.6` Báo cáo & Nghiệm thu | **`1.6.2`** | Chuẩn bị Slide bảo vệ, Kịch bản Demo & Biên bản nghiệm thu nội bộ | `DEL-18` | Bắt buộc | Nghiệm thu cuối |
+| Cấp 1 | Cấp 2 (Giai đoạn) | Cấp 3 (Mã WBS) | Tên gói công việc (Work Package) | DEL / Mã MoSCoW | Mức MoSCoW | Cổng kiểm soát |
+| :---: | :--- | :---: | :--- | :---: | :---: | :--- |
+| `1` | `1.1` Quản lý & Hạ tầng | **`1.1.1`** | Tôn chỉ dự án, Phân tích MoSCoW, Tổng quan & Tuyên bố phạm vi | `DEL-01` (`QL01`) | **Must** | Nền tảng dự án |
+| `1` | `1.1` Quản lý & Hạ tầng | **`1.1.2`** | Lập WBS, lịch Gantt/Milestones, RACI, Bảng rủi ro & Quy trình CR | `DEL-02` (`QL02–04`) | **Must** | Nền tảng dự án |
+| `1` | `1.1` Quản lý & Hạ tầng | **`1.1.3`** | Thiết lập Git, kiến trúc 4 khối, lưu trữ checkpoint & GPU `16GB` | `DEL-03` (`HT01–02,04`) | **Must** | Trước pha dữ liệu/code |
+| `1` | `1.2` Dữ liệu & Huấn luyện | **`1.2.1`** | Bộ dữ liệu Giải tích tiếng Việt LaTeX & Chia tập sạch *(3 chủ đề lõi; mở rộng `PV03`)* | `DEL-04` (`PV01–03,KT01–02`) | **Must** *(PV03: Should)* | Đóng **Cổng 1** |
+| `1` | `1.2` Dữ liệu & Huấn luyện | **`1.2.2`** | Huấn luyện khởi động Cold-start SFT (`1.5B–3B` QLoRA) | `DEL-05` (`CN01,CN03`) | **Must** | Đóng **Cổng 2** |
+| `1` | `1.2` Dữ liệu & Huấn luyện | **`1.2.3`** | Huấn luyện Học tăng cường GRPO với SymPy | `DEL-06` (`CN04`) | **Must** | Đầu vào Cổng 3 |
+| `1` | `1.3` Kiểm chứng SymPy | **`1.3.1`** | Xây dựng bộ chấm SymPy & cơ chế Timeout chống treo | `DEL-07` (`CN02,HT03`) | **Must** | Đầu vào Cổng 2 |
+| `1` | `1.3` Kiểm chứng SymPy | **`1.3.2`** | Kiểm thử bộ chấm SymPy trước khi chạy RL | `DEL-08` (`KT03`) | **Must** | Đóng **Cổng 2** |
+| `1` | `1.3` Kiểm chứng SymPy | **`1.3.3`** | Nghiên cứu mở rộng TIR (Sandbox) & Chấm từng bước trung gian | `DEL-09` (`CN05–06,HT07`) | **Could** | Sau **Cổng 3** |
+| `1` | `1.4` Web Demo & Đóng gói | **`1.4.1`** | Giao diện Web Demo cơ bản: Nhập đề & Xem lời giải từng bước | `DEL-10` (`UI01–02`) | **Must** | Song song → **Cổng 3** |
+| `1` | `1.4` Web Demo & Đóng gói | **`1.4.2`** | Hiển thị công thức KaTeX/MathJax & Báo đúng/sai SymPy | `DEL-11` (`UI03–04`) | **Should** | Sau **Cổng 3** |
+| `1` | `1.4` Web Demo & Đóng gói | **`1.4.3`** | Đóng gói Docker cho môi trường chạy Demo | `DEL-12` (`HT06`) | **Should** | Sau **Cổng 3** |
+| `1` | `1.4` Web Demo & Đóng gói | **`1.4.4`** | Tiện ích Demo: Bài mẫu, Lịch sử, Rate limit & Tăng tốc phản hồi | `DEL-13` (`UI05–07,HT08`) | **Could** | Sau **Cổng 3** |
+| `1` | `1.5` Kiểm thử & Đánh giá | **`1.5.1`** | Kiểm thử tích hợp toàn hệ thống (`Web ↔ Backend ↔ AI/SymPy`) | `DEL-14` (`KT04`) | **Must** | Đóng **Cổng 3** |
+| `1` | `1.5` Kiểm thử & Đánh giá | **`1.5.2`** | Đánh giá đối chứng 3 mốc (`Gốc vs. SFT vs. RL + SymPy`) & KPI | `DEL-15` (`KT05`) | **Must** | Đóng **Cổng 3** |
+| `1` | `1.5` Kiểm thử & Đánh giá | **`1.5.3`** | Nhật ký/Biểu đồ Reward curve, Phân tích lỗi & Đối chứng mở rộng | `DEL-16` (`HT05,KT06–07`) | **Should** *(KT07: Could)* | Sau **Cổng 3** |
+| `1` | `1.6` Báo cáo & Theo dõi | **`1.6.1`** | Biên bản họp nhóm, theo dõi tiến độ & Hướng dẫn sử dụng Demo | `DEL-17` (`QL06–07`) | **Should / Could** | Xuyên suốt / Cuối kỳ |
+| `1` | `1.6` Báo cáo & Theo dõi | **`1.6.2`** | Báo cáo tổng kết cuối kỳ, Slide bảo vệ & Hồ sơ nộp QLDA | `DEL-18` (`QL05`) | **Must** | Nghiệm thu cuối |
 
 ---
 
-## 4. Từ điển WBS (WBS Dictionary)
+## 4. Từ Điển WBS (WBS Dictionary)
 
-Bảng dưới đây mô tả chi tiết phạm vi công việc, đầu vào/phụ thuộc, đầu ra và tiêu chí hoàn thành cho từng gói trong **18 Work Packages** (`1.1.1` → `1.6.2`):
-
-| Mã WBS | Tên gói công việc | Mô tả phạm vi công việc | Đầu ra bàn giao (Deliverables) | Tiêu chí hoàn thành / Phụ trách (`A` / `R`) |
+| Mã WBS | Tên gói công việc | Mô tả phạm vi công việc | Đầu ra bàn giao | Tiêu chí hoàn thành / Phụ trách (`A` / `R`) |
 | :---: | :--- | :--- | :--- | :--- |
-| **`1.1.1`** | Phân tích phạm vi, tổng quan mục tiêu & tuyên bố phạm vi | Phân tích bài toán NCKH theo MoSCoW; viết mục tiêu SMART, danh sách Stakeholders; xác lập danh mục Deliverables, Acceptance Criteria, ranh giới `In-Scope / Out-of-Scope`, giả định và ràng buộc cho `v1.0`. | - `phan_tich_pham_vi_moscow.md`<br>- `01_tong_quan_va_muc_tieu.md`<br>- `02_tuyen_bo_pham_vi.md` | Thống nhất mục tiêu và phạm vi `v1.0`; khớp 18 `DEL` và 3 Stage Gates.<br>**`A`:** Vinh · **`R`:** Luân, My |
-| **`1.1.2`** | Xây dựng WBS, Ma trận RACI, Quy trình kiểm soát thay đổi & Danh sách nhóm | Phân rã WBS 3 cấp và Từ điển WBS; ánh xạ 5 thành viên vào 18 gói WBS theo ma trận RACI; thiết lập quy trình Change Request 6 bước & 3 cấp CCB; hoàn thiện `danhsachnhom.md`. | - `03_wbs_phan_ra_cong_viec.md`<br>- `04_raci_va_kiem_soat_pham_vi.md`<br>- `05_kiem_soat_thay_doi_pham_vi.md`<br>- `danhsachnhom.md` | Đủ 18 mã WBS khớp 1-1 với RACI; đủ thông tin 5 thành viên.<br>**`A`:** Vinh · **`R`:** Vinh, My, Lập |
-| **`1.1.3`** | Thiết lập kho Git nhóm & Môi trường thực nghiệm GPU | Thiết lập nhánh `nhom02-66httt2`, phân quyền Collaborator cho 5 thành viên; cài đặt môi trường Python/CUDA cho `1–2 GPU` (`24GB–48GB VRAM`), `PyTorch`, `SymPy` và framework `TRL`/`veRL`/`Unsloth`. | - Nhánh Git `nhom02-66httt2` chuẩn hóa<br>- `requirements.txt` / cấu hình môi trường & script test GPU | 5 thành viên pull/push được; script kiểm tra nhận GPU, CUDA và import thư viện không lỗi.<br>**`A`:** Vinh · **`R`:** Hoàng |
-| **`1.2.1`** | Thu thập, biên soạn & chuẩn hóa bộ dữ liệu Giải tích tiếng Việt LaTeX | Thu thập, biên soạn/dịch có kiểm duyệt bài toán Giải tích tiếng Việt thuộc 5 chuyên đề (Giới hạn, Đạo hàm, Tích phân, Chuỗi số/lũy thừa, PTVP cấp 1–2 hệ số hằng); chuẩn hóa đề bài LaTeX và đáp án trong `\boxed{...}` *(phối hợp chặt chẽ với `1.3.1`)*. | - Bộ dữ liệu JSON/JSONL Giải tích tiếng Việt chuẩn LaTeX (`DEL-04`)<br>- Bảng thống kê phân bố 5 chuyên đề | 100% mẫu hợp lệ JSON/JSONL, đủ 5 chuyên đề, có đáp án chuẩn `\boxed{...}`.<br>**`A`:** Luân · **`R`:** Luân, Hoàng |
-| **`1.2.2`** | Làm sạch, khử trùng lặp & chia tập `Train (SFT/RL) / Val / Test` | Kiểm tra chất lượng, loại bỏ mẫu lỗi/trùng lặp (cả trùng chuỗi và trùng biểu thức chuẩn hóa) và chia tách tập `train_sft`, `train_rl`, `val`, `test` theo chuyên đề & độ khó. *Phụ thuộc `1.2.1`.* | - Các tệp `train_sft`, `train_rl`, `val`, `test` (JSON/JSONL)<br>- Báo cáo kiểm tra chống rò rỉ dữ liệu (`DEL-05`) | Đạt **0% data leakage** giữa `Test` với `Train/Val` (**Đóng Cổng 1**).<br>**`A`:** Vinh · **`R`:** Luân |
-| **`1.2.3`** | Xây dựng tập CoT mẫu tiếng Việt & Huấn luyện khởi động `Cold-start SFT` | Biên soạn chuỗi suy luận mẫu tiếng Việt theo chuẩn `<think>...</think>` + `\boxed{...}`; chạy huấn luyện Cold-start SFT (LoRA/QLoRA trên model `1.5B–7B`) để cố định ngôn ngữ, định dạng và tạo mốc đối chứng SFT. *Phụ thuộc `1.1.3`, `1.2.2`.* | - Tập dữ liệu CoT mẫu tiếng Việt<br>- Script & cấu hình SFT<br>- Checkpoint `Cold-start SFT` & báo cáo kiểm tra format/ngôn ngữ (`DEL-06`) | Checkpoint SFT sinh chuỗi suy luận tiếng Việt đúng `<think>...</think>` + `\boxed{...}` ổn định trên `Val`.<br>**`A`:** Vinh · **`R`:** My |
-| **`1.3.1`** | Xây dựng bộ trích xuất `LaTeX → SymPy Parser` & từ khóa tiếng Việt | Xây dựng module Python `latex_parser` trích xuất biểu thức từ `\boxed{...}`, làm sạch ký hiệu LaTeX và ánh xạ các kết luận tiếng Việt đặc thù (`vô cùng`, `không tồn tại`, `hội tụ`, `phân kỳ`...) sang đối tượng SymPy. | - Module `latex_parser` (`DEL-07`)<br>- Bảng quy tắc chuẩn hóa LaTeX & từ khóa tiếng Việt | Bóc tách chính xác biểu thức trong `\boxed{...}` và từ khóa tiếng Việt trên bộ mẫu chuẩn.<br>**`A/R`:** Lập |
-| **`1.3.2`** | Xây dựng `Symbolic Verifier` & Bộ `pytest` Unit Test | Xây dựng module `symbolic_verifier` kiểm chứng tương đương Giải tích (sai khác hằng số `C`, lượng giác/phân thức, $\pm\infty$/DNE, khoảng hội tụ chuỗi, thế nghiệm PTVP), tích hợp **Timeout chống treo**, **numerical fallback** và viết bộ `pytest` Unit Test. *Phụ thuộc `1.3.1`.* | - Module `symbolic_verifier` (`DEL-08`)<br>- Bộ `pytest` Unit Test & báo cáo kết quả chạy test | Bộ `pytest` Unit Test của Parser + Verifier đạt **100% pass**, không treo ở biểu thức khó (**Đóng Cổng 2** cùng `1.2.3`).<br>**`A`:** Vinh · **`R`:** Lập |
-| **`1.3.3`** | Tích hợp cơ chế tự gọi SymPy trong sandbox (`TIR`) | *(Should-Have)* Thiết kế cơ chế **Tool-Integrated Reasoning** cho phép LLM tự sinh đoạn mã SymPy trong lúc suy luận và thực thi trong **sandbox cô lập có giới hạn thời gian**. *Chỉ triển khai sau Cổng 3.* | - Module `tir_sandbox` (`DEL-09`)<br>- Prompt/trajectory mẫu TIR & báo cáo thử nghiệm | Sandbox cô lập ngắt đúng khi vượt timeout, không làm sập tiến trình huấn luyện/suy luận.<br>**`A`:** Vinh · **`R`:** Hoàng |
-| **`1.4.1`** | Thiết kế & kiểm thử bộ hàm phần thưởng (`Format + Symbolic Accuracy`) | Xây dựng module `reward_functions` kết hợp **Format Reward** (thẻ `<think>...</think>`, `\boxed{...}`, tiếng Việt) và **Symbolic Accuracy Reward** (tín hiệu đúng/sai từ `symbolic_verifier`). *Phụ thuộc `1.2.3`, `1.3.2`.* | - Module `reward_functions` (`DEL-10`)<br>- Báo cáo kiểm thử phân bố điểm thưởng trên đầu ra mẫu | Phân biệt nhất quán mẫu đúng/sai/lỗi format; xử lý an toàn trường hợp timeout hoặc lỗi parse.<br>**`A/R`:** My |
-| **`1.4.2`** | Thiết lập & chạy pipeline huấn luyện RL `GRPO + LoRA/QLoRA` | Thiết lập và chạy pipeline huấn luyện RL bằng thuật toán **GRPO** (từ checkpoint Cold-start SFT) với LoRA/QLoRA và gradient checkpointing trên `1–2 GPU` (`24GB–48GB VRAM`), dùng `reward_functions`. *Phụ thuộc Cổng 2 & `1.4.1`.* | - Script & file cấu hình huấn luyện GRPO<br>- Checkpoint mô hình `SFT + RL (GRPO + SymPy)` (`DEL-11`) | Hoàn tất huấn luyện không OOM, không treo bởi SymPy; tải lại checkpoint suy luận được.<br>**`A/R`:** Vinh |
-| **`1.4.3`** | Thử nghiệm mở rộng `Process Reward / Reward Shaping` | *(Could-Have)* Thử nghiệm chấm điểm từng bước biến đổi trung gian thay vì chỉ chấm đáp án cuối cùng; đối chiếu với Outcome-only Reward. *Chỉ làm sau Cổng 3 nếu còn thời gian/GPU.* | - Cấu hình/script thử nghiệm Process Reward<br>- Báo cáo so sánh hiệu quả (`DEL-12`) | Có số liệu so sánh rõ ràng giữa Process Reward và Outcome-only Reward trên tập kiểm thử.<br>**`A`:** Vinh · **`R`:** My |
-| **`1.5.1`** | Xây dựng pipeline đánh giá tự động & Đối chứng 3 mốc | Viết pipeline đánh giá tự động trên tập `Test` cố định cho **3 mốc**: **Baseline → Cold-start SFT → SFT + RL (SymPy)**; đo `Pass@1`, `Format Compliance Rate`, `SymPy Parse Rate`. *Phụ thuộc `1.2.2`, `1.2.3`, `1.3.2`, `1.4.2`.* | - Script đánh giá tự động<br>- Bảng số liệu đối chứng 3 mốc (`DEL-13`) | Xuất đủ 3 chỉ số cho cả 3 mốc, tái lập được kết quả và chứng minh cải thiện dương (**Đóng Cổng 3**).<br>**`A`:** Vinh · **`R`:** Luân |
-| **`1.5.2`** | Thực hiện `Ablation Study` & `Error Analysis` định tính | *(Should-Have)* Chạy đối chứng cô lập thành phần (*RL + Exact String Match*, *RL + TIR* nếu có `1.3.3`) và phân tích lỗi định tính trên mẫu đại diện (lỗi bước trung gian, *"đáp số đúng nhưng lập luận sai"*). *Phụ thuộc `1.5.1`.* | - Báo cáo `Ablation Study` & `Error Analysis` kèm ví dụ chuỗi suy luận (`DEL-14`) | Chỉ ra rõ tác động của SymPy Verifier và phân loại tỷ lệ lỗi lập luận cụ thể.<br>**`A/R`:** Lập |
-| **`1.5.3`** | Ghi nhận nhật ký huấn luyện & Bảng số liệu 5 chuyên đề | *(Should-Have)* Lưu và trực quan hóa log huấn luyện (reward curve, độ dài chuỗi suy luận) và tổng hợp bảng kết quả chi tiết theo từng chuyên đề Giải tích phục vụ báo cáo NCKH. *Phụ thuộc `1.4.2`, `1.5.1`.* | - Tập biểu đồ (`reward curve`, độ dài suy luận)<br>- Bảng số liệu CSV/Markdown theo 5 chuyên đề (`DEL-15`) | Đủ biểu đồ và bảng phân tách 5 chuyên đề khớp 100% với log huấn luyện/đánh giá.<br>**`A`:** Vinh · **`R`:** My |
-| **`1.5.4`** | Xây dựng Demo Web & Tối ưu suy luận | *(Should-Have / Could-Have)* Xây dựng giao diện Demo (`Gradio` hoặc `Streamlit`) nhập đề Giải tích tiếng Việt, hiển thị `<think>` chuẩn LaTeX/KaTeX và kết quả kiểm chứng SymPy; tích hợp `Quantization`/`vLLM` nếu triển khai `REQ-14`. *Sau Cổng 3.* | - Mã nguồn Demo Web & hướng dẫn chạy (`DEL-16`)<br>- Cấu hình tối ưu tốc độ suy luận (nếu làm `REQ-14`) | Giao diện khởi chạy thành công, render chuẩn LaTeX/KaTeX và hiển thị kết quả SymPy.<br>**`A/R`:** Hoàng |
-| **`1.6.1`** | Tổng hợp Báo cáo NCKH & Bộ hồ sơ quản lý dự án QLDACNTT | Hoàn thiện báo cáo tổng kết NCKH (cơ sở lý thuyết, phương pháp, kiến trúc, thực nghiệm đối chứng) và đồng bộ toàn bộ hồ sơ quản lý dự án trong `nhom02-66httt2/`. *Phụ thuộc giai đoạn `1.5`.* | - Báo cáo NCKH hoàn chỉnh (`.pdf`/`.docx`)<br>- Bộ hồ sơ QLDACNTT đầy đủ trên Git (`DEL-17`) | Mọi số liệu báo cáo khớp 100% với log thực nghiệm; tuân thủ checklist cấu trúc Git nhóm.<br>**`A/R`:** Vinh · **`R`:** Cả nhóm |
-| **`1.6.2`** | Chuẩn bị Slide bảo vệ, Kịch bản Demo & Biên bản nghiệm thu nội bộ | Thiết kế slide thuyết trình bảo vệ đề tài, chuẩn bị bộ đề toán mẫu và kịch bản Demo (kèm phương án dự phòng), lập biên bản nghiệm thu nội bộ và mở Pull Request nộp bài. *Phụ thuộc `1.6.1`.* | - Slide bảo vệ & Kịch bản Demo<br>- Biên bản nghiệm thu nội bộ & Pull Request nộp giảng viên (`DEL-18`) | Hoàn tất chạy thử thuyết trình/demo không lỗi; PR nộp đúng quy chuẩn học phần.<br>**`A`:** Vinh · **`R`:** Hoàng, My |
+| **`1.1.1`** | Tôn chỉ dự án, Phân tích MoSCoW, Tổng quan & Tuyên bố phạm vi | Phân tích phạm vi theo MoSCoW; lập Tôn chỉ dự án (`QL01`), mục tiêu/KPI, phương án dự phòng và ranh giới `In-Scope / Out-of-Scope` cho MVP `v1.0`. | - `phan_tich_pham_vi_moscow.md`<br>- `01_tong_quan_va_muc_tieu.md`<br>- `02_tuyen_bo_pham_vi.md` | Thống nhất mục tiêu, KPI và bảng MoSCoW.<br>**`A`:** Vinh · **`R`:** Luân, My |
+| **`1.1.2`** | Lập WBS, Gantt/Milestones, RACI, Bảng rủi ro & Quy trình CR | Phân rã WBS 3 cấp, lập lịch Gantt & các mốc (`QL02`), ma trận RACI (`QL03`), bảng quản lý rủi ro & ứng phó (`QL04`), quy trình thay đổi và `danhsachnhom.md`. | - `03_wbs_phan_ra_cong_viec.md`<br>- `04_raci_va_kiem_soat_pham_vi.md`<br>- `05_kiem_soat_thay_doi_pham_vi.md`<br>- Lịch Gantt & Bảng rủi ro | Đủ 18 mã WBS khớp RACI; đủ thông tin 5 thành viên.<br>**`A`:** Vinh · **`R`:** Vinh, Lập |
+| **`1.1.3`** | Thiết lập Git, kiến trúc 4 khối, lưu trữ checkpoint & GPU `16GB` | Thiết lập nhánh `nhom02-66httt2`, cấu trúc 4 khối (*Dữ liệu, Huấn luyện, Kiểm chứng, Demo*), kho lưu trữ dữ liệu/checkpoint tránh mất khi ngắt phiên GPU `16GB`. | - Nhánh Git `nhom02-66httt2`<br>- Môi trường GPU `16GB` & kho lưu checkpoint (`DEL-03`) | 5 thành viên push/pull được; chạy kiểm tra GPU `16GB` và lưu checkpoint ổn định.<br>**`A`:** Vinh · **`R`:** Hoàng |
+| **`1.2.1`** | Dữ liệu Giải tích tiếng Việt LaTeX & Chia tập sạch | Biên soạn/chuẩn hóa dữ liệu Giải tích tiếng Việt có đáp án chuẩn cho 3 chủ đề lõi (*Giới hạn, Đạo hàm, Tích phân*), chia tập Huấn luyện/Kiểm thử sạch, không trùng lặp *(mở rộng Chuỗi số & PTVP ở mức Should)*. | - Bộ dữ liệu JSON/JSONL đã chia tập sạch (`DEL-04`) | 0% trùng lặp giữa tập Huấn luyện và Kiểm thử (**Đóng Cổng 1**).<br>**`A/R`:** Luân · **`R`:** Hoàng |
+| **`1.2.2`** | Huấn luyện khởi động Cold-start SFT (`1.5B–3B` QLoRA) | Chạy SFT trên mô hình `1.5B–3B` (QLoRA) để cố định ngôn ngữ tiếng Việt và định dạng trả lời từng bước trước khi vào RL. *Phụ thuộc `1.1.3`, `1.2.1`.* | - Script SFT & Checkpoint `Cold-start SFT` (`DEL-05`) | Mô hình trả lời đúng tiếng Việt và định dạng ổn định trên tập kiểm tra.<br>**`A`:** Vinh · **`R`:** My |
+| **`1.2.3`** | Huấn luyện Học tăng cường GRPO với SymPy | Chạy huấn luyện GRPO trên mô hình `1.5B–3B` (QLoRA) dùng phần thưởng kiểm chứng từ bộ chấm SymPy, lưu checkpoint định kỳ. *Phụ thuộc Cổng 2.* | - Script GRPO & Checkpoint `SFT + RL` (`DEL-06`) | Hoàn tất huấn luyện trên GPU `16GB`, không sập phiên.<br>**`A/R`:** Vinh |
+| **`1.3.1`** | Xây dựng bộ chấm SymPy & cơ chế Timeout chống treo | Xây dựng bộ chấm SymPy kiểm tra đáp án đúng/sai các bài Giải tích và tích hợp cơ chế Timeout tự ngắt khi gặp biểu thức phức tạp. | - Module bộ chấm SymPy + Timeout (`DEL-07`) | Xử lý đúng các dạng bài lõi và tự ngắt khi quá thời gian.<br>**`A/R`:** Lập |
+| **`1.3.2`** | Kiểm thử bộ chấm SymPy trước khi chạy RL | Viết và chạy bộ kiểm thử cho bộ chấm SymPy trước khi đưa vào huấn luyện RL để tránh nhiễu phần thưởng. *Phụ thuộc `1.3.1`.* | - Bộ test & Báo cáo kiểm thử SymPy (`DEL-08`) | Đạt 100% ca kiểm thử chuẩn (**Đóng Cổng 2** cùng `1.2.2`).<br>**`A`:** Vinh · **`R`:** Lập |
+| **`1.3.3`** | Nghiên cứu mở rộng TIR (Sandbox) & Chấm từng bước | *(Could-Have)* Thử nghiệm mô hình tự gọi SymPy trong sandbox cô lập (`CN05`, `HT07`) và chấm điểm bước trung gian (`CN06`). *Chỉ làm khi dư thời gian/GPU.* | - Module Sandbox TIR / Thử nghiệm chấm từng bước (`DEL-09`) | Sandbox ngắt an toàn khi timeout; có báo cáo kết quả thử nghiệm.<br>**`A`:** Vinh · **`R`:** My |
+| **`1.4.1`** | Giao diện Web Demo cơ bản: Nhập đề & Xem lời giải | *(Must-Have)* Xây dựng giao diện Web đơn giản cho phép nhập đề (văn bản/LaTeX) và hiển thị lời giải từng bước tiếng Việt. *Phát triển song song bằng dữ liệu Mock.* | - Mã nguồn Web Demo cơ bản (`DEL-10`) | Chạy thông suốt luồng *Nhập đề → Giải từng bước → Hiển thị kết quả*.<br>**`A/R`:** Hoàng |
+| **`1.4.2`** | Hiển thị công thức KaTeX/MathJax & Báo đúng/sai SymPy | *(Should-Have)* Tích hợp hiển thị công thức toán chuẩn đẹp (KaTeX/MathJax) và báo đúng/sai với bài mẫu (hoặc kiểm tra ngược dạng hỗ trợ). | - Giao diện tích hợp KaTeX & trạng thái kiểm chứng (`DEL-11`) | Công thức hiển thị rõ ràng; bài mẫu/dạng hỗ trợ báo đúng/sai chính xác.<br>**`A/R`:** Hoàng |
+| **`1.4.3`** | Đóng gói Docker cho môi trường chạy Demo | *(Should-Have)* Đóng gói ứng dụng Demo bằng Docker để triển khai và chạy lại ổn định trên máy khác. | - `Dockerfile` / cấu hình Docker (`DEL-12`) | Dựng và chạy thành công bản Demo qua Docker.<br>**`A`:** Vinh · **`R`:** Hoàng |
+| **`1.4.4`** | Tiện ích Demo: Bài mẫu, Lịch sử, Rate limit & Tăng tốc | *(Could-Have)* Bổ sung danh sách bài mẫu chọn nhanh (`UI05`), lưu lịch sử kèm DB đơn giản (`UI06`), Rate Limiting (`UI07`) và tăng tốc phản hồi (`HT08`). | - Các tính năng mở rộng trên Web Demo (`DEL-13`) | Hoạt động ổn định nếu được kích hoạt triển khai.<br>**`A/R`:** Hoàng |
+| **`1.5.1`** | Kiểm thử tích hợp toàn hệ thống | *(Must-Have)* Kiểm thử luồng đầu-cuối `Web ↔ Backend ↔ AI/SymPy` để đảm bảo bản Demo chạy ổn định, không lỗi khi bảo vệ. *Phụ thuộc `1.2.3`, `1.3.2`, `1.4.1`.* | - Báo cáo/Checklist kiểm thử tích hợp (`DEL-14`) | Luồng chính chạy thông suốt, không lỗi kết nối hay treo hệ thống.<br>**`A`:** Vinh · **`R`:** Hoàng, Luân, Lập |
+| **`1.5.2`** | Đánh giá đối chứng 3 mốc & KPI | *(Must-Have)* Đánh giá trên tập kiểm thử sạch cho 3 mốc (**Mô hình gốc vs. SFT vs. RL + SymPy**); kiểm tra KPI `Pass@1` (`+5%..+10%`) hoặc kích hoạt phương án dự phòng. | - Bảng số liệu đối chứng 3 mốc (`DEL-15`) | Có đủ số liệu đối chứng trung thực (**Đóng Cổng 3**).<br>**`A`:** Vinh · **`R`:** Luân |
+| **`1.5.3`** | Nhật ký/Biểu đồ Reward curve, Phân tích lỗi & Đối chứng mở rộng | *(Should / Could-Have)* Lưu biểu đồ quá trình huấn luyện (`HT05`), phân tích các dạng lỗi hay mắc (`KT06`) và thí nghiệm đối chứng mở rộng (`KT07` — Could). | - Biểu đồ Reward curve & Báo cáo phân tích lỗi (`DEL-16`) | Biểu đồ và phân tích lỗi khớp 100% với log thực nghiệm.<br>**`A/R`:** Lập · **`R`:** My |
+| **`1.6.1`** | Biên bản họp nhóm, theo dõi tiến độ & Hướng dẫn Demo | *(Should / Could-Have)* Ghi nhận biên bản họp nhóm và bảng theo dõi tiến độ định kỳ (`QL06` — Should); viết tài liệu hướng dẫn sử dụng Demo (`QL07` — Could). | - Tập biên bản họp, bảng tiến độ & Hướng dẫn Demo (`DEL-17`) | Cập nhật đều hàng tuần; hướng dẫn Demo dễ làm theo.<br>**`A/R`:** My |
+| **`1.6.2`** | Báo cáo tổng kết cuối kỳ, Slide bảo vệ & Hồ sơ nộp QLDA | *(Must-Have)* Tổng hợp báo cáo cuối kỳ, slide bảo vệ (`QL05`), biên bản nghiệm thu nội bộ và mở Pull Request nộp bài môn QLDA CNTT. | - Báo cáo tổng kết, Slide & PR nộp bài (`DEL-18`) | Đủ hồ sơ QLDA, số liệu khớp thực nghiệm, nộp đúng hạn.<br>**`A/R`:** Vinh · **`R`:** Cả nhóm |
 
 ---
 
-## 5. Trình tự phụ thuộc kỹ thuật & Cơ chế cập nhật WBS
+## 5. Luồng Phụ Thuộc & Nguyên Tắc Cắt Giảm Tiến Độ
 
-### 5.1. Luồng phụ thuộc theo các Cổng kiểm soát (Stage Gates)
-1. **Nhánh Dữ liệu (`1.2.1` → `1.2.2` → Cổng 1 → `1.2.3`)** và **Nhánh SymPy (`1.3.1` → `1.3.2`)** có thể triển khai song song ngay sau khi hoàn tất giai đoạn `1.1`, nhưng phải trao đổi giao diện chuẩn `\boxed{...}` và từ khóa tiếng Việt giữa `1.2.1` và `1.3.1`.
-2. **Đóng Cổng 2** là điều kiện bắt buộc trước khi vào `1.4.1` → `1.4.2`: phải xong cả `Cold-start SFT` (`1.2.3`) và **100% pass** `pytest` Unit Test của `latex_parser` + `symbolic_verifier` (`1.3.2`).
-3. **Đóng Cổng 3** là điều kiện kích hoạt các gói mở rộng: chỉ chạy `1.3.3` (TIR), `1.4.3` (Process Reward), `1.5.2`–`1.5.4` sau khi vòng lặp **Must-Have** (`1.2.1 → 1.5.1`) cho kết quả đối chứng dương rõ rệt.
-
-### 5.2. Nguyên tắc thay đổi WBS
-Mọi đề xuất thêm mới, tách nhỏ, gộp hoặc cắt giảm gói công việc WBS (`1.1.1` → `1.6.2`) đều phải lập **Phiếu yêu cầu thay đổi (`CR-XXX`)** và cập nhật đồng bộ cùng [`02_tuyen_bo_pham_vi.md`](./02_tuyen_bo_pham_vi.md) và [`04_raci_va_kiem_soat_pham_vi.md`](./04_raci_va_kiem_soat_pham_vi.md) theo đúng quy trình tại [`05_kiem_soat_thay_doi_pham_vi.md`](./05_kiem_soat_thay_doi_pham_vi.md).
+1. **Luồng phụ thuộc kỹ thuật (`Must-Have`):**
+   `Dữ liệu (1.2.1)` → `Bộ chấm SymPy + Timeout + Kiểm thử (1.3.1, 1.3.2)` → `Cold-start SFT (1.2.2)` → `RL GRPO (1.2.3)` → `Đánh giá đối chứng (1.5.2)` → `Tích hợp & Kiểm thử Web Demo (1.4.1, 1.5.1)`.
+   *(Nhóm UI/Web `1.4.1` phát triển song song bằng dữ liệu Mock ngay sau khi chốt cấu trúc dữ liệu giao tiếp).*
+2. **Cắt giảm khi trễ tiến độ:** Nếu gặp rủi ro thiếu GPU hoặc trễ lịch Gantt, cắt bỏ **Could-Have** (`1.3.3`, `1.4.4`, `KT07`, `QL07`) trước, tiếp theo là **Should-Have** (`PV03`, `1.4.2`, `1.4.3`, `1.5.3`, `1.6.1`); giữ nguyên toàn bộ **Must-Have** để đảm bảo nghiệm thu đúng hạn.

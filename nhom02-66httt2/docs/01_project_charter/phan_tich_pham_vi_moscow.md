@@ -1,113 +1,148 @@
-# Phân Tích Phạm Vi Đề Tài & Phân Loại Hạng Mục Theo MoSCoW (v1.0)
+# PHÂN TÍCH PHẠM VI & PHÂN LOẠI HẠNG MỤC THEO MoSCoW
 
+**Môn học:** Quản lý dự án Công nghệ thông tin  
 **Đề tài:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu  
-**Phiên bản mục tiêu:** v1.0 (Hệ thống nghiên cứu & thực nghiệm cốt lõi — NCKH)
+**Phiên bản mục tiêu:** v1.0 (MVP bàn giao cuối môn học)
 
 ---
 
-## Bước 01: Xác định & Phân tích phạm vi đề tài (Scope Analysis)
+## 1. Xác định & Phân tích phạm vi đề tài (Scope Analysis)
 
-### 1.1. Bối cảnh và Mục tiêu
-Các Mô hình ngôn ngữ lớn (LLM) hiện nay thường gặp hạn chế khi giải toán Giải tích (Calculus) bằng tiếng Việt do dễ mắc lỗi biến đổi đại số, tính sai tích phân/giới hạn, lập luận nhảy cóc (ảo giác suy luận) hoặc bị lẫn ngôn ngữ khi suy luận toán học. Trong khi đó, các hệ thống **Tính toán ký hiệu (Symbolic Computation)** như SymPy lại có khả năng tính toán chính xác tuyệt đối nhưng không tự đọc hiểu đề bài ngôn ngữ tự nhiên hay lập chiến lược giải toán.
+### 1.1. Tổng quan & Tiêu chí thành công
 
-Đề tài đặt mục tiêu nâng cao năng lực lập luận toán Giải tích tiếng Việt cho LLM thông qua hai tầng tích hợp giữa **Học tăng cường (RL)** và **Tính toán ký hiệu (SymPy)**:
-1. **Tầng lõi bắt buộc (Symbolic Verifier for RL):** Dùng **SymPy** làm bộ kiểm chứng toán học chính xác nhằm tạo tín hiệu phần thưởng có thể kiểm chứng (Verifiable Rewards) trong quá trình huấn luyện Học tăng cường (kết hợp bước khởi tạo **Cold-start SFT** để cố định ngôn ngữ tiếng Việt và định dạng suy luận).
-2. **Tầng nâng cao (Tool-Integrated Reasoning — TIR):** Nghiên cứu tích hợp cơ chế để LLM chủ động sinh mã gọi SymPy hỗ trợ tính toán các bước biến đổi phức tạp ngay trong chuỗi suy luận.
-3. **Đánh giá định lượng & đối chứng:** Chứng minh mức độ cải thiện năng lực lập luận trên tập kiểm thử Giải tích tiếng Việt thông qua đối chứng khoa học giữa mô hình gốc (Baseline), SFT và mô hình sau huấn luyện RL + SymPy.
+| Nội dung | Mô tả |
+| :--- | :--- |
+| **Vấn đề** | Mô hình ngôn ngữ lớn (LLM) giải toán Giải tích tiếng Việt còn hay tính sai, bỏ bước biến đổi và lẫn ngôn ngữ (Anh/Trung). |
+| **Mục tiêu** | Xây dựng hệ thống Web giải toán Giải tích tiếng Việt từng bước; nâng cao độ chính xác lập luận của LLM bằng Học tăng cường (RL) kết hợp SymPy để kiểm chứng đúng/sai. |
+| **Người dùng** | Sinh viên học Giải tích; Giảng viên đánh giá đồ án môn QLDA CNTT. |
+| **Sản phẩm bàn giao** | Mô hình đã huấn luyện, ứng dụng Web Demo, báo cáo thực nghiệm đối chứng kết quả, bộ hồ sơ quản lý dự án (Charter, WBS, Gantt, RACI, Rủi ro, Slide). |
+| **Tiêu chí nghiệm thu (KPI)** | Luồng chính (*Nhập đề → Giải từng bước → Hiển thị kết quả*) chạy thông suốt; độ chính xác (`Pass@1`) sau RL kỳ vọng tăng tối thiểu **+5% đến +10%** so với mô hình gốc trên tập kiểm thử Giải tích. |
+| **Phương án dự phòng** | Nếu RL chưa tăng độ chính xác như kỳ vọng do giới hạn GPU/dữ liệu, nhóm dùng kết quả tốt nhất đạt được (từ SFT/RL) kết hợp bộ kiểm chứng SymPy và báo cáo phân tích nguyên nhân cụ thể để vẫn nghiệm thu đúng hạn. |
 
 ### 1.2. Phạm vi trong (In-Scope cho v1.0)
-- **Ngôn ngữ mục tiêu:** Chỉ tập trung vào **tiếng Việt** cho `v1.0` (đề bài, chuỗi lập luận từng bước và kết luận cuối đều sử dụng tiếng Việt kết hợp công thức toán chuẩn LaTeX).
-- **Phạm vi kiến thức toán học:** Tập trung chuyên sâu vào **Toán Giải tích (Calculus)**, bao gồm các chủ đề cốt lõi: Giới hạn & tính liên tục (Limits), Đạo hàm & Vi phân (Derivatives), Tích phân bất định/xác định/suy rộng cơ bản (Integrals), Chuỗi số & chuỗi lũy thừa, và Phương trình vi phân cấp 1 & cấp 2 tuyến tính hệ số hằng.
-- **Mô hình nền (Base Model):** Sử dụng LLM mã nguồn mở hỗ trợ tốt tiếng Việt và toán học ở kích thước vừa/nhỏ (`1.5B – 7B` tham số, ví dụ dòng `Qwen2.5` / `Qwen3` Instruct) để phù hợp với tài nguyên GPU thực nghiệm.
-- **Chiến lược huấn luyện:** Kết hợp **Cold-start SFT** (ổn định định dạng và ngôn ngữ tiếng Việt trên chuỗi suy luận mẫu) + **Học tăng cường (RL)** ưu tiên thuật toán **GRPO** (tiết kiệm VRAM hơn PPO nhờ không cần Critic model) cùng kỹ thuật LoRA/QLoRA.
-- **Tính toán ký hiệu:** Sử dụng **SymPy** (Python) để trích xuất biểu thức LaTeX, xử lý chuẩn hóa và kiểm tra tính tương đương toán học (có cơ chế timeout chống treo và kiểm định độ chính xác Verifier) làm tín hiệu thưởng cho RL.
-- **Đánh giá thực nghiệm:** Đo lường định lượng (`Pass@1`, tỷ lệ tuân thủ định dạng, tỷ lệ trích xuất SymPy thành công) và thực hiện phân tích lỗi chuỗi lập luận trên tập kiểm thử Giải tích tiếng Việt.
+- **Kiến thức & Ngôn ngữ:** Giải các bài toán **Giải tích tiếng Việt** (Giới hạn, Đạo hàm, Tích phân là lõi bắt buộc; Chuỗi số & PTVP cơ bản là phần mở rộng ưu tiên sau).
+- **Mô hình & Huấn luyện:** Sử dụng LLM mã nguồn mở cỡ nhỏ (`1.5B`, tối đa `3B` tham số với QLoRA) phù hợp GPU `16GB`; áp dụng khởi động SFT và Học tăng cường (GRPO) với phần thưởng kiểm chứng từ SymPy.
+- **Ứng dụng & Kiểm chứng:** Giao diện Web đơn giản cho phép nhập đề (văn bản/LaTeX) và xem lời giải từng bước tiếng Việt. Với bài mẫu có sẵn đáp án thì SymPy đối chiếu trực tiếp; với đề người dùng tự nhập thì SymPy kiểm tra ngược các dạng hỗ trợ (như đạo hàm ngược nguyên hàm) hoặc ghi nhận trạng thái *"Chưa thể kiểm chứng tự động"*.
 
 ### 1.3. Phạm vi ngoài (Out-of-Scope — loại khỏi v1.0)
-- **Các phân môn toán & ngôn ngữ khác:** Không làm Đại số tuyến tính, Hình học không gian, Xác suất thống kê, Tôpô hay chứng minh định lý sau đại học; chưa mở rộng sang tập kiểm thử đa ngôn ngữ hoặc tiếng Anh thuần ở `v1.0`.
-- **Huấn luyện quy mô lớn:** Không tự huấn luyện mô hình từ đầu (Pre-training) và không huấn luyện các mô hình kích thước lớn (`> 7B` tham số) vượt quá năng lực VRAM thực nghiệm.
-- **Đầu vào đa phương thức:** Không xử lý nhận diện ảnh chụp đề bài hoặc chữ viết tay (Math OCR); chỉ xử lý dữ liệu văn bản kết hợp công thức LaTeX.
-- **Hệ thống sản phẩm thương mại:** Không xây dựng ứng dụng Mobile Native (iOS/Android), hệ thống quản trị người dùng đa vai trò hay tích hợp hệ thống LMS trường học.
+- **Môn học & Ngôn ngữ:** Không làm Đại số tuyến tính, Xác suất thống kê, Hình học và không hỗ trợ đa ngôn ngữ (tiếng Anh/song ngữ).
+- **Mô hình quy mô lớn:** Không tự huấn luyện LLM từ đầu (Pre-training) và không dùng mô hình lớn (`> 3B` / `7B+` tham số).
+- **Đầu vào & Đồ họa:** Không nhận diện ảnh chụp/chữ viết tay (Math OCR) và không vẽ đồ thị 3D tương tác nặng.
+- **Sản phẩm thương mại:** Không làm đăng nhập/phân quyền, thanh toán, ứng dụng Mobile Native (iOS/Android), tích hợp LMS hay hạ tầng chịu tải nhiều người dùng đồng thời.
 
-### 1.4. Giả định và Ràng buộc (Assumptions & Constraints)
-- **Tài nguyên tính toán:** Giới hạn trong `1–2 GPU` phổ thông (mức `24GB – 48GB VRAM/GPU`), bắt buộc dùng LoRA/QLoRA, gradient checkpointing và ưu tiên GRPO để vừa ngân sách bộ nhớ.
-- **Chuẩn hóa đầu vào/đầu ra:** Mô hình phải xuất chuỗi suy luận theo cấu trúc cố định (như thẻ `<think>...</think>` và kết quả cuối trong `\boxed{...}`) để bộ phân tích tự động tách được biểu thức cho SymPy.
-- **An toàn thực thi SymPy:** Mọi thao tác rút gọn/so sánh biểu thức trong vòng lặp RL và chạy mã ở chế độ TIR phải nằm trong sandbox giới hạn thời gian (timeout) để tránh treo tiến trình huấn luyện.
-
----
-
-## Bước 02: Liệt kê các hạng mục công việc / yêu cầu liên quan
-
-Các hạng mục công việc và yêu cầu kỹ thuật của đề tài được chia thành 5 nhóm:
-
-### Nhóm A — Dữ liệu & Tiền xử lý bài toán Giải tích (tiếng Việt)
-- **REQ-01:** Thu thập, biên soạn/dịch có kiểm duyệt và chuẩn hóa tập dữ liệu bài toán Giải tích tiếng Việt (Giới hạn, Đạo hàm, Tích phân, Chuỗi, Phương trình vi phân) về định dạng LaTeX chuẩn kèm đáp án gốc (`\boxed{...}`).
-- **REQ-02:** Phân chia tập dữ liệu `Train (SFT / RL) / Validation / Test` hợp lý theo chuyên đề và độ khó, kiểm soát loại bỏ trùng lặp để đảm bảo không rò rỉ dữ liệu (data leakage).
-- **REQ-03:** Xây dựng tập dữ liệu chuỗi suy luận mẫu tiếng Việt và chạy huấn luyện khởi động (**Cold-start SFT**) nhằm cố định ngôn ngữ tiếng Việt, ổn định định dạng `<think>...</think>` + `\boxed{...}` trước khi vào RL, đồng thời làm mốc đối chứng SFT.
-
-### Nhóm B — Module Tính toán ký hiệu (Symbolic Computation)
-- **REQ-04:** Xây dựng bộ trích xuất (`LaTeX → SymPy Parser`) chuyển đổi đáp án từ chuỗi đầu ra của LLM sang biểu thức **SymPy**, kết hợp làm sạch ký hiệu LaTeX và chuẩn hóa các kết luận tiếng Việt đặc thù (như `vô cùng`, `không tồn tại`, `hội tụ`, `phân kỳ`).
-- **REQ-05:** Xây dựng **Symbolic Verifier** bằng SymPy (tích hợp **Timeout chống treo** và **kiểm tra giá trị số dự phòng**) để kiểm tra tính tương đương toán học cho các dạng Giải tích: sai khác hằng số `C` trong nguyên hàm, biến đổi lượng giác/phân thức, $\pm\infty$/DNE, khoảng hội tụ chuỗi, thế nghiệm kiểm tra PTVP; đồng thời xây dựng **bộ Unit Test** kiểm định độ chính xác của chính Verifier.
-- **REQ-06:** Tích hợp cơ chế gọi công cụ (**Tool-Integrated Reasoning — TIR**) cho phép LLM tự sinh đoạn mã SymPy trong lúc suy luận, thực thi trong **sandbox cô lập có giới hạn thời gian** để tính các bước biến đổi phức tạp.
-
-### Nhóm C — Huấn luyện Học tăng cường (Reinforcement Learning)
-- **REQ-07:** Thiết kế hàm phần thưởng (Reward Function) kết hợp giữa **Format Reward** (tuân thủ thẻ `<think>...</think>`, `\boxed{...}` và ngôn ngữ tiếng Việt) và **Symbolic Accuracy Reward** (tín hiệu đúng/sai từ SymPy Verifier).
-- **REQ-08:** Thiết lập và chạy pipeline huấn luyện RL ưu tiên thuật toán **GRPO** (qua `TRL` / `veRL` / `Unsloth`) với cấu hình LoRA/QLoRA tối ưu VRAM (PPO chỉ dùng làm phương án dự phòng nếu đủ tài nguyên).
-- **REQ-09:** Thử nghiệm chấm điểm từng bước suy luận trung gian (**Process Reward / Reward Shaping**) thay vì chỉ chấm đáp án cuối cùng.
-
-### Nhóm D — Đánh giá, Phân tích & Trình diễn (Evaluation & Demo)
-- **REQ-10:** Xây dựng pipeline đánh giá tự động trên tập Test Giải tích tiếng Việt (đo `Pass@1`, `Format Compliance Rate`, `SymPy Parse Rate`), thực hiện đối chứng 3 mốc cốt lõi: **Baseline → Cold-start SFT → SFT + RL (GRPO + SymPy Verifier)**.
-- **REQ-11:** Thực hiện **Ablation Study mở rộng** (như đối chiếu *RL + Exact String Match* để cô lập hiệu quả của SymPy Verifier, hoặc *RL + TIR* nếu triển khai `REQ-06`) và **Error Analysis** định tính trên tập mẫu đại diện (phân tích tỷ lệ lỗi bước trung gian, trường hợp *"đáp số đúng nhưng lập luận sai"*).
-- **REQ-12:** Tự động ghi nhận nhật ký huấn luyện (reward curve, độ dài chuỗi suy luận) và tổng hợp bảng số liệu chi tiết theo từng chuyên đề Giải tích phục vụ viết báo cáo NCKH.
-- **REQ-13:** Xây dựng giao diện Demo Web đơn giản (`Gradio` hoặc `Streamlit`) để nhập bài toán Giải tích tiếng Việt, hiển thị quá trình lập luận chuẩn LaTeX/KaTeX và kết quả kiểm chứng của SymPy.
-- **REQ-14:** Tối ưu tốc độ suy luận cho giao diện Demo (`Quantization` / `vLLM` serving).
-
-### Nhóm E — Mở rộng tương lai (Ngoài phạm vi v1.0)
-- **REQ-15:** Hỗ trợ đầu vào đa phương thức (nhận diện ảnh chụp / chữ viết tay đề bài — Math OCR).
-- **REQ-16:** Mở rộng sang các phân môn toán học khác (Đại số tuyến tính, Xác suất thống kê, Hình học) và đa ngôn ngữ (tiếng Anh / song ngữ).
-- **REQ-17:** Đóng gói sản phẩm thương mại (ứng dụng Mobile Native iOS/Android, quản trị người dùng đa vai trò, tích hợp LMS).
+### 1.4. Ràng buộc quản lý dự án
+- **Thời gian & Nhân lực:** Thực hiện trong 1 học kỳ bởi nhóm sinh viên (chia vai trò PM/BA, Data/AI, Hạ tầng/Backend, Frontend/QA).
+- **Tài nguyên GPU:** Dùng GPU miễn phí hoặc thuê ngắn hạn (khoảng `16GB VRAM`, có giới hạn thời gian phiên chạy), bắt buộc tối ưu bộ nhớ và lưu checkpoint thường xuyên.
 
 ---
 
-## Bước 03: Phân loại hạng mục theo phương pháp MoSCoW
+## 2. Quy ước phân loại MoSCoW
 
-| Mức ưu tiên | Ý nghĩa cốt lõi | Nguyên tắc áp dụng cho đề tài |
+| Mức | Ý nghĩa | Nguyên tắc quyết định |
 | :--- | :--- | :--- |
-| **M · Must-Have** | Thiếu sẽ không chạy được | Bắt buộc hoàn thành 100% để chứng minh giả thuyết khoa học ở `v1.0`. |
-| **S · Should-Have** | Nên có ở phiên bản v1.0 | Tăng độ sâu đối chứng khoa học, tính thuyết phục và khả năng trình diễn. |
-| **C · Could-Have** | Làm thêm khi còn dư giờ | Tối ưu sâu hơn về reward/tốc độ, có thể cắt giảm nếu thiếu thời gian hoặc GPU. |
-| **W · Won't-Have** | Loại khỏi v1.0 sang v2.0 | Ngoài phạm vi Giải tích tiếng Việt và mục tiêu NCKH cốt lõi của `v1.0`. |
-
-### 3.1. M — Must-Have (Bắt buộc phải có)
-Những hạng mục khép kín vòng lặp thực nghiệm tối thiểu *"Dữ liệu tiếng Việt → Cold-start SFT → SymPy Verifier (đã kiểm định) → Huấn luyện GRPO → Đánh giá đối chứng"*:
-- **REQ-01:** Tập dữ liệu Giải tích tiếng Việt chuẩn hóa LaTeX kèm đáp án gốc (`\boxed{...}`).
-- **REQ-02:** Phân chia tập `Train (SFT / RL) / Validation / Test` sạch, chống rò rỉ dữ liệu.
-- **REQ-03:** Huấn luyện khởi động **Cold-start SFT** bằng tiếng Việt (cố định ngôn ngữ, format suy luận và làm mốc đối chứng SFT).
-- **REQ-04:** Bộ trích xuất `LaTeX → SymPy Parser` xử lý biểu thức và từ khóa kết luận tiếng Việt.
-- **REQ-05:** **Symbolic Verifier** bằng SymPy (có Timeout, numerical fallback và **Unit Test** kiểm định độ tin cậy).
-- **REQ-07:** Hàm phần thưởng (Format Reward + Symbolic Accuracy Reward).
-- **REQ-08:** Pipeline huấn luyện RL bằng **GRPO** chạy hoàn chỉnh trên mô hình `1.5B – 7B` với LoRA/QLoRA.
-- **REQ-10:** Đánh giá định lượng (`Pass@1`, `Format Rate`, `Parse Rate`) đối chứng **Baseline → SFT → SFT + RL (SymPy)**.
-
-### 3.2. S — Should-Have (Nên có ở v1.0)
-Những hạng mục giúp kết quả nghiên cứu chặt chẽ ở chuẩn bài báo/báo cáo NCKH và thuận tiện khi bảo vệ đề tài:
-- **REQ-06:** **Tool-Integrated Reasoning (TIR)** — LLM tự gọi SymPy trong sandbox an toàn khi suy luận.
-- **REQ-11:** **Ablation Study mở rộng** (*RL + Exact String Match*, *RL + TIR*) và **Error Analysis** đánh giá chất lượng lập luận từng bước.
-- **REQ-12:** Hệ thống lưu reward curve, log thực nghiệm và xuất bảng số liệu theo từng chuyên đề Giải tích.
-- **REQ-13:** Giao diện Demo Web đơn giản (`Gradio` / `Streamlit`) hiển thị lời giải tiếng Việt chuẩn LaTeX/KaTeX.
-
-### 3.3. C — Could-Have (Làm thêm khi còn dư giờ)
-Những hạng mục tối ưu chuyên sâu về thuật toán phần thưởng hoặc tốc độ suy luận khi nhóm đã hoàn tất phần cốt lõi:
-- **REQ-09:** Process Reward / Reward Shaping chấm điểm từng bước biến đổi trung gian.
-- **REQ-14:** Tối ưu tốc độ suy luận bằng `Quantization` / `vLLM` cho giao diện Demo.
-
-### 3.4. W — Won't-Have (Loại khỏi v1.0, chuyển sang v2.0)
-Những hạng mục nằm ngoài phạm vi Giải tích tiếng Việt hoặc thuộc định hướng thương mại hóa sản phẩm:
-- **REQ-15:** Nhận diện ảnh đề bài đa phương thức (Math OCR).
-- **REQ-16:** Mở rộng sang Đại số tuyến tính, Xác suất thống kê, Hình học và đa ngôn ngữ (tiếng Anh / song ngữ).
-- **REQ-17:** Phát triển ứng dụng Mobile Native (iOS/Android), hệ thống tài khoản và tích hợp LMS.
+| **M** (Must have) | Bắt buộc có | Thiếu thì dự án không chạy được luồng chính hoặc không đạt mục tiêu môn học. |
+| **S** (Should have) | Nên có | Quan trọng cho trải nghiệm và tính thuyết phục khi báo cáo, thiếu thì hệ thống vẫn chạy. |
+| **C** (Could have) | Có thể có | Làm thêm khi còn dư thời gian và GPU. |
+| **W** (Won't have) | Không làm ở v1.0 | Ngoài phạm vi, chuyển sang phiên bản sau để tránh trễ hạn (scope creep). |
 
 ---
 
-> [!TIP]
-> **Nguyên tắc vận hành v1.0:** Trước khi chạy huấn luyện GRPO (`REQ-08`), bắt buộc phải chạy xong bộ **Unit Test của Parser & Symbolic Verifier (`REQ-04`, `REQ-05`)** để đảm bảo tín hiệu phần thưởng không bị nhiễu hoặc treo tiến trình, đồng thời hoàn tất **Cold-start SFT (`REQ-03`)** để mô hình ổn định tiếng Việt và định dạng `<think>...</think>`. Chỉ mở rộng sang **TIR (`REQ-06`)** hay **Demo Web (`REQ-13`)** sau khi vòng lặp **Must-Have** đã cho kết quả đối chứng dương rõ rệt.
+## 3. Liệt kê và phân loại hạng mục (Mỗi dòng một đầu việc)
+
+### 3.1. Phạm vi đề tài
+
+| Mã | Hạng mục | Mức | Lý do |
+| :--- | :--- | :---: | :--- |
+| PV01 | Bài toán và lời giải bằng tiếng Việt, công thức LaTeX | M | Đúng đối tượng và ngôn ngữ mục tiêu của đề tài |
+| PV02 | Chủ đề Giới hạn, Đạo hàm, Tích phân | M | Nội dung cốt lõi của Giải tích, dễ chuẩn hóa kiểm chứng |
+| PV03 | Chủ đề Chuỗi số, Phương trình vi phân cơ bản | S | Mở rộng độ bao phủ nhưng khó kiểm chứng tự động hơn |
+| PV04 | Đại số tuyến tính, Xác suất thống kê, Hình học | W | Làm phạm vi quá rộng so với 1 học kỳ |
+| PV05 | Hỗ trợ đa ngôn ngữ (tiếng Anh / song ngữ) | W | Không thuộc mục tiêu `v1.0` |
+
+### 3.2. Công nghệ lõi
+
+| Mã | Hạng mục | Mức | Lý do |
+| :--- | :--- | :---: | :--- |
+| CN01 | Mô hình mã nguồn mở cỡ nhỏ (`1.5B`, tối đa `3B` QLoRA) | M | Vừa với GPU `16GB`, đủ khả năng chạy RL ổn định |
+| CN02 | Bộ chấm SymPy kiểm tra đáp án đúng/sai | M | Thành phần "Tính toán ký hiệu" cốt lõi của đề tài |
+| CN03 | Huấn luyện khởi động (Cold-start SFT) | M | Cố định ngôn ngữ tiếng Việt và định dạng trả lời trước RL |
+| CN04 | Huấn luyện Học tăng cường (GRPO) | M | Thành phần "Học tăng cường" cốt lõi của đề tài |
+| CN05 | Mô hình tự gọi SymPy trong lúc giải (TIR) | C | Kỹ thuật nâng cao, tích hợp phức tạp, dễ trễ hạn |
+| CN06 | Chấm điểm từng bước biến đổi trung gian | C | Khó làm và chưa cần thiết để chứng minh mục tiêu `v1.0` |
+| CN07 | Tự huấn luyện từ đầu hoặc dùng mô hình trên `3B–7B` | W | Vượt quá tài nguyên GPU của nhóm sinh viên |
+
+### 3.3. Hạ tầng & Kiến trúc
+
+| Mã | Hạng mục | Mức | Lý do |
+| :--- | :--- | :---: | :--- |
+| HT01 | Môi trường GPU huấn luyện và máy chạy Demo | M | Không có thì không thể huấn luyện và trình diễn |
+| HT02 | Kiến trúc 4 khối: Dữ liệu, Huấn luyện, Kiểm chứng, Demo | M | Tách lớp rõ ràng, dễ chia việc và kiểm thử độc lập |
+| HT03 | Cơ chế Timeout chống treo khi SymPy tính toán | M | Ngăn sập/treo hệ thống khi gặp biểu thức phức tạp |
+| HT04 | Git quản lý mã nguồn; kho lưu trữ dữ liệu và checkpoint | M | Phối hợp nhóm và tránh mất kết quả khi GPU ngắt phiên |
+| HT05 | Lưu nhật ký và biểu đồ quá trình huấn luyện (Reward curve) | S | Làm minh chứng định lượng cho báo cáo đồ án |
+| HT06 | Đóng gói Docker cho môi trường chạy Demo | S | Giúp triển khai và tái lập ổn định trên máy khác |
+| HT07 | Sandbox cô lập cho LLM chạy mã tự do (đi cùng `CN05`) | C | Chỉ cần thiết khi triển khai tính năng tự gọi code SymPy |
+| HT08 | Tăng tốc độ phản hồi (Caching / Quantization) | C | Cải thiện trải nghiệm Demo, không ảnh hưởng tính đúng |
+| HT09 | Hạ tầng chịu tải nhiều người dùng cùng lúc | W | Chưa phải hệ thống thương mại hóa |
+
+### 3.4. Nghiệp vụ & Giao diện
+
+| Mã | Hạng mục | Mức | Lý do |
+| :--- | :--- | :---: | :--- |
+| UI01 | Nhập đề bài dạng văn bản / công thức LaTeX | M | Chức năng đầu vào chính của ứng dụng |
+| UI02 | Hiển thị lời giải từng bước và đáp án trên Web đơn giản | M | Chức năng đầu ra chính, bắt buộc để Demo |
+| UI03 | Hiển thị công thức toán chuẩn đẹp (KaTeX / MathJax) | S | Tăng khả năng đọc hiểu cho người học khi bảo vệ |
+| UI04 | Báo đúng/sai với bài mẫu (hoặc kiểm tra ngược dạng hỗ trợ) | S | Thể hiện trực quan vai trò kiểm chứng của SymPy |
+| UI05 | Danh sách bài mẫu chọn nhanh theo chủ đề | C | Tiện lợi khi trình diễn Demo trước giảng viên |
+| UI06 | Lưu lịch sử bài đã hỏi (kèm Database đơn giản) | C | Tiện ích phụ, MVP `v1.0` chạy không cần trạng thái |
+| UI07 | Giới hạn lượt hỏi cơ bản (Rate Limiting) | C | Chỉ cần nếu công khai đường dẫn Demo ra ngoài |
+| UI08 | Vẽ đồ thị 2D/3D tương tác | W | Tốn nhiều công sức UI, không phải trọng tâm đề tài |
+| UI09 | Nhận diện ảnh chụp, chữ viết tay (Math OCR) | W | Là một bài toán thị giác máy tính riêng biệt |
+| UI10 | Đăng nhập, phân quyền, thanh toán, Mobile App, tích hợp LMS | W | Không phục vụ mục tiêu học thuật của `v1.0` |
+
+### 3.5. Dữ liệu & Kiểm thử
+
+| Mã | Hạng mục | Mức | Lý do |
+| :--- | :--- | :---: | :--- |
+| KT01 | Bộ dữ liệu Giải tích tiếng Việt có đáp án chuẩn | M | Đầu vào bắt buộc cho huấn luyện và đánh giá |
+| KT02 | Chia tập Huấn luyện / Kiểm thử sạch, không trùng lặp | M | Đảm bảo kết quả đánh giá trung thực, không rò rỉ |
+| KT03 | Kiểm thử bộ chấm SymPy trước khi chạy RL | M | Bộ chấm sai sẽ làm mô hình học sai (nhiễu reward) |
+| KT04 | Kiểm thử tích hợp toàn hệ thống (Web ↔ Backend ↔ AI/SymPy) | M | Đảm bảo luồng Demo chạy ổn định, không lỗi khi bảo vệ |
+| KT05 | Đánh giá đối chứng: Mô hình gốc vs. SFT vs. RL + SymPy | M | Minh chứng bắt buộc để kết luận dự án đạt KPI |
+| KT06 | Phân tích các dạng lỗi mô hình hay mắc (Error Analysis) | S | Làm rõ điểm mạnh, điểm yếu trong báo cáo |
+| KT07 | Thí nghiệm đối chứng mở rộng (RL không SymPy, v.v.) | C | Tăng tính thuyết phục nếu còn dư thời gian/GPU |
+
+### 3.6. Quản lý dự án & Tài liệu
+
+| Mã | Hạng mục | Mức | Lý do |
+| :--- | :--- | :---: | :--- |
+| QL01 | Tôn chỉ dự án (Project Charter) | M | Thống nhất mục tiêu, phạm vi và tiêu chí nghiệm thu |
+| QL02 | Phân rã công việc (WBS), lịch Gantt và các mốc (Milestones) | M | Cơ sở lập kế hoạch và theo dõi tiến độ nhóm |
+| QL03 | Ma trận phân công vai trò (RACI) | M | Phân định rõ trách nhiệm từng thành viên |
+| QL04 | Bảng quản lý rủi ro & phương án ứng phó | M | Kiểm soát rủi ro thiếu GPU, thiếu dữ liệu, trễ hạn |
+| QL05 | Báo cáo tổng kết cuối kỳ và Slide bảo vệ | M | Sản phẩm nộp bắt buộc của môn Quản lý dự án CNTT |
+| QL06 | Biên bản họp nhóm và bảng theo dõi tiến độ định kỳ | S | Duy trì kiểm soát tiến độ hàng tuần |
+| QL07 | Tài liệu hướng dẫn sử dụng bản Demo | C | Hỗ trợ giảng viên/người xem tự chạy thử |
+| QL08 | Viết và công bố bài báo khoa học | W | Vượt ngoài yêu cầu của môn học |
+
+---
+
+## 4. Bảng tổng hợp MoSCoW
+
+| Nhóm | **M · Must-Have** | **S · Should-Have** | **C · Could-Have** | **W · Won't-Have** |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phạm vi đề tài** | Tiếng Việt (`PV01`); Giới hạn, Đạo hàm, Tích phân (`PV02`) | Chuỗi số, PT vi phân (`PV03`) | — | Môn toán khác (`PV04`); Đa ngôn ngữ (`PV05`) |
+| **Công nghệ lõi** | Model `1.5B–3B` (`CN01`); SymPy (`CN02`); SFT (`CN03`); GRPO (`CN04`) | — | Tự gọi SymPy (`CN05`); Chấm từng bước (`CN06`) | Pre-train / Model `>3B–7B` (`CN07`) |
+| **Hạ tầng & Kiến trúc** | GPU & máy Demo (`HT01`); 4 khối (`HT02`); Timeout (`HT03`); Git & lưu trữ (`HT04`) | Nhật ký/biểu đồ (`HT05`); Docker (`HT06`) | Sandbox TIR (`HT07`); Tăng tốc trả lời (`HT08`) | Chịu tải nhiều người dùng (`HT09`) |
+| **Nghiệp vụ & Giao diện** | Nhập đề (`UI01`); Xem lời giải trên Web (`UI02`) | KaTeX dễ đọc (`UI03`); Báo đúng/sai bài mẫu (`UI04`) | Bài mẫu (`UI05`); Lịch sử (`UI06`); Rate limit (`UI07`) | Đồ thị 3D (`UI08`); OCR (`UI09`); Auth/Mobile/LMS (`UI10`) |
+| **Dữ liệu & Kiểm thử** | Dữ liệu (`KT01`); Chia tập sạch (`KT02`); Test SymPy (`KT03`); Test hệ thống (`KT04`); Đối chứng (`KT05`) | Phân tích lỗi (`KT06`) | Đối chứng mở rộng (`KT07`) | — |
+| **Quản lý dự án** | Charter (`QL01`); WBS/Gantt (`QL02`); RACI (`QL03`); Rủi ro (`QL04`); Báo cáo/Slide (`QL05`) | Biên bản & theo dõi (`QL06`) | Hướng dẫn Demo (`QL07`) | Bài báo khoa học (`QL08`) |
+
+---
+
+## 5. Nguyên tắc thực hiện & Kiểm soát phạm vi
+
+1. **Thứ tự ưu tiên nghiêm ngặt:** Hoàn thành toàn bộ nhóm **Must-Have** rồi mới đến **Should-Have**, sau đó mới xét **Could-Have**.
+2. **Luồng phụ thuộc kỹ thuật:** Dữ liệu (`KT01`, `KT02`) → Bộ chấm SymPy + Timeout + Kiểm thử (`CN02`, `HT03`, `KT03`) → SFT (`CN03`) → RL (`CN04`) → Đánh giá đối chứng (`KT05`) → Tích hợp & Kiểm thử Web Demo (`UI01`, `UI02`, `KT04`). Nhóm UI/Web có thể phát triển song song bằng dữ liệu giả lập (Mock) để không bị chờ nhóm AI.
+3. **Cắt giảm khi trễ tiến độ:** Nếu gặp rủi ro thiếu GPU hoặc trễ lịch Gantt, cắt bỏ **Could-Have** trước, tiếp theo là **Should-Have**; giữ nguyên **Must-Have** để đảm bảo nghiệm thu đúng hạn.
+4. **Kiểm soát thay đổi (Change Control):** Mọi đề xuất thêm hạng mục mới hoặc thay đổi mức MoSCoW phải được cả nhóm thống nhất, đánh giá tác động lên lịch Gantt và cập nhật lại vào bảng này.
