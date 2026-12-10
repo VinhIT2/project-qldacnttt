@@ -2,8 +2,8 @@
 
 ## 1. Thông Tin Chung
 
-- **Tên nhóm:** nhom02-66htt2
-- **Tên lớp học phần:** 66HTT2
+- **Tên nhóm:** nhom02-66httt2
+- **Tên lớp học phần:** 66HTTT2
 - **Tên đề tài / dự án:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu
 - **Giảng viên hướng dẫn:** TS.Đỗ Oanh Cường
 
@@ -13,11 +13,11 @@
 
 | STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
 | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
-| 1 | [Bùi Quang Vinh] | [2451160852] | [66HTTT2] | Nhóm trưởng | chưa phân | 0% | vinhbuidz2k6@gmail.com |
-| 2 | [Nguyễn Huy Hoàng] | [2451160781] | [66HTTT2] | Thành viên | chưa phân | 0% | Hoangbknk241@gmail.com |
-| 3 | [Nguyễn Hữu Luân] | [2451160808] | [66HTTT2] | Thành viên | chưa phân | 0% | nguyenluan03042006@gmail.com |
-| 4 | [Hà Thị My] | [2451160812] | [66HTTT2] | Thành viên | chưa phân | 0% | hamy14122006@gmail.com |
-| 5 | [Trần Đức Lập] | [2251172404] | [64KTPM2] | Thành viên | chưa phân | 0% | lapdz1969@gmail.com |
+| 1 | [Bùi Quang Vinh] | [2451160852] | [66HTTT2] | Nhóm trưởng | chưa phân | 100% | vinhbuidz2k6@gmail.com |
+| 2 | [Nguyễn Huy Hoàng] | [2451160781] | [66HTTT2] | Thành viên | chưa phân | 100% | Hoangbknk241@gmail.com |
+| 3 | [Nguyễn Hữu Luân] | [2451160808] | [66HTTT2] | Thành viên | chưa phân | 100% | nguyenluan03042006@gmail.com |
+| 4 | [Hà Thị My] | [2451160812] | [66HTTT2] | Thành viên | chưa phân | 100% | hamy14122006@gmail.com |
+| 5 | [Trần Đức Lập] | [2251172404] | [64KTPM2] | Thành viên | chưa phân | 100% | lapdz1969@gmail.com |
 
 ---
 
