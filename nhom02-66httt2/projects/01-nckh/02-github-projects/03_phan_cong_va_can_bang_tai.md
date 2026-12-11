@@ -32,4 +32,15 @@ Dựa trên bảng phân rã 18 gói công việc WBS (`1.1.1` → `1.6.2`) và 
 
 ## (b) Báo Cáo Xử Lý Change Request (`CR-01`) & Mô Phỏng Vòng Đời Issue
 
-*(Phần nội dung này do Nhóm trưởng Bùi Quang Vinh cập nhật)*
+### 1. Kết quả mô phỏng vòng đời hoàn chỉnh trên 02 Issue khởi đầu
+Nhóm đã thực hiện đầy đủ 4 bước vòng đời (`Todo → In Progress → In Review → Done`) gắn với commit trên nhánh `nhom02-66httt2`:
+
+| Issue | Gói WBS | Người thực hiện (`R`) | Commit tham chiếu (`Refs #<id>`) | Người duyệt (`A`) | Trạng thái cuối |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| [#22](https://github.com/VinhIT2/project-qldacnttt/issues/22) | `1.1.1` Tôn chỉ dự án, MoSCoW, Tổng quan & Tuyên bố phạm vi | `HuuLuan-Nguyen` | `6629360` (`Refs #22`) | `VinhIT2` | `Done` *(Closed)* |
+| [#18](https://github.com/VinhIT2/project-qldacnttt/issues/18) | `1.1.2` Lập WBS, Gantt/Milestones, RACI, Rủi ro & Quy trình CR | `tranduclap`, `VinhIT2` | `9e00dcd` (`Refs #18, #35, #36`) | `VinhIT2` | `Done` *(Closed)* |
+
+### 2. Kết quả xử lý tình huống Change Request (`CR-01`)
+- **Issue:** [#21 — `[CR-01] Đề xuất bổ sung chức năng nhận diện ảnh đề bài (Math OCR - UI09)`](https://github.com/VinhIT2/project-qldacnttt/issues/21)
+- **Phân tích tác động:** Hạng mục `UI09` (Math OCR) nằm trong danh sách **`Won't-Have` (`Out-of-Scope`)** của phiên bản `v1.0`, làm tăng ~2–3 tuần tiến độ và vượt ngân sách phần cứng GPU `16GB VRAM`.
+- **Quyết định xử lý:** Nhóm trưởng (`VinhIT2`) **Từ chối (`Rejected`)** đưa vào `v1.0`, chuyển sang backlog `v2.0`, gắn đủ nhãn `type:change-request` + `out-of-scope`, ghi rõ lý do trong bình luận và đóng ở trạng thái **`Close as not planned`**.
