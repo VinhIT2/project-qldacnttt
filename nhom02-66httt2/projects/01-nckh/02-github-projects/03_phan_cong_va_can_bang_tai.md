@@ -1,0 +1,35 @@
+# Phân Công Công Việc & Đánh Giá Cân Bằng Tải (Task 02)
+
+- **Nhóm thực hiện:** Nhóm 02 — Lớp `66HTTT2` (`nhom02-66httt2`)
+- **Đề tài:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu
+- **Liên kết GitHub Project:** https://github.com/users/VinhIT2/projects/4
+
+---
+
+## (a) Bảng Thống Kê & Đánh Giá Cân Bằng Tải (5 Thành Viên)
+
+Dựa trên bảng phân rã 18 gói công việc WBS (`1.1.1` → `1.6.2`) và chỉ số ước lượng thời gian (`Estimate` — đơn vị: giờ công), khối lượng công việc của các thành viên trong nhóm `nhom02-66httt2` được thống kê như sau:
+
+| STT | Thành viên | Tài khoản GitHub | Vai trò chính | Các gói WBS phụ trách chính (`R`) | Các gói WBS phối hợp | Tổng số gói tham gia | Tổng giờ `Estimate` quy đổi | Tỷ trọng tải (%) |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| 1 | **Bùi Quang Vinh** | `VinhIT2` | PM / RL Lead | `1.1.2`, `1.2.3`, `1.6.2` *(chủ trì)* *(+ `CR-01`)* | — | 3 *(+1 CR)* | ~23 giờ *(+1h CR)* | ~16.2% |
+| 2 | **Nguyễn Huy Hoàng** | `Hoangde-v` | Hạ tầng / Frontend | `1.1.3`, `1.4.1`, `1.4.2`, `1.4.3`, `1.4.4` | `1.2.1`, `1.5.1`, `1.6.2` | 8 | ~39 giờ | ~27.5% |
+| 3 | **Nguyễn Hữu Luân** | `HuuLuan-Nguyen` | BA / Data & Đánh giá | `1.1.1`, `1.2.1`, `1.5.2` | `1.5.1`, `1.6.2` | 5 | ~27 giờ | ~19.0% |
+| 4 | **Hà Thị My** | `HaThiMy-206` | AI (SFT) & Theo dõi | `1.2.2`, `1.3.3`, `1.6.1` | `1.1.1`, `1.5.3`, `1.6.2` | 6 | ~30 giờ | ~21.1% |
+| 5 | **Trần Đức Lập** | `tranduclap` | Backend / QA (SymPy) | `1.3.1`, `1.3.2`, `1.5.3` | `1.1.2`, `1.5.1`, `1.6.2` | 6 | ~23 giờ | ~16.2% |
+| **Tổng** | **Cả nhóm (5/5)** | — | — | **18 gói WBS (`1.1.1` → `1.6.2`)** | — | — | **142 giờ** | **100%** |
+
+> *Ghi chú tính toán:* Tổng giờ `Estimate` của toàn bộ 18 gói WBS là **142 giờ** (chưa tính 1 giờ xử lý yêu cầu thay đổi `CR-01` ngoài phạm vi). Với các gói phối hợp nhiều thành viên (`1.1.1`, `1.1.2`, `1.2.1`, `1.5.1`, `1.5.3`, `1.6.2`), giờ công được chia đều theo mức đóng góp thực tế của từng thành viên tham gia.
+
+### Nhận xét và Đánh giá cân bằng tải:
+1. **Phân bổ đồng đều và hợp lý theo năng lực:** Tỷ trọng khối lượng công việc giữa 5 thành viên dao động trong khoảng từ **16.2% đến 27.5%** (trung bình ~28.4 giờ/người), không có thành viên nào bị dồn tải quá mức hoặc thiếu việc.
+2. **Tách biệt rõ ràng các luồng công việc song song:**
+   - **Giai đoạn đầu (`Dec 2026`):** Nhóm chia 3 mũi nhọn chạy song song gồm Dữ liệu (`1.2.1` — Luân, Hoàng), Bộ kiểm chứng SymPy (`1.3.1` — Lập) và Giao diện Web Mock (`1.4.1` — Hoàng), giúp rút ngắn thời gian chờ đợi phụ thuộc.
+   - **Giai đoạn giữa (`Jan 2027`):** Tập trung nguồn lực AI (`1.2.2` — My, `1.2.3` — Vinh) và kiểm thử đối chứng (`1.5.1`, `1.5.2`).
+3. **Kiểm soát rủi ro quá tải bằng ưu tiên MoSCoW:** Các hạng mục thuộc nhóm **Could-Have** có khối lượng lớn (`1.3.3` — 8h của My; `1.4.4` — 8h của Hoàng) được xếp lịch lùi về cuối kỳ (`Jan 29 – Feb 4, 2027`) và chỉ triển khai sau khi hoàn tất toàn bộ 12 gói **Must-Have** cốt lõi.
+
+---
+
+## (b) Báo Cáo Xử Lý Change Request (`CR-01`) & Mô Phỏng Vòng Đời Issue
+
+*(Phần nội dung này do Nhóm trưởng Bùi Quang Vinh cập nhật)*
