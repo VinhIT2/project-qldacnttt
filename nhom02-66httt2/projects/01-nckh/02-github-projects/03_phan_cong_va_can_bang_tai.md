@@ -12,17 +12,17 @@ Dựa trên bảng phân rã 18 gói công việc WBS (`1.1.1` → `1.6.2`) và 
 
 | STT | Thành viên | Tài khoản GitHub | Vai trò chính | Các gói WBS phụ trách chính (`R`) | Các gói WBS phối hợp | Tổng số gói tham gia | Tổng giờ `Estimate` quy đổi | Tỷ trọng tải (%) |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| 1 | **Bùi Quang Vinh** | `VinhIT2` | PM / RL Lead | `1.1.2`, `1.2.3`, `1.6.2` *(chủ trì)* *(+ `CR-01`)* | `1.4.3`, `1.4.4` *(Pair Work)* | 5 *(+1 CR)* | `29.0` giờ *(+1h CR)* | 19.2% |
-| 2 | **Nguyễn Huy Hoàng** | `Hoangde-v` | Hạ tầng / Frontend | `1.1.3`, `1.4.1`, `1.4.2`, `1.4.3`, `1.4.4` | `1.2.1`, `1.5.1`, `1.6.2` | 8 | `32.5` giờ | 21.5% |
-| 3 | **Nguyễn Hữu Luân** | `HuuLuan-Nguyen` | BA / Data & Đánh giá | `1.1.1`, `1.2.1`, `1.5.2` | `1.5.1`, `1.6.2` | 5 | `28.0` giờ | 18.5% |
-| 4 | **Hà Thị My** | `HaThiMy-206` | AI (SFT) & Theo dõi | `1.2.2`, `1.3.3`, `1.6.1` | `1.1.1`, `1.5.3`, `1.6.2` | 6 | `33.5` giờ | 22.2% |
-| 5 | **Trần Đức Lập** | `tranduclap` | Backend / QA (SymPy) | `1.3.1`, `1.3.2`, `1.5.3` | `1.1.2`, `1.5.1`, `1.6.2` | 6 | `28.0` giờ | 18.5% |
-| **Tổng** | **Cả nhóm (5/5)** | — | — | **18 gói WBS (`1.1.1` → `1.6.2`)** | — | — | **`151.0` giờ** | **100%** |
+| 1 | **Bùi Quang Vinh** | `VinhIT2` | PM / RL Lead | `1.1.2`, `1.2.3`, `1.6.2` *(chủ trì)* *(+ `CR-01`)* | `1.4.3`, `1.4.4` *(Pair Work)* | 5 *(+1 CR)* | `56.0` giờ *(+1h CR)* | 19.6% |
+| 2 | **Nguyễn Huy Hoàng** | `Hoangde-v` | Hạ tầng / Frontend | `1.1.3`, `1.4.1`, `1.4.2`, `1.4.3`, `1.4.4` | `1.2.1`, `1.5.1`, `1.6.2` | 8 | `62.0` giờ | 21.8% |
+| 3 | **Nguyễn Hữu Luân** | `HuuLuan-Nguyen` | BA / Data & Đánh giá | `1.1.1`, `1.2.1`, `1.5.2` | `1.5.1`, `1.6.2` | 5 | `50.0` giờ | 17.5% |
+| 4 | **Hà Thị My** | `HaThiMy-206` | AI (SFT) & Theo dõi | `1.2.2`, `1.3.3`, `1.6.1` | `1.1.1`, `1.5.3`, `1.6.2` | 6 | `61.0` giờ | 21.4% |
+| 5 | **Trần Đức Lập** | `tranduclap` | Backend / QA (SymPy) | `1.3.1`, `1.3.2`, `1.5.3` | `1.1.2`, `1.5.1`, `1.6.2` | 6 | `56.0` giờ | 19.6% |
+| **Tổng** | **Cả nhóm (5/5)** | — | — | **18 gói WBS (`1.1.1` → `1.6.2`)** | — | — | **`285.0` giờ** | **100%** |
 
-> *Ghi chú tính toán:* Tổng giờ `Estimate` của toàn bộ 18 gói WBS sau khi đồng bộ với kết quả PERT (`E`) và cân bằng tải tại **Task 03** (`03-uoc-luong-nguon-luc/`) là **151.0 giờ** (chưa tính 1 giờ xử lý `CR-01` và quỹ dự phòng rủi ro `22.65` giờ tách riêng).
+> *Ghi chú tính toán:* Tổng giờ `Estimate` của toàn bộ 18 gói WBS sau khi đồng bộ với kết quả PERT (`E`) và cân bằng tải tại **Task 03** (`03-uoc-luong-nguon-luc/`) là **285.0 giờ** (chưa tính 1 giờ xử lý `CR-01` và quỹ dự phòng rủi ro `42.75` giờ tách riêng).
 
 ### Nhận xét và Đánh giá cân bằng tải:
-1. **Phân bổ đồng đều và hợp lý theo năng lực:** Tỷ trọng khối lượng công việc giữa 5 thành viên dao động trong khoảng từ **18.5% đến 22.2%** (trung bình ~30.2 giờ/người), toàn bộ 5/5 thành viên đạt trạng thái **Tối ưu (`64.4% – 79.8%` `Available Hours`)** sau khi cân bằng tải ở Task 03.
+1. **Phân bổ đồng đều và hợp lý theo năng lực:** Tỷ trọng khối lượng công việc giữa 5 thành viên dao động trong khoảng từ **17.5% đến 21.8%** (trung bình ~57.0 giờ/người), toàn bộ 5/5 thành viên đạt trạng thái **Tối ưu (`68.0% – 83.0%` `Available Hours`)** sau khi cân bằng tải ở Task 03.
 2. **Tách biệt rõ ràng các luồng công việc song song:**
    - **Giai đoạn đầu (`Dec 2026`):** Nhóm chia 3 mũi nhọn chạy song song gồm Dữ liệu (`1.2.1` — Luân, Hoàng), Bộ kiểm chứng SymPy (`1.3.1` — Lập) và Giao diện Web Mock (`1.4.1` — Hoàng), giúp rút ngắn thời gian chờ đợi phụ thuộc.
    - **Giai đoạn giữa (`Jan 2027`):** Tập trung nguồn lực AI (`1.2.2` — My, `1.2.3` — Vinh) và kiểm thử đối chứng (`1.5.1`, `1.5.2`).

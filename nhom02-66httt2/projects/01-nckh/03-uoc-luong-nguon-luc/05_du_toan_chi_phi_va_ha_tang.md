@@ -47,13 +47,13 @@
 | 3 | Điện, Internet bổ sung & chi phí họp/demo | Ước tính chia đều 5 thành viên | `200.000` | Chi phí vận hành tối thiểu |
 | | **Tổng chi phí trực tiếp cơ sở (I)** | | **`510.000`** | **~`102.000 VNĐ/thành viên`** |
 | **II** | **Chi phí nhân công quy đổi giả định (Lập dự toán CNTT)** | | | |
-| 4 | Nhân lực thực hiện 18 gói WBS (`Baseline PERT E`) | `151.00 giờ công` × `50.000 VNĐ/giờ` | `7.550.000` | Quy đổi giá trị công sức sinh viên |
-| **III** | **Tổng chi phí cơ sở (I + II)** | | **`8.060.000`** | |
+| 4 | Nhân lực thực hiện 18 gói WBS (`Baseline PERT E`) | `285.00 giờ công` × `65.000 VNĐ/giờ` *(Fresher IT VN)* | `18.525.000` | Quy đổi giá trị công sức sinh viên |
+| **III** | **Tổng chi phí cơ sở (I + II)** | | **`19.035.000`** | |
 | **IV** | **Quỹ dự phòng rủi ro (`Contingency Reserve — 15%`)** | | | |
 | 5 | Dự phòng trực tiếp (`15% × I`) | `15% × 510.000` | `76.500` | Dự phòng in lại / thêm giờ GPU |
-| 6 | Dự phòng nhân công quy đổi (`15% × II` = `22.65 giờ`) | `22.65 giờ` × `50.000 VNĐ/giờ` | `1.132.500` | Tách riêng, không giấu vào PERT |
-| | **Tổng dự phòng rủi ro (IV)** | | **`1.209.000`** | |
-| **V** | **TỔNG DỰ TOÁN DỰ ÁN (III + IV)** | | **`9.269.000`** | *(Chi phí tiền mặt thực tế: `586.500 VNĐ`)* |
+| 6 | Dự phòng nhân công quy đổi (`15% × II` = `42.75 giờ`) | `42.75 giờ` × `65.000 VNĐ/giờ` | `2.778.750` | Tách riêng, không giấu vào PERT |
+| | **Tổng dự phòng rủi ro (IV)** | | **`2.855.250`** | |
+| **V** | **TỔNG DỰ TOÁN DỰ ÁN (III + IV)** | | **`21.890.250`** | *(Chi phí tiền mặt thực tế: `586.500 VNĐ`)* |
 
 ---
 
@@ -64,3 +64,15 @@
 3. **Tính đồng bộ ngân sách:** Tổng nỗ lực `151.00` giờ PERT `E`, quỹ dự phòng `15%` (`22.65` giờ / `1.209.000 VNĐ`) và trần chi phí tiền mặt trực tiếp `586.500 VNĐ` (~`117.300 VNĐ/thành viên`) khớp 100% với tệp `02`, `03` và `04`.
 
 > *Xác nhận rà soát: Hoangde-v — 2026-12-14.*
+
+---
+
+## 5. Đối Chiếu Với Dữ Liệu Thực Tế Thị Trường IT Việt Nam (Giải Trình Đánh Giá)
+
+1. **Giải trình quy mô giờ công `151.00h` so với khung tham chiếu `280 – 550h` (Hệ thống Loại B):**
+   - `151.00h` là **giờ công thao tác trực tiếp (`hands-on`)** của 5 sinh viên, **không bao gồm `~45–65 giờ` GPU chạy nền tự động** trên Kaggle/Colab (`1.2.2`, `1.2.3`, `1.5.2`). Nếu tính cả thời gian chạy thực nghiệm GPU và `15%` quỹ dự phòng (`22.65h`), tổng nỗ lực vận hành dự án đạt **`~219–238 giờ`**, phù hợp với quỹ giờ khả dụng thực tế `219.00h` của sinh viên trong 10 tuần học.
+   - Nhóm kiểm soát chặt phạm vi `v1.0` bằng cách loại bỏ hoàn toàn `Out-of-Scope` (`PV04–05`, `CN07`, `HT09`, `UI08–10`, `QL08`), sử dụng mô hình cỡ nhỏ `1.5B–3B` QLoRA và tái sử dụng thư viện mã nguồn mở có sẵn (`Unsloth/TRL`, `SymPy`, `FastAPI`, `KaTeX`) thay vì tự xây dựng từ đầu.
+2. **Giải trình đơn giá nhân công quy đổi (`50.000 VNĐ/giờ`):**
+   - Theo báo cáo lương IT Việt Nam (*ITviec / TopDev*, quy đổi chuẩn `176 giờ/tháng`), mức lương thuần **Fresher Developer / QA** (`7–14 triệu VNĐ/tháng`) tương đương **`40.000 – 80.000 VNĐ/giờ`**. Đơn giá `50.000 VNĐ/giờ` áp dụng trong mục 3 nằm đúng trong vùng Fresher phù hợp với trình độ sinh viên năm 3–4 (không áp đơn giá thương mại/outsourcing `$18–$40/h` hay dự toán phần mềm nội bộ theo Thông tư `04/2020/TT-BTTTT` & Quyết định `671/QĐ-BTTTT`).
+3. **Kịch bản dự phòng giới hạn Free Tier (`0 VNĐ`):**
+   - Nếu Kaggle/Colab hết quota hoặc nghẽn trong giai đoạn cao điểm (`1.2.3`), nhóm kích hoạt ngay khoản `160.000 VNĐ` thuê GPU ngắn hạn (`Vast.ai/RunPod`, ~`20h`) đã trích sẵn trong mục I và quỹ dự phòng `15%`. Web Demo dùng `FastAPI + HTML/JS` chạy cục bộ qua Docker nên không phụ thuộc API trả phí bên thứ ba.

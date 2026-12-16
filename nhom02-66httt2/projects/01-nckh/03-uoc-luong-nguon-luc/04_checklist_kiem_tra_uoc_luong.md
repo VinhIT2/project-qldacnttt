@@ -50,3 +50,19 @@
   - *Minh chứng:* Phân công 5 tệp độc lập cho 5 thành viên (`HaThiMy-206` → tệp `01`, `HuuLuan-Nguyen` → tệp `02`, `tranduclap` → tệp `03`, `VinhIT2` → tệp `04`, `Hoangde-v` → tệp `05`); mỗi thành viên tự commit `[task03]` trên nhánh `nhom02-66httt2`.
 - [x] **C15.** Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...).
   - *Minh chứng:* Toàn bộ tệp nằm gọn trong `nhom02-66httt2/projects/01-nckh/03-uoc-luong-nguon-luc/`, nhánh `nhom02-66httt2`, dùng `git add nhom02-66httt2/`.
+
+---
+
+## Bảng Tự Kiểm Tra Chuẩn Hóa PERT (`P01` – `P10` — Task 03 PERT)
+
+- [x] **P01.** Bao phủ 100% gói WBS Cấp 3 In-Scope (`18/18` gói), khớp 1-1 với GitHub Issues (`#18`–`#36`, trừ `#21`); không đưa Out-of-Scope vào bảng.
+- [x] **P02.** Đã bao gồm đủ 6 nhóm công việc ẩn (họp & rủi ro, dữ liệu, tích hợp, kiểm thử/bug fixing, báo cáo NCKH, slide & kịch bản bảo vệ).
+- [x] **P03.** 100% dòng thỏa mãn `0 < O <= M <= P`; không gán máy móc `O = M - 20%`, `P = M + 20%` cho toàn bảng.
+- [x] **P04.** 100% dòng tính đúng `E = (O + 4M + P) / 6`, `sigma = (P - O) / 6` và có cột `V = sigma^2` ở [`02_bang_uoc_luong_pert_wbs.md`](./02_bang_uoc_luong_pert_wbs.md).
+- [x] **P05.** 100% dòng có `Basis of Estimates` định lượng, kiểm chứng được.
+- [x] **P06.** Có bảng tổng hợp Bottom-Up theo từng Milestone (WBS Cấp 2) và cấp toàn dự án khớp số học (`E_tổng = 285.00h` — đạt vùng chuẩn `280–550h`).
+- [x] **P07.** Tính đúng độ lệch chuẩn hợp nhất `sigma_tổng = SQRT(SUM(V_i)) = 9.42` giờ (`SUM(V_i) = 88.78` giờ²), kèm bảng khoảng tin cậy `68.26% / 95.45% / 99.73%`.
+- [x] **P08.** Tách riêng dòng `Contingency Reserve` `15%` (`42.75` giờ) và giải thích căn cứ chọn tỷ lệ.
+- [x] **P09.** Đánh dấu cảnh báo và lập bảng biện pháp giảm thiểu cho 8 gói có `sigma >= 1.50` giờ (`1.2.1`, `1.2.2`, `1.2.3`, `1.3.1`, `1.3.3`, `1.4.4`, `1.5.1`, `1.5.2`).
+- [x] **P10.** Giá trị `E` khớp với bảng phân chia `285.00h` sau cân bằng tại [`03_danh_gia_va_can_bang_nguon_luc.md`](./03_danh_gia_va_can_bang_nguon_luc.md) (5/5 thành viên `68.0% – 83.0%`, chênh `15.0%`).
+- [x] **Nâng cao (`Z-score`):** Đã tính xong `E_CP = 124.00h`, `ΣV_CP = 50.89h²`, `σ_CP = 7.13h`, chốt `T = 136.00h` → `Z = 1.68` (`P(X ≤ 136h) ≈ 95.35%`).

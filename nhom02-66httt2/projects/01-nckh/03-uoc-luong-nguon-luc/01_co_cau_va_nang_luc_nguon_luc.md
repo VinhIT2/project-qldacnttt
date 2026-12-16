@@ -68,8 +68,8 @@ RBS — Nguồn lực Dự án Giải toán Giải tích tiếng Việt (v1.0)
 
 ### 3.1. Giả định lịch học & hệ số hiệu suất (`Focus Factor`)
 - **Khung thời gian toàn dự án:** `2026-12-01` → `2027-02-07` (**10 tuần**).
-  - **08 tuần học bình thường:** Mỗi sinh viên trừ lịch học chính khóa, làm bài tập các môn khác và sinh hoạt cá nhân, còn quỹ giờ thô dành cho NCKH/QLDA từ `6.0 – 7.0` giờ/tuần.
-  - **02 tuần cao điểm thi cuối kỳ / cận Tết:** Giảm quỹ giờ thô xuống còn `4.0` giờ/tuần.
+  - **08 tuần học bình thường:** Mỗi sinh viên trừ lịch học chính khóa, làm bài tập các môn khác và sinh hoạt cá nhân, còn quỹ giờ thô dành cho NCKH/QLDA từ `10.5 – 11.5` giờ/tuần (~`1.5h/ngày`).
+  - **02 tuần cao điểm thi cuối kỳ / cận Tết:** Giảm quỹ giờ thô xuống còn `7.0` giờ/tuần.
 - **Hệ số hiệu suất thực tế (`Focus Factor`):** Áp dụng **`0.75`** *(nằm trong chuẩn `0.70 – 0.80`)* để phản ánh thời gian chuyển đổi ngữ cảnh, đọc tài liệu, họp phát sinh và gián đoạn kỹ thuật.
 - **Công thức tính:**
   ```text
@@ -81,22 +81,22 @@ RBS — Nguồn lực Dự án Giải toán Giải tích tiếng Việt (v1.0)
 
 | Thành viên | Tuần bình thường (8 tuần) | Tuần thi / cao điểm (2 tuần) | Tổng giờ thô (Gross) | Focus Factor | **Quỹ giờ khả dụng (`Available Hours`)** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Bùi Quang Vinh** (`VinhIT2`) | `8 × 6.5h = 52.0h` | `2 × 4.0h = 8.0h` | `60.0h` | `0.75` | **`45.0` giờ** |
-| **Nguyễn Huy Hoàng** (`Hoangde-v`) | `8 × 7.0h = 56.0h` | `2 × 4.0h = 8.0h` | `64.0h` | `0.75` | **`48.0` giờ** |
-| **Nguyễn Hữu Luân** (`HuuLuan-Nguyen`) | `8 × 6.0h = 48.0h` | `2 × 4.0h = 8.0h` | `56.0h` | `0.75` | **`42.0` giờ** |
-| **Hà Thị My** (`HaThiMy-206`) | `8 × 6.0h = 48.0h` | `2 × 4.0h = 8.0h` | `56.0h` | `0.75` | **`42.0` giờ** |
-| **Trần Đức Lập** (`tranduclap`) | `8 × 6.0h = 48.0h` | `2 × 4.0h = 8.0h` | `56.0h` | `0.75` | **`42.0` giờ** |
-| **Tổng cả nhóm** | **`252.0h`** | **`40.0h`** | **`292.0h`** | **`0.75`** | **`219.0` giờ** |
+| **Bùi Quang Vinh** (`VinhIT2`) | `8 × 11.0h = 88.0h` | `2 × 7.0h = 14.0h` | `102.0h` | `0.75` | **`76.50` giờ** |
+| **Nguyễn Huy Hoàng** (`Hoangde-v`) | `8 × 11.5h = 92.0h` | `2 × 7.0h = 14.0h` | `106.0h` | `0.75` | **`79.50` giờ** |
+| **Nguyễn Hữu Luân** (`HuuLuan-Nguyen`) | `8 × 10.5h = 84.0h` | `2 × 7.0h = 14.0h` | `98.0h` | `0.75` | **`73.50` giờ** |
+| **Hà Thị My** (`HaThiMy-206`) | `8 × 10.5h = 84.0h` | `2 × 7.0h = 14.0h` | `98.0h` | `0.75` | **`73.50` giờ** |
+| **Trần Đức Lập** (`tranduclap`) | `8 × 10.5h = 84.0h` | `2 × 7.0h = 14.0h` | `98.0h` | `0.75` | **`73.50` giờ** |
+| **Tổng cả nhóm** | **`432.0h`** | **`70.0h`** | **`502.0h`** | **`0.75`** | **`376.50` giờ** |
 
 ### 3.3. Phân bổ quỹ giờ khả dụng theo 3 giai đoạn lớn (theo dòng thời gian Gantt)
 Để đánh giá chính xác điểm nghẽn cục bộ (không chỉ cộng dồn cuối kỳ), quỹ giờ khả dụng được chia theo 3 cửa sổ thời gian thực tế (trong đó các Milestone `1.2`, `1.3`, `1.4` chạy song song từ `2026-12-15` đến `2027-01-28`):
 
 | Giai đoạn thời gian | Số tuần | Các Milestone diễn ra | Vinh | Hoàng | Luân | My | Lập | Tổng nhóm |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Cửa sổ 1:** `2026-12-01 → 2026-12-14` | 2 tuần | `1.1` + một phần `1.6.1` | `9.75h` | `10.50h` | `9.00h` | `9.00h` | `9.00h` | **`47.25h`** |
-| **Cửa sổ 2:** `2026-12-15 → 2027-01-20` *(có 2 tuần thi)* | 5 tuần | `1.2` + `1.3.1–1.3.2` + `1.4.1, 1.4.3` + `1.6.1` | `20.63h` | `21.75h` | `19.50h` | `19.50h` | `19.50h` | **`100.88h`** |
-| **Cửa sổ 3:** `2027-01-21 → 2027-02-07` | 3 tuần | `1.3.3` + `1.4.2, 1.4.4` + `1.5` + `1.6` | `14.62h` | `15.75h` | `13.50h` | `13.50h` | `13.50h` | **`70.87h`** |
-| **Tổng cộng** | **10 tuần** | **Toàn bộ 6 Milestones (`1.1` → `1.6`)** | **`45.00h`** | **`48.00h`** | **`42.00h`** | **`42.00h`** | **`42.00h`** | **`219.00h`** |
+| **Cửa sổ 1:** `2026-12-01 → 2026-12-14` | 2 tuần | `1.1` + một phần `1.6.1` | `16.50h` | `17.25h` | `15.75h` | `15.75h` | `15.75h` | **`81.00h`** |
+| **Cửa sổ 2:** `2026-12-15 → 2027-01-20` *(có 2 tuần thi)* | 5 tuần | `1.2` + `1.3.1–1.3.2` + `1.4.1, 1.4.3` + `1.6.1` | `35.25h` | `36.38h` | `34.13h` | `34.13h` | `34.13h` | **`174.02h`** |
+| **Cửa sổ 3:** `2027-01-21 → 2027-02-07` | 3 tuần | `1.3.3` + `1.4.2, 1.4.4` + `1.5` + `1.6` | `24.75h` | `25.87h` | `23.62h` | `23.62h` | `23.62h` | **`121.48h`** |
+| **Tổng cộng** | **10 tuần** | **Toàn bộ 6 Milestones (`1.1` → `1.6`)** | **`76.50h`** | **`79.50h`** | **`73.50h`** | **`73.50h`** | **`73.50h`** | **`376.50h`** |
 
 ---
 
