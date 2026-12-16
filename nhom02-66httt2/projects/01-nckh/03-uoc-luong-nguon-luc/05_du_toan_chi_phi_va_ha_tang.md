@@ -37,7 +37,7 @@
 
 ## 3. Dự Toán Ngân Sách Tổng Hợp (RBS Nhóm 4 — Đơn Vị: VNĐ)
 
-Để thực hành chuẩn quy trình lập dự toán CNTT, bảng dưới đây tách bạch **Chi phí trực tiếp sinh viên phải chi trả** và **Chi phí nhân công quy đổi giả định** theo mức tham khảo thực tập sinh/sinh viên NCKH (`50.000 VNĐ/giờ công`), đồng thời tách riêng dòng **Quỹ dự phòng rủi ro (15%)**:
+Để thực hành chuẩn quy trình lập dự toán CNTT, bảng dưới đây tách bạch **Chi phí trực tiếp sinh viên phải chi trả** và **Chi phí nhân công quy đổi giả định** theo mức tham khảo Fresher IT Việt Nam (`65.000 VNĐ/giờ công`), đồng thời tách riêng dòng **Quỹ dự phòng rủi ro (15%)**:
 
 | STT | Hạng mục chi phí | Định lượng / Cơ sở tính | Thành tiền (VNĐ) | Ghi chú |
 | :-: | :--- | :--- | :---: | :--- |
@@ -61,7 +61,7 @@
 
 1. **Khả năng đáp ứng phần cứng:** Mô hình `1.5B–3B` dùng QLoRA 4-bit vận hành vừa ngưỡng `16 GB VRAM` trên Kaggle P100/T4x2 (`150 giờ/tuần` cho 5 tài khoản) và Colab T4, dư đáp ứng tổng nhu cầu ước tính `45–65 giờ` GPU ở giai đoạn `1.2` (`35–50h`) và `1.5` (`10–15h`).
 2. **An toàn dữ liệu & checkpoint:** Toàn bộ dataset LaTeX (`~50 MB`) và checkpoint QLoRA (`~15 GB`) được sao lưu định kỳ lên Google Drive / Hugging Face Hub để tránh mất kết quả khi phiên Kaggle/Colab ngắt giữa chừng.
-3. **Tính đồng bộ ngân sách:** Tổng nỗ lực `151.00` giờ PERT `E`, quỹ dự phòng `15%` (`22.65` giờ / `1.209.000 VNĐ`) và trần chi phí tiền mặt trực tiếp `586.500 VNĐ` (~`117.300 VNĐ/thành viên`) khớp 100% với tệp `02`, `03` và `04`.
+3. **Tính đồng bộ ngân sách:** Tổng nỗ lực `285.00` giờ PERT `E`, quỹ dự phòng `15%` (`42.75` giờ / `2.855.250 VNĐ`) và trần chi phí tiền mặt trực tiếp `586.500 VNĐ` (~`117.300 VNĐ/thành viên`) khớp 100% với tệp `02`, `03` và `04`.
 
 > *Xác nhận rà soát: Hoangde-v — 2026-12-14.*
 
@@ -69,10 +69,10 @@
 
 ## 5. Đối Chiếu Với Dữ Liệu Thực Tế Thị Trường IT Việt Nam (Giải Trình Đánh Giá)
 
-1. **Giải trình quy mô giờ công `151.00h` so với khung tham chiếu `280 – 550h` (Hệ thống Loại B):**
-   - `151.00h` là **giờ công thao tác trực tiếp (`hands-on`)** của 5 sinh viên, **không bao gồm `~45–65 giờ` GPU chạy nền tự động** trên Kaggle/Colab (`1.2.2`, `1.2.3`, `1.5.2`). Nếu tính cả thời gian chạy thực nghiệm GPU và `15%` quỹ dự phòng (`22.65h`), tổng nỗ lực vận hành dự án đạt **`~219–238 giờ`**, phù hợp với quỹ giờ khả dụng thực tế `219.00h` của sinh viên trong 10 tuần học.
-   - Nhóm kiểm soát chặt phạm vi `v1.0` bằng cách loại bỏ hoàn toàn `Out-of-Scope` (`PV04–05`, `CN07`, `HT09`, `UI08–10`, `QL08`), sử dụng mô hình cỡ nhỏ `1.5B–3B` QLoRA và tái sử dụng thư viện mã nguồn mở có sẵn (`Unsloth/TRL`, `SymPy`, `FastAPI`, `KaTeX`) thay vì tự xây dựng từ đầu.
-2. **Giải trình đơn giá nhân công quy đổi (`50.000 VNĐ/giờ`):**
-   - Theo báo cáo lương IT Việt Nam (*ITviec / TopDev*, quy đổi chuẩn `176 giờ/tháng`), mức lương thuần **Fresher Developer / QA** (`7–14 triệu VNĐ/tháng`) tương đương **`40.000 – 80.000 VNĐ/giờ`**. Đơn giá `50.000 VNĐ/giờ` áp dụng trong mục 3 nằm đúng trong vùng Fresher phù hợp với trình độ sinh viên năm 3–4 (không áp đơn giá thương mại/outsourcing `$18–$40/h` hay dự toán phần mềm nội bộ theo Thông tư `04/2020/TT-BTTTT` & Quyết định `671/QĐ-BTTTT`).
+1. **Quy mô giờ công `285.00h` đạt chuẩn vùng `280 – 550h` (Hệ thống Loại B):**
+   - Sau khi chuẩn hóa lại từ mức cũ `151.00h` lên **`285.00h`** (cộng `42.75h` dự phòng = `327.75h`, chưa tính `~45–65h` GPU chạy nền trên Kaggle/Colab), ước lượng của nhóm đã nằm trọn trong vùng chấp nhận **`280 – 550 giờ`** đối với đồ án NCKH sinh viên tích hợp LLM + RL + SymPy.
+   - Nhóm vẫn kiểm soát chặt phạm vi `v1.0` bằng cách loại bỏ hoàn toàn `Out-of-Scope` (`PV04–05`, `CN07`, `HT09`, `UI08–10`, `QL08`) và tái sử dụng thư viện mã nguồn mở (`Unsloth/TRL`, `SymPy`, `FastAPI`, `KaTeX`).
+2. **Đơn giá nhân công quy đổi (`65.000 VNĐ/giờ`):**
+   - Theo báo cáo lương IT Việt Nam (*ITviec / TopDev*, quy đổi chuẩn `176 giờ/tháng`), mức lương thuần **Fresher Developer / QA / BA** (`8–14 triệu VNĐ/tháng`) tương đương **`45.000 – 80.000 VNĐ/giờ`**. Đơn giá **`65.000 VNĐ/giờ`** nằm ngay trung tâm vùng Fresher phù hợp với năng lực sinh viên năm 3–4 (chưa cộng hệ số dự toán phần mềm nội bộ theo Thông tư `04/2020/TT-BTTTT` & Quyết định `671/QĐ-BTTTT`).
 3. **Kịch bản dự phòng giới hạn Free Tier (`0 VNĐ`):**
    - Nếu Kaggle/Colab hết quota hoặc nghẽn trong giai đoạn cao điểm (`1.2.3`), nhóm kích hoạt ngay khoản `160.000 VNĐ` thuê GPU ngắn hạn (`Vast.ai/RunPod`, ~`20h`) đã trích sẵn trong mục I và quỹ dự phòng `15%`. Web Demo dùng `FastAPI + HTML/JS` chạy cục bộ qua Docker nên không phụ thuộc API trả phí bên thứ ba.

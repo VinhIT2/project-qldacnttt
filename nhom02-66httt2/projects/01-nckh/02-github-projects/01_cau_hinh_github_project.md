@@ -63,7 +63,7 @@ Toàn bộ 18 gói công việc trong cây WBS được gom vào **06 Milestones
 | **`Status`** | Single Select | `Todo`, `In Progress`, `In Review`, `Done` | Theo dõi vòng đời thực hiện và duyệt (`A`) cho từng thẻ |
 | **`Phase`** | Single Select | `GĐ1 - Khởi tạo & Phạm vi`, `GĐ2 - Dữ liệu & Huấn luyện`, `GĐ3 - Kiểm chứng SymPy`, `GĐ4 - Web Demo & Đóng gói`, `GĐ5 - Kiểm thử & Đánh giá`, `GĐ6 - Báo cáo & Nghiệm thu`, `Kiểm soát thay đổi` | Phân nhóm công việc theo 6 giai đoạn dự án + luồng CR |
 | **`Priority`** | Single Select | `High`, `Medium`, `Low` | Ánh xạ mức ưu tiên MoSCoW (`Must` / `Should` / `Could`) |
-| **`Estimate`** | Number | Đơn vị: **giờ công** *(tổng `151.0` giờ PERT `E` cho 18 WBS + `1` giờ `CR-01`)* | Đo lường và đánh giá cân bằng tải giữa 5 thành viên |
+| **`Estimate`** | Number | Đơn vị: **giờ công** *(tổng `285.0` giờ PERT `E` cho 18 WBS + `1` giờ `CR-01`)* | Đo lường và đánh giá cân bằng tải giữa 5 thành viên |
 | **`Start Date`** | Date | Định dạng `YYYY-MM-DD` | Mốc bắt đầu triển khai gói công việc trên Roadmap |
 | **`Target Date`** | Date | Định dạng `YYYY-MM-DD` | Hạn hoàn thành mục tiêu phục vụ kiểm soát tiến độ |
 

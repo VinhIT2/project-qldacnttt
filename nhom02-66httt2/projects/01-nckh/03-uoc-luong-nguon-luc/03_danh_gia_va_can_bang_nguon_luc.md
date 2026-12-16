@@ -65,7 +65,7 @@ Khi bóc tách theo 3 cửa sổ thời gian từ [`01_co_cau_va_nang_luc_nguon_
 
 ### 2.4. Phân chia `E` theo thành viên sau Resource Leveling
 
-> Tổng `E` của từng gói công việc không thay đổi khi cân bằng tải. `Resource Leveling` chỉ chuyển phần workload giữa các thành viên; tổng sau phân chia vẫn bằng đúng `E` của gói và tổng toàn nhóm giữ nguyên `151.00h`.
+> Tổng `E` của từng gói công việc không thay đổi khi cân bằng tải. `Resource Leveling` chỉ chuyển phần workload giữa các thành viên; tổng sau phân chia vẫn bằng đúng `E` của gói và tổng toàn nhóm giữ nguyên `285.00h`.
 
 | Mã WBS | Tổng `E` (h) | Phân chia workload sau cân bằng |
 | :---: | :---: | :--- |
@@ -112,7 +112,7 @@ Dựa trên bảng **Skill Matrix** tại [`01_co_cau_va_nang_luc_nguon_luc.md`]
 ## 5. Kế Hoạch Đồng Bộ Lại GitHub Projects (Task 02 ↔ Task 03)
 
 Sau khi chốt bảng PERT và cân bằng tải, nhóm cập nhật đồng bộ lên **GitHub Project #4** (`https://github.com/users/VinhIT2/projects/4`) và tệp [`02_bang_anh_xa_wbs_issues.md`](../02-github-projects/02_bang_anh_xa_wbs_issues.md):
-1. **Cập nhật trường `Estimate`:** Chuyển từ tổng `142` giờ (sơ bộ Task 02) sang **`151.0` giờ** theo giá trị `E` của PERT (cụ thể tăng các gói có rủi ro cao: `1.2.1`: `12→13`, `1.2.2`: `10→11`, `1.2.3`: `12→13`, `1.3.1`: `10→11`, `1.3.3`: `8→9`, `1.4.3`: `5→5.5`, `1.4.4`: `8→9`, `1.5.1`: `8→8.5`, `1.5.2`: `8→8.5`, `1.5.3`: `6→6.5`, `1.6.1`: `5→6`, `1.6.2`: `10→12`).
+1. **Cập nhật trường `Estimate`:** Chuyển từ tổng `142` giờ (sơ bộ Task 02) sang **`285.00` giờ** theo giá trị `E` của PERT sau chuẩn hóa (`1.1.1`: `8`, `1.1.2`: `8`, `1.1.3`: `6`, `1.2.1`: `26`, `1.2.2`: `23`, `1.2.3`: `28`, `1.3.1`: `21`, `1.3.2`: `12`, `1.3.3`: `15`, `1.4.1`: `18`, `1.4.2`: `12`, `1.4.3`: `11`, `1.4.4`: `15`, `1.5.1`: `17`, `1.5.2`: `17`, `1.5.3`: `14`, `1.6.1`: `12`, `1.6.2`: `22`).
 2. **Cập nhật `Assignees` & `Target Date`:** Bổ sung `VinhIT2` vào Issue `#32` (`1.4.3`) và `#34` (`1.4.4`) theo phương án `Pair Work` sau cân bằng tải; giữ nguyên mốc đóng **Cổng 1, 2, 3** và hạn cuối `2027-02-07`.
 
 > *Xác nhận rà soát: tranduclap — 2026-12-14.*

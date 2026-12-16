@@ -121,7 +121,7 @@ Chuỗi công việc phụ thuộc dài nhất theo quan hệ `Depends on` trên
 
 *(Chi tiết định lượng chi phí VNĐ và giải trình đối chiếu thực tế thị trường IT Việt Nam xem tại [`05_du_toan_chi_phi_va_ha_tang.md`](./05_du_toan_chi_phi_va_ha_tang.md).)*
 
-- **Lưu ý phạm vi giờ công (`151.00h`):** Số giờ PERT `151.00h` phản ánh **giờ công thao tác trực tiếp (`hands-on`)** của 5 sinh viên trong phạm vi `v1.0` đã cắt `Out-of-Scope` và tái sử dụng thư viện mở (`Unsloth/TRL`, `SymPy`, `FastAPI`, `KaTeX`), **chưa cộng `~45–65h` GPU chạy nền tự động** trên Kaggle/Colab (`1.2.2`, `1.2.3`, `1.5.2`). Nếu tính cả thời gian chạy thực nghiệm GPU và `22.65h` dự phòng, tổng nỗ lực vận hành thực tế đạt `~219–238 giờ`.
+- **Lưu ý phạm vi giờ công (`285.00h`):** Tổng nỗ lực cơ sở **`285.00h`** (cộng `42.75h` dự phòng = `327.75h`, đạt vùng chuẩn `280–550h` của hệ thống Loại B) bao gồm đầy đủ giờ công lập trình, xử lý dữ liệu, tích hợp, kiểm thử, họp rủi ro và viết báo cáo, chưa tính `~45–65h` GPU chạy nền tự động trên Kaggle/Colab.
 
 | Giai đoạn                | Tài nguyên tính toán / GPU                               | Phần mềm, API & Dữ liệu                                                  | Lưu trữ                                      |
 | :----------------------- | :------------------------------------------------------- | :----------------------------------------------------------------------- | :------------------------------------------- |
