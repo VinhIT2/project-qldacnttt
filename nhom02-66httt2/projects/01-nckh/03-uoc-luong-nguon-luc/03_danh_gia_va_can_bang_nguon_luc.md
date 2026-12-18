@@ -38,7 +38,7 @@ Khi bóc tách theo 3 cửa sổ thời gian từ [`01_co_cau_va_nang_luc_nguon_
 ### 2.1. Các hành động điều chỉnh cụ thể
 1. **San tải dữ liệu `1.2.1` (Cửa sổ 2):** Chuyển `6.00h` công việc chuẩn hóa LaTeX & kiểm tra trùng lặp từ `Hoangde-v` (`12.0h → 6.0h`) sang `HuuLuan-Nguyen` (`14.0h → 20.0h`) để Hoàng tập trung hoàn thành Web Mock `1.4.1` đúng hạn.
 2. **Ghép cặp (`Pair Work`) cho `1.4.3` Docker & `1.4.4` Tiện ích Backend (Cửa sổ 2–3):** `VinhIT2` (đang dư tải `52.3%`) nhận phụ trách phần cấu hình `Dockerfile` backend (`1.4.3`: Vinh `7.0h`, Hoàng `4.0h`) và phần Rate limit / API caching (`1.4.4`: Vinh `7.0h`, Hoàng `8.0h`).
-3. **Điều phối tải `1.5.3` & `1.6.2` (Cửa sổ 3):** Chuyển `3.00h` phân tích lỗi ở `1.5.3` từ `HaThiMy-206` (`7.0h → 4.0h`) sang `tranduclap` (`7.0h → 10.0h`); ở `1.6.2`, `VinhIT2` (`8.0h → 10.0h`) và `HuuLuan-Nguyen` (`3.0h → 4.0h`) gánh thêm phần tổng hợp báo cáo để giảm tải cho `Hoangde-v` (`4.0h → 2.0h`), `HaThiMy-206` (`3.5h → 3.0h`), `tranduclap` (`3.5h → 3.0h`).
+3. **Điều phối tải `1.5.3`, `1.6.2` & dãn lịch `1.4.2` (Resource Leveling CS3):** Chuyển `3.00h` phân tích lỗi ở `1.5.3` từ `HaThiMy-206` (`7.0h → 4.0h`) sang `tranduclap` (`7.0h → 10.0h`); ở `1.6.2`, `VinhIT2` (`8.0h → 10.0h`) và `HuuLuan-Nguyen` (`3.0h → 4.0h`) gánh thêm phần tổng hợp báo cáo để giảm tải cho `Hoangde-v` (`4.0h → 2.0h`), `HaThiMy-206` (`3.5h → 3.0h`), `tranduclap` (`3.5h → 3.0h`). Đồng thời cho gói `1.4.2` (`#33`) khởi động sớm từ `2027-01-11` (`6.00h` cuối CS2 + `6.00h` đầu CS3), giúp tải Cửa sổ 3 của `Hoangde-v` giảm còn `22.00h / 25.87h = 85.0%` (CS2 là `34.00h / 36.38h = 93.5%`, không vượt `100%`).
 
 ### 2.2. Bảng so sánh Trước – Sau điều chỉnh (`Utilization %`)
 
@@ -102,7 +102,7 @@ Dựa trên bảng **Skill Matrix** tại [`01_co_cau_va_nang_luc_nguon_luc.md`]
 ## 4. Đánh Giá Tính Khả Thi Hạ Tầng, Dữ Liệu & Ngân Sách (5 Câu Hỏi TH3)
 
 1. **Dataset có nguồn tải hợp pháp, giấy phép phù hợp không?** Có — bộ dữ liệu ~`400–600` bài Giải tích tiếng Việt được tự biên soạn và chuẩn hóa từ học liệu/giáo trình mở phục vụ học thuật, không vi phạm bản quyền thương mại (xem [`05_du_toan_chi_phi_va_ha_tang.md`](./05_du_toan_chi_phi_va_ha_tang.md)).
-2. **Số bản ghi đã gán nhãn có phù hợp thời gian không?** Có — với ~`400–600` bài (3 chủ đề lõi), quỹ `13.0h` của `HuuLuan-Nguyen` (`11.0h`) và `Hoangde-v` (`2.0h`) kết hợp script lọc trùng tự động hoàn toàn khả thi trong cửa sổ `2026-12-15 → 2026-12-28` (Issue `#27`).
+2. **Số bản ghi đã gán nhãn có phù hợp thời gian không?** Có — với ~`400–600` bài (3 chủ đề lõi), quỹ `26.00h` của `HuuLuan-Nguyen` (`20.00h`) và `Hoangde-v` (`6.00h`) kết hợp script lọc trùng tự động hoàn toàn khả thi trong cửa sổ `2026-12-15 → 2026-12-28` (Issue `#27`).
 3. **GPU/VRAM/RAM có đủ cho huấn luyện thử nghiệm không?** Có — mô hình `1.5B–3B` dùng QLoRA 4-bit vừa vặn GPU `16GB VRAM` (Kaggle P100/T4x2 & Colab T4); 5 laptop cá nhân đủ RAM 8–16 GB để code SymPy, Web Demo và Docker (xem [`01_co_cau_va_nang_luc_nguon_luc.md`](./01_co_cau_va_nang_luc_nguon_luc.md)).
 4. **API/Hosting có nằm trong ngân sách không?** Có — nhóm không bắt buộc dùng API trả phí; tổng chi phí tiền mặt trực tiếp tối đa `586.500 VNĐ` (đã gồm dự phòng 15%), tương đương `~117.000 VNĐ/sinh viên` (xem [`05_du_toan_chi_phi_va_ha_tang.md`](./05_du_toan_chi_phi_va_ha_tang.md)).
 5. **Nếu hết hạn mức miễn phí, phương án thay thế nào đang sẵn sàng?** Luân phiên `5` tài khoản Kaggle (`150h/tuần` toàn nhóm) + Google Colab Free; phương án dự phòng cuối là thuê GPU ngắn hạn Vast.ai/RunPod (~`8.000đ/giờ`, tối đa `20h` từ quỹ dự phòng) và lưu checkpoint thường xuyên lên Google Drive/HF Hub.
@@ -113,6 +113,6 @@ Dựa trên bảng **Skill Matrix** tại [`01_co_cau_va_nang_luc_nguon_luc.md`]
 
 Sau khi chốt bảng PERT và cân bằng tải, nhóm cập nhật đồng bộ lên **GitHub Project #4** (`https://github.com/users/VinhIT2/projects/4`) và tệp [`02_bang_anh_xa_wbs_issues.md`](../02-github-projects/02_bang_anh_xa_wbs_issues.md):
 1. **Cập nhật trường `Estimate`:** Chuyển từ tổng `142` giờ (sơ bộ Task 02) sang **`285.00` giờ** theo giá trị `E` của PERT sau chuẩn hóa (`1.1.1`: `8`, `1.1.2`: `8`, `1.1.3`: `6`, `1.2.1`: `26`, `1.2.2`: `23`, `1.2.3`: `28`, `1.3.1`: `21`, `1.3.2`: `12`, `1.3.3`: `15`, `1.4.1`: `18`, `1.4.2`: `12`, `1.4.3`: `11`, `1.4.4`: `15`, `1.5.1`: `17`, `1.5.2`: `17`, `1.5.3`: `14`, `1.6.1`: `12`, `1.6.2`: `22`).
-2. **Cập nhật `Assignees` & `Target Date`:** Bổ sung `VinhIT2` vào Issue `#32` (`1.4.3`) và `#34` (`1.4.4`) theo phương án `Pair Work` sau cân bằng tải; giữ nguyên mốc đóng **Cổng 1, 2, 3** và hạn cuối `2027-02-07`.
+2. **Cập nhật `Assignees` & `Start/Target Date`:** Bổ sung `VinhIT2` vào Issue `#32` (`1.4.3`) và `#34` (`1.4.4`) theo phương án `Pair Work`, và điều chỉnh `Start Date` của `#33` (`1.4.2`) sang `2027-01-11` sau cân bằng tải; giữ nguyên mốc đóng **Cổng 1, 2, 3** và hạn cuối `2027-02-07`.
 
 > *Xác nhận rà soát: tranduclap — 2026-12-14.*

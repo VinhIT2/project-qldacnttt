@@ -26,7 +26,7 @@ Dựa trên bảng phân rã 18 gói công việc WBS (`1.1.1` → `1.6.2`) và 
 2. **Tách biệt rõ ràng các luồng công việc song song:**
    - **Giai đoạn đầu (`Dec 2026`):** Nhóm chia 3 mũi nhọn chạy song song gồm Dữ liệu (`1.2.1` — Luân, Hoàng), Bộ kiểm chứng SymPy (`1.3.1` — Lập) và Giao diện Web Mock (`1.4.1` — Hoàng), giúp rút ngắn thời gian chờ đợi phụ thuộc.
    - **Giai đoạn giữa (`Jan 2027`):** Tập trung nguồn lực AI (`1.2.2` — My, `1.2.3` — Vinh) và kiểm thử đối chứng (`1.5.1`, `1.5.2`).
-3. **Kiểm soát rủi ro quá tải bằng ưu tiên MoSCoW:** Các hạng mục thuộc nhóm **Could-Have** có khối lượng lớn (`1.3.3` — 8h của My; `1.4.4` — 8h của Hoàng) được xếp lịch lùi về cuối kỳ (`Jan 29 – Feb 4, 2027`) và chỉ triển khai sau khi hoàn tất toàn bộ 12 gói **Must-Have** cốt lõi.
+3. **Kiểm soát rủi ro quá tải bằng ưu tiên MoSCoW:** Các hạng mục thuộc nhóm **Could-Have** có khối lượng lớn (`1.3.3` — `15.0h` của My; `1.4.4` — `15.0h` ghép cặp Vinh `7.0h`, Hoàng `8.0h`) được xếp lịch lùi về cuối kỳ (`Jan 29 – Feb 4, 2027`) và chỉ triển khai sau khi hoàn tất toàn bộ 12 gói **Must-Have** cốt lõi.
 
 ---
 

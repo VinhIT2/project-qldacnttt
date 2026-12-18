@@ -30,7 +30,7 @@
    - `M` *(Most Likely)*: Số giờ thường gặp nhất trong điều kiện làm việc bình thường.
    - `P` *(Pessimistic)*: Số giờ khi xảy ra rủi ro kỹ thuật, dữ liệu, tích hợp hoặc sửa lỗi.
    - Ràng buộc bắt buộc cho mọi dòng: `0 < O <= M <= P`. Giá trị `E` là effort kỳ vọng dùng để lập kế hoạch; không mặc định `E = M` hay gán `O/P = M ± 20%` máy móc.
-   - **Quy tắc làm tròn & ngưỡng cảnh báo rủi ro:** Lưu tối thiểu `2` chữ số thập phân trong báo cáo Markdown (khi đồng bộ sang trường `Estimate` của GitHub Projects, làm tròn đến `0.5` giờ / `1` chữ số thập phân). Gói có `sigma >= 1.50` giờ *(tức `P - O >= 9` giờ)* được gắn cờ **`⚠️ Cao`** để theo dõi sát.
+   - **Quy tắc làm tròn & ngưỡng cảnh báo rủi ro:** Lưu tối thiểu `2` chữ số thập phân trong báo cáo Markdown (khi đồng bộ sang trường `Estimate` của GitHub Projects, làm tròn đến `0.5` giờ / `1` chữ số thập phân). Gói có `sigma >= 2.33` giờ *(tức `P - O >= 14` giờ)* được gắn cờ **`⚠️ Cao`** để theo dõi sát.
 
 ---
 
@@ -99,21 +99,23 @@ Chuỗi công việc phụ thuộc dài nhất theo quan hệ `Depends on` trên
 - **Tổng effort kỳ vọng đường găng:** `E_CP = 8.00 + 26.00 + 23.00 + 28.00 + 17.00 + 22.00 = 124.00 giờ`
 - **Tổng phương sai đường găng:** `ΣV_CP = 0.44 + 16.00 + 9.00 + 16.00 + 5.44 + 4.00 = 50.88 giờ²` *(tính chính xác: `50.89 giờ²`)*
 - **Độ lệch chuẩn đường găng:** `σ_CP = √50.89 = 7.13 giờ`
-- **Mốc thời hạn mục tiêu (`T`):** `T = 136.00 giờ` *(tương ứng quỹ giờ cam kết cho đường găng)*
+- **Mốc thời hạn mục tiêu (`T`):** `T = 136.00 giờ` *(tính bằng `E_CP = 124.00h` cộng ~`10%` quỹ đệm tiến độ đường găng, nằm trong quỹ giờ khả dụng `10` tuần của các thành viên tham gia đường găng)*
 - **Chỉ số chuẩn hóa `Z`:** `Z = (136.00 - 124.00) / 7.13 = 1.68` → **Xác suất hoàn thành đúng hạn `P(X ≤ 136h) ≈ 95.35%`**.
 
 ---
 
-## 5. Danh Sách Gói Rủi Ro Cao (`sigma >= 1.50` Giờ) & Biện Pháp Giảm Thiểu
+## 5. Danh Sách 8 Gói Rủi Ro Cao (`sigma >= 2.33` Giờ) & Biện Pháp Giảm Thiểu
 
 | Mã WBS | Issue | `P - O` (h) | `sigma` (h) | Nguyên nhân bất định chính | Biện pháp kiểm soát / Giảm thiểu |
 | :---: | :---: | :---: | :---: | :--- | :--- |
-| **`1.2.1`** | `#27` | `12.00` | `2.00` | Dữ liệu Giải tích tiếng Việt dễ sai định dạng LaTeX hoặc trùng lặp giữa tập Train/Test. | Viết script lọc trùng tự động từ đầu; `Hoangde-v` chuyển `3.0h` sang `HuuLuan-Nguyen` để tập trung chuẩn hóa trước Cổng 1. |
-| **`1.2.2`** | `#23` | `10.00` | `1.67` | Nguy cơ OOM VRAM `16GB` hoặc lỗi format `<think>...</think>` khi chạy Cold-start SFT. | Dành `2.0h` đầu test khung Unsloth/TRL trên mẫu nhỏ (`50` bài) cùng `VinhIT2`; lưu checkpoint định kỳ lên Drive/HF Hub. |
-| **`1.2.3`** | `#19` | `12.00` | `2.00` | Vòng lặp RL GRPO dễ ngắt phiên Kaggle/Colab hoặc reward SymPy dao động chậm hội tụ. | Chỉ chạy sau khi qua **Cổng 2**; luân phiên tài khoản Kaggle + Colab; `HaThiMy-206` làm Backup đọc log và resume checkpoint. |
-| **`1.3.1`** | `#35` | `10.00` | `1.67` | Biểu thức Giải tích phức tạp (tích phân/giới hạn) dễ làm SymPy treo vô hạn hoặc parse sai. | Bọc hàm `signal`/process timeout cứng cho mỗi phép thử; thống nhất chuẩn `\boxed{...}` với nhóm Dữ liệu ngay từ tuần 2. |
-| **`1.3.3`** | `#24` | `10.00` | `1.67` | Thử nghiệm Sandbox gọi SymPy từng bước trung gian dễ phát sinh lỗi thực thi ngoài dự kiến. | Xếp mức **`Could-Have`** sau **Cổng 3** (`2027-01-30 → 2027-02-04`); cắt giảm ngay nếu đường găng `Must-Have` bị chậm. |
-| **`1.4.4`** | `#34` | `10.00` | `1.67` | Tiện ích mở rộng (Rate limit, cache, lịch sử) dễ gây quá tải cuối kỳ cho Frontend. | Xếp mức **`Could-Have`** sau **Cổng 3** và ghép cặp `Pair Work` với `VinhIT2` (`4.0h`) xử lý phần backend caching/rate limit. |
+| **`1.2.1`** | `#27` | `24.00` | `4.00` | Dữ liệu Giải tích tiếng Việt dễ sai định dạng LaTeX hoặc trùng lặp giữa tập Train/Test. | Viết script lọc trùng tự động từ đầu; `Hoangde-v` chuyển `6.00h` sang `HuuLuan-Nguyen` để tập trung chuẩn hóa trước Cổng 1. |
+| **`1.2.2`** | `#23` | `18.00` | `3.00` | Nguy cơ OOM VRAM `16GB` hoặc lỗi format `<think>...</think>` khi chạy Cold-start SFT. | Dành `2.0h` đầu test khung Unsloth/TRL trên mẫu nhỏ (`50` bài) cùng `VinhIT2`; lưu checkpoint định kỳ lên Drive/HF Hub. |
+| **`1.2.3`** | `#19` | `24.00` | `4.00` | Vòng lặp RL GRPO dễ ngắt phiên Kaggle/Colab hoặc reward SymPy dao động chậm hội tụ. | Chỉ chạy sau khi qua **Cổng 2**; luân phiên tài khoản Kaggle + Colab; `HaThiMy-206` làm Backup đọc log và resume checkpoint. |
+| **`1.3.1`** | `#35` | `16.00` | `2.67` | Biểu thức Giải tích phức tạp (tích phân/giới hạn) dễ làm SymPy treo vô hạn hoặc parse sai. | Bọc hàm `signal`/process timeout cứng cho mỗi phép thử; thống nhất chuẩn `\boxed{...}` với nhóm Dữ liệu ngay từ tuần 2. |
+| **`1.3.3`** | `#24` | `14.00` | `2.33` | Thử nghiệm Sandbox gọi SymPy từng bước trung gian dễ phát sinh lỗi thực thi ngoài dự kiến. | Xếp mức **`Could-Have`** sau **Cổng 3** (`2027-01-30 → 2027-02-04`); cắt giảm ngay nếu đường găng `Must-Have` bị chậm. |
+| **`1.4.4`** | `#34` | `14.00` | `2.33` | Tiện ích mở rộng (Rate limit, cache, lịch sử) dễ gây quá tải cuối kỳ cho Frontend. | Xếp mức **`Could-Have`** sau **Cổng 3** và ghép cặp `Pair Work` với `VinhIT2` (`7.00h`) xử lý phần backend caching/rate limit. |
+| **`1.5.1`** | `#29` | `14.00` | `2.33` | Lỗi tích hợp đầu-cuối `Web ↔ Backend ↔ AI/SymPy` và xử lý timeout khi gọi suy luận thực. | Chạy tích hợp từng khối ngay khi xong Mock API (`1.4.1`) và bộ test SymPy (`1.3.2`), chia `3` thành viên cùng kiểm thử E2E. |
+| **`1.5.2`** | `#28` | `14.00` | `2.33` | Khối lượng suy luận đối chứng 3 mốc (`Gốc vs. SFT vs. RL`) tốn nhiều giờ GPU và dễ sai lệch cấu hình. | Tự động hóa script đánh giá chuẩn ngay từ mốc SFT (`1.2.2`), chạy song song trên nhiều tài khoản Kaggle khi qua Cổng 2. |
 
 ---
 

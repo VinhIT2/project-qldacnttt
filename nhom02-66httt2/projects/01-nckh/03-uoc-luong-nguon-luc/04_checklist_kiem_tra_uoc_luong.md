@@ -27,7 +27,7 @@
 - [x] **C05.** Mọi gói công việc WBS Cấp 3 đều áp dụng ước lượng 3 điểm PERT thỏa mãn `O <= M <= P` và tính chính xác `E = (O + 4M + P) / 6`, `sigma = (P - O) / 6`.
   - *Minh chứng:* Toàn bộ 18 dòng trong Bảng 2 [`02_bang_uoc_luong_pert_wbs.md`](./02_bang_uoc_luong_pert_wbs.md) đều thỏa `0 < O <= M <= P`, tổng `E = 285.00` giờ.
 - [x] **C06.** Các gói công việc có độ bất định cao (`sigma` lớn hoặc chênh lệch `P - O` lớn) đã được đánh dấu cảnh báo rủi ro tiến độ.
-  - *Minh chứng:* Cột *Cảnh báo rủi ro* tại Bảng 2 [`02_bang_uoc_luong_pert_wbs.md`](./02_bang_uoc_luong_pert_wbs.md) gắn cờ `⚠️ Cao` cho 8 gói có `sigma >= 1.50` giờ (`1.2.1`, `1.2.2`, `1.2.3`, `1.3.1`, `1.3.3`, `1.4.4`, `1.5.1`, `1.5.2`) kèm bảng biện pháp giảm thiểu ở Mục 5.
+  - *Minh chứng:* Cột *Cảnh báo rủi ro* tại Bảng 2 [`02_bang_uoc_luong_pert_wbs.md`](./02_bang_uoc_luong_pert_wbs.md) gắn cờ `⚠️ Cao` cho 8 gói có `sigma >= 2.33` giờ (`1.2.1`, `1.2.2`, `1.2.3`, `1.3.1`, `1.3.3`, `1.4.4`, `1.5.1`, `1.5.2`) kèm bảng biện pháp giảm thiểu ở Mục 5.
 - [x] **C07.** Có cột hoặc mục giải trình **Cơ sở ước lượng (Basis of Estimates)** rõ ràng (không điền số tròn cảm tính thiếu căn cứ).
   - *Minh chứng:* Cột *Cơ sở ước lượng* trong Bảng 2 [`02_bang_uoc_luong_pert_wbs.md`](./02_bang_uoc_luong_pert_wbs.md) nêu rõ số lượng bài toán (~400–600), số test case (30–40), số epoch, số màn hình và số trang báo cáo.
 - [x] **C08.** Quỹ giờ làm việc áp dụng hệ số hiệu suất thực tế (`Focus Factor` 0.70–0.80), không giả định năng suất 100%; khoản **dự phòng rủi ro (10%–20%)** được tách thành dòng riêng, không giấu đệm tùy tiện.
@@ -63,6 +63,6 @@
 - [x] **P06.** Có bảng tổng hợp Bottom-Up theo từng Milestone (WBS Cấp 2) và cấp toàn dự án khớp số học (`E_tổng = 285.00h` — đạt vùng chuẩn `280–550h`).
 - [x] **P07.** Tính đúng độ lệch chuẩn hợp nhất `sigma_tổng = SQRT(SUM(V_i)) = 9.42` giờ (`SUM(V_i) = 88.78` giờ²), kèm bảng khoảng tin cậy `68.26% / 95.45% / 99.73%`.
 - [x] **P08.** Tách riêng dòng `Contingency Reserve` `15%` (`42.75` giờ) và giải thích căn cứ chọn tỷ lệ.
-- [x] **P09.** Đánh dấu cảnh báo và lập bảng biện pháp giảm thiểu cho 8 gói có `sigma >= 1.50` giờ (`1.2.1`, `1.2.2`, `1.2.3`, `1.3.1`, `1.3.3`, `1.4.4`, `1.5.1`, `1.5.2`).
+- [x] **P09.** Đánh dấu cảnh báo và lập bảng biện pháp giảm thiểu cho 8 gói có `sigma >= 2.33` giờ (`1.2.1`, `1.2.2`, `1.2.3`, `1.3.1`, `1.3.3`, `1.4.4`, `1.5.1`, `1.5.2`).
 - [x] **P10.** Giá trị `E` khớp với bảng phân chia `285.00h` sau cân bằng tại [`03_danh_gia_va_can_bang_nguon_luc.md`](./03_danh_gia_va_can_bang_nguon_luc.md) (5/5 thành viên `68.0% – 83.0%`, chênh `15.0%`).
 - [x] **Nâng cao (`Z-score`):** Đã tính xong `E_CP = 124.00h`, `ΣV_CP = 50.89h²`, `σ_CP = 7.13h`, chốt `T = 136.00h` → `Z = 1.68` (`P(X ≤ 136h) ≈ 95.35%`).
