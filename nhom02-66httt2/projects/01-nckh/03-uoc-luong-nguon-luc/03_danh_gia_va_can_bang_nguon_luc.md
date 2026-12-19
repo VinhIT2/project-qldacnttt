@@ -93,8 +93,8 @@ Dựa trên bảng **Skill Matrix** tại [`01_co_cau_va_nang_luc_nguon_luc.md`]
 | Vấn đề nhận diện | Gói WBS ảnh hưởng | Mô tả rủi ro cụ thể | Biện pháp khắc phục (`Pair Work` / `Backup` / Đào tạo) |
 | :--- | :--- | :--- | :--- |
 | **SPOF 1:** Chỉ có `VinhIT2` (điểm `4`) chuyên sâu RL GRPO | `1.2.3` (`#19`) | Nếu Vinh bận lịch thi hoặc gặp lỗi kẹt reward, không có người thay thế trực tiếp. | Chỉ định **`HaThiMy-206`** (điểm SFT `3`, Python `4`) làm **Backup**, tham gia `Pair Work` đọc log và chạy lại script checkpoint từ `1.2.2`. |
-| **SPOF 2:** Chỉ có `tranduclap` (điểm `5`) phụ trách chính SymPy | `1.3.1` (`#35`), `1.3.2` (`#36`) | Nếu Lập gặp ca biểu thức Giải tích khó gây treo parser sẽ chậm **Cổng 2**. | Chỉ định **`HuuLuan-Nguyen`** (điểm Toán `4`) rà soát công thức LaTeX đầu vào; **`VinhIT2`** review cơ chế Timeout trước Cổng 2. |
-| **SPOF 3:** `Hoangde-v` (điểm `5`) ôm toàn bộ khối Web & Docker | `1.4.1`–`1.4.4` | Dễ quá tải cuối kỳ nếu UI + Docker + tích hợp dồn cùng lúc. | Đã chuyển phần Docker backend (`1.4.3`) & Rate limit (`1.4.4`) sang `Pair Work` với **`VinhIT2`** (điểm Frontend/Docker `3`). |
+| **SPOF 2:** Chỉ có `tranduclap` (điểm `4` — cao nhất mảng SymPy) phụ trách chính | `1.3.1` (`#35`), `1.3.2` (`#36`) | Nếu Lập gặp ca biểu thức Giải tích khó gây treo parser sẽ chậm **Cổng 2**. | Chỉ định **`HuuLuan-Nguyen`** (điểm Toán `4`) rà soát công thức LaTeX đầu vào; **`VinhIT2`** review cơ chế Timeout trước Cổng 2. |
+| **SPOF 3:** `Hoangde-v` (điểm `4` — cao nhất mảng Web/Docker) ôm toàn bộ khối Web & Docker | `1.4.1`–`1.4.4` | Dễ quá tải cuối kỳ nếu UI + Docker + tích hợp dồn cùng lúc. | Đã chuyển phần Docker backend (`1.4.3`) & Rate limit (`1.4.4`) sang `Pair Work` với **`VinhIT2`** (điểm Frontend/Docker `3`). |
 | **Skill Gap 1:** Chưa có kinh nghiệm xử lý OOM trên GPU `16GB` khi chạy QLoRA + GRPO | `1.2.2`, `1.2.3` | `HaThiMy-206` (điểm LLM `3`) có thể mất nhiều giờ debug VRAM/batch size. | Dành `2.0h` đầu của `1.2.2` để test khung Unsloth/TRL chuẩn trên mẫu nhỏ (`50` bài) cùng `VinhIT2` trước khi train toàn tập. |
 
 ---
