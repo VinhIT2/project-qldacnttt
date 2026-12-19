@@ -13,25 +13,25 @@
 
 ## 1. Định Lượng Hạ Tầng Tính Toán & Thiết Bị (RBS Nhóm 2)
 
-| Hạng mục thiết bị / Cloud | Thông số kỹ thuật | Mục đích sử dụng trong WBS | Định lượng nhu cầu | Chi phí thực tế (VNĐ) |
-| :--- | :--- | :--- | :--- | :---: |
-| **Laptop cá nhân (5 máy)** | CPU i5/R5+, RAM 8–16 GB, SSD | Code Python, SymPy, Web Demo, Docker, viết hồ sơ (`1.1`, `1.3`, `1.4`, `1.6`) | 5 máy có sẵn | `0` *(tài sản sẵn có)* |
-| **Kaggle GPU (Miễn phí)** | NVIDIA P100 / T4x2 (`16 GB VRAM`) | Huấn luyện Cold-start SFT (`1.2.2`), GRPO (`1.2.3`), đánh giá (`1.5.2`) | `30 giờ/tuần × 5 tài khoản` (dư đáp ứng `45–65h` GPU) | `0` |
-| **Google Colab Free (Dự phòng 1)** | NVIDIA T4 (`15–16 GB VRAM`) | Chạy thử nghiệm nhanh, sinh mẫu kiểm thử, backup phiên Kaggle | ~`20–30 giờ` phân bổ luân phiên | `0` |
-| **Thuê GPU ngắn hạn (Dự phòng 2)** | Vast.ai / RunPod (`RTX 3090/4090` hoặc `T4/A10`) | Chỉ kích hoạt nếu cả Kaggle & Colab đều chạm giới hạn trong tuần cuối | Dự kiến tối đa `20 giờ` (~`8.000đ/giờ`) | `160.000` *(dự phòng)* |
-| **Lưu trữ Cloud (Drive / HF Hub)** | Google Drive 15 GB/tài khoản + HF Hub Free | Lưu dataset LaTeX (`~50 MB`) & checkpoint QLoRA (`~15 GB`) | `15–20 GB` | `0` |
+| Hạng mục thiết bị / Cloud | Thông số kỹ thuật | Mục đích sử dụng trong WBS | Định lượng nhu cầu & Giới hạn Free (`0 VNĐ`) | Phương án thay thế nếu hết quota | Chi phí thực tế (VNĐ) |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Laptop cá nhân (5 máy)** | CPU Core i5/R5+, RAM 8–16 GB, SSD, GPU tích hợp (`iGPU` — không dùng train LLM) | Code Python, SymPy, Web Demo, Docker nhẹ, viết hồ sơ (`1.1`, `1.3`, `1.4`, `1.6`) | 5 máy sẵn có (chạy tác vụ CPU/RAM cục bộ) | Chuyển toàn bộ tác vụ GPU sang Kaggle / Colab | `0` *(tài sản sẵn có)* |
+| **Kaggle GPU (Miễn phí)** | NVIDIA P100 / T4x2 (`16 GB VRAM`) | Huấn luyện Cold-start SFT (`1.2.2`), GRPO (`1.2.3`), đánh giá (`1.5.2`) | Giới hạn `30 giờ/tuần/TK` × 5 tài khoản = **`150h/tuần`** (dư đáp ứng `45–65h` GPU) | Hết giờ 1 TK → xoay vòng sang TK khác hoặc Colab Free | `0` |
+| **Google Colab Free (Dự phòng 1)** | NVIDIA T4 (`15–16 GB VRAM`) | Chạy thử nghiệm nhanh, sinh mẫu kiểm thử, backup phiên Kaggle | ~`20–30 giờ` luân phiên; giới hạn phiên liên tục **`~4–12 giờ`**, tự ngắt sau ~`90 phút` idle | Lưu checkpoint liên tục; nếu chạm giới hạn → Vast.ai/RunPod | `0` |
+| **Thuê GPU ngắn hạn (Dự phòng 2)** | Vast.ai / RunPod (`RTX 3090/4090` hoặc `T4/A10`) | Chỉ kích hoạt nếu cả Kaggle & Colab đều chạm giới hạn trong tuần cuối | Dự kiến tối đa `20 giờ` (~`8.000đ/giờ`) | Đã trích sẵn trong ngân sách trực tiếp (`160.000đ`) | `160.000` *(dự phòng)* |
+| **Hệ QTCSDL & Lưu trữ Cloud** | `SQLite` (CSDL Web Demo), `JSON/JSONL`, Google Drive (`15 GB/TK`) + HF Hub Free | Lưu lịch sử truy vấn Web, dataset LaTeX (`~50 MB`) & checkpoint QLoRA (`~15–20 GB`) | `15–20 GB` (5 TK Drive = `75 GB` + HF Hub Free) | Chia nhỏ checkpoint qua nhiều TK Drive / HF Hub | `0` |
 
 ---
 
 ## 2. Định Lượng Phần Mềm, Công Cụ & Dữ Liệu NCKH (RBS Nhóm 3)
 
-| Thành phần | Công cụ / Nguồn sử dụng | Giấy phép / Giới hạn | Định lượng | Chi phí (VNĐ) |
-| :--- | :--- | :--- | :---: | :---: |
-| **Quản lý dự án & Mã nguồn** | Git, GitHub, GitHub Projects, Markdown, Mermaid | Miễn phí (Public Repo) | 5 tài khoản GitHub | `0` |
-| **Khung AI & Tính toán ký hiệu** | Python 3.10+, PyTorch, Transformers, TRL, Unsloth, SymPy, pytest | Mã nguồn mở (Apache 2.0 / BSD / MIT) | Toàn bộ môi trường | `0` |
-| **Web Demo & Đóng gói** | FastAPI, HTML/CSS/JS, KaTeX, SQLite, Docker Desktop | Mã nguồn mở / Miễn phí học thuật | 1 bộ ứng dụng Demo | `0` |
+| Thành phần | Công cụ / Nguồn sử dụng | Giấy phép / Giới hạn (Request, Token, Tốc độ) | Định lượng & Phương án thay thế | Chi phí (VNĐ) |
+| :--- | :--- | :--- | :--- | :---: |
+| **IDE & Quản lý mã nguồn** | `VS Code`, `Kaggle/Colab Notebook`, Git, GitHub, GitHub Projects, Markdown, Mermaid | Miễn phí / Public Repo (áp dụng `.gitignore` chặn checkpoint) | 5 tài khoản GitHub + 5 máy cài VS Code | `0` |
+| **Khung AI & Tính toán ký hiệu** | Python 3.10+, PyTorch, Transformers, TRL, Unsloth, SymPy, pytest | Mã nguồn mở (`Apache 2.0 / BSD / MIT`) | Toàn bộ môi trường huấn luyện & kiểm thử | `0` |
+| **Web Demo, API nội bộ & Đóng gói** | FastAPI, HTML/CSS/JS, KaTeX, SQLite, Docker Desktop | Mã nguồn mở; **API nội bộ FastAPI** giới hạn `30 req/phút/IP` (`0.5 req/s`), `<= 2.048 tokens/req`, timeout `30s` + caching | 1 bộ ứng dụng Demo chạy cục bộ qua Docker | `0` |
 | **Dữ liệu Giải tích tiếng Việt** | Tự biên soạn & chuẩn hóa từ giáo trình/đề thi Giải tích mở; kiểm tra 0% trùng lặp | Hợp pháp cho mục đích học thuật NCKH | ~`400–600` bài toán (`~50 MB` JSONL) | `0` |
-| **API LLM bên thứ ba (Tùy chọn)** | Không bắt buộc (dùng mô hình `1.5B–3B` tự huấn luyện); nếu cần chuẩn hóa mẫu nhỏ dùng tier miễn phí | Free tier / Không phụ thuộc API trả phí | `0` token trả phí | `0` |
+| **API LLM bên thứ ba (Tùy chọn)** | Không bắt buộc (dùng mô hình `1.5B–3B` tự huấn luyện); nếu cần chuẩn hóa mẫu nhỏ dùng Gemini/Groq Free tier | Free tier tham khảo: tối đa `15 RPM` (`15 req/phút`), `1.500 RPD`, `~1M TPM`; tốc độ phụ thuộc tier miễn phí | `0` token trả phí; hết quota → chuyển ngay sang script Python/SymPy cục bộ | `0` |
 
 ---
 

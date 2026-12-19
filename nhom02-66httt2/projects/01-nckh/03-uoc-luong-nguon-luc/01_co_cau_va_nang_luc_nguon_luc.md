@@ -26,15 +26,16 @@ RBS — Nguồn lực Dự án Giải toán Giải tích tiếng Việt (v1.0)
 │   ├── AI SFT & Theo dõi tiến độ (Hà Thị My — HaThiMy-206)
 │   └── Backend / QA SymPy (Trần Đức Lập — tranduclap)
 ├── 2. Hạ tầng tính toán & Thiết bị (Hardware / Compute) [Đơn vị: giờ GPU / GB RAM / GB Storage]
-│   ├── 05 Laptop cá nhân phục vụ code, chuẩn hóa dữ liệu, chạy Web Demo cục bộ (RAM 8–16 GB)
-│   ├── GPU Cloud miễn phí: Google Colab T4 (15–16 GB VRAM) & Kaggle P100/T4x2 (16 GB VRAM, 30h/tuần)
-│   ├── GPU thuê ngắn hạn dự phòng (Vast.ai / RunPod / Colab Pro nếu chạm giới hạn phiên)
-│   └── Lưu trữ Checkpoint & Dữ liệu: Google Drive (15–100 GB) + Hugging Face Hub (Free)
-├── 3. Phần mềm, Công cụ & Dữ liệu (Software, APIs & Data) [Đơn vị: tài khoản / GB / số lượng]
-│   ├── Quản lý & Cộng tác: Git, GitHub, GitHub Projects, Markdown, Mermaid
-│   ├── Khung AI & Tính toán ký hiệu: Python 3.10+, PyTorch, Transformers, TRL, Unsloth (QLoRA), SymPy
-│   ├── Web Demo & Đóng gói: FastAPI, HTML/CSS/JS, KaTeX/MathJax, Docker
-│   └── Dữ liệu NCKH: Tập bài toán Giải tích tiếng Việt chuẩn LaTeX (tự biên soạn & chuẩn hóa từ nguồn học liệu mở, ~50–100 MB JSON/JSONL)
+│   ├── 05 Laptop cá nhân (CPU Core i5/Ryzen 5+, RAM 8–16 GB, SSD, iGPU tích hợp — không dùng train LLM cục bộ)
+│   ├── GPU Cloud miễn phí: Kaggle P100/T4x2 (16 GB VRAM, 30h/tuần × 5 TK = 150h/tuần) & Google Colab Free T4 (15–16 GB VRAM, phiên ~4–12h)
+│   ├── GPU thuê ngắn hạn dự phòng (Vast.ai / RunPod nếu cả Kaggle & Colab chạm giới hạn)
+│   └── Hệ QTCSDL & Lưu trữ: SQLite (Web Demo), JSON/JSONL (Dataset), Google Drive (15 GB/TK) + Hugging Face Hub (Free)
+├── 3. Phần mềm, Công cụ & Dữ liệu (Software, APIs & Data) [Đơn vị: tài khoản / GB / RPM / số lượng]
+│   ├── IDE & Quản lý mã nguồn: VS Code, Kaggle/Colab Notebook, Git, GitHub, GitHub Projects, Markdown, Mermaid
+│   ├── Khung AI & Tính toán ký hiệu: Python 3.10+, PyTorch, Transformers, TRL, Unsloth (QLoRA), SymPy, pytest
+│   ├── Web Demo, API & Đóng gói: FastAPI (Rate Limit 30 req/phút/IP, <= 2.048 tokens/req), HTML/CSS/JS, KaTeX, Docker
+│   ├── API LLM ngoài (tùy chọn): Free tier (<= 15 RPM / 1.500 RPD), 0 token trả phí; hết quota chuyển hoàn toàn sang script cục bộ
+│   └── Dữ liệu NCKH: Tập bài toán Giải tích tiếng Việt chuẩn LaTeX (~400–600 bài, ~50–100 MB JSON/JSONL, nguồn học liệu mở hợp pháp)
 └── 4. Ngân sách & Dự phòng (Budget & Contingency) [Đơn vị: VNĐ]
     ├── Chi phí trực tiếp: Thuê GPU dự phòng (nếu vượt quota miễn phí), điện/internet/in ấn tài liệu bảo vệ
     ├── Chi phí nhân công quy đổi giả định (thực hành lập dự toán CNTT theo vai trò)
@@ -102,10 +103,10 @@ RBS — Nguồn lực Dự án Giải toán Giải tích tiếng Việt (v1.0)
 
 ## 4. Tổng Hợp Hạ Tầng & Công Cụ Hiện Có Của Nhóm
 
-| Hạng mục | Thực trạng sẵn có | Mức độ đáp ứng cho `v1.0` |
-| :--- | :--- | :--- |
-| **Máy tính cá nhân (5 máy)** | 5 laptop Windows 10/11 (CPU Core i5/Ryzen 5 trở lên, RAM 8–16 GB), chạy tốt code Python, SymPy, Web UI và Docker nhẹ. | Đạt 100% cho lập trình, chuẩn bị dữ liệu và demo UI. |
-| **Tài nguyên GPU (`16GB VRAM`)** | Google Colab Free (T4 `15GB`), Kaggle (`30h/tuần` GPU T4x2 / P100 `16GB`), cộng tác luân phiên bằng tài khoản 5 thành viên. | Đạt cho QLoRA `1.5B–3B`; cần chia nhỏ checkpoint để tránh ngắt phiên. |
-| **Lưu trữ & Quản lý mã nguồn** | GitHub repo `VinhIT2/project-qldacnttt`, GitHub Project #4, Google Drive nhóm, Hugging Face Hub. | Đạt 100%; có quy tắc `.gitignore` không đẩy checkpoint nặng lên Git. |
+| Hạng mục | Thực trạng sẵn có | Giới hạn & Phương án thay thế (`0 VNĐ`) | Mức độ đáp ứng cho `v1.0` |
+| :--- | :--- | :--- | :--- |
+| **Máy tính cá nhân (5 máy)** | 5 laptop Windows 10/11 (CPU Core i5/Ryzen 5+, RAM 8–16 GB, SSD, GPU tích hợp iGPU). | Không dùng train LLM nặng trên laptop; chỉ chạy code Python, SymPy, Web UI và Docker nhẹ. | Đạt 100% cho lập trình, chuẩn bị dữ liệu và demo UI. |
+| **Tài nguyên GPU (`16GB VRAM`)** | Kaggle Free (P100/T4x2 `16GB VRAM`, `30h/tuần/TK`) & Google Colab Free (T4 `15–16GB VRAM`). | Kaggle: luân phiên 5 tài khoản (`150h/tuần`). Colab Free: giới hạn phiên liên tục ~`4–12h`, ngắt khi idle ~`90 phút` → lưu checkpoint lên Drive/HF Hub; nếu nghẽn cả hai → thuê Vast.ai/RunPod (`160.000 VNĐ`). | Đạt 100% cho QLoRA `1.5B–3B`. |
+| **IDE, CSDL & Lưu trữ** | IDE: VS Code, Kaggle/Colab Notebook; CSDL: SQLite, JSONL; Lưu trữ: GitHub, Drive (`15GB/TK`), HF Hub Free. | Hết dung lượng Drive 1 TK → chia đều 5 TK (`75GB` tổng); áp dụng `.gitignore` không đẩy checkpoint nặng lên Git. | Đạt 100% an toàn dữ liệu và mã nguồn. |
 
 > *Xác nhận rà soát: HaThiMy-206 — 2026-12-14.*
