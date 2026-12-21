@@ -73,4 +73,4 @@ Duration (ngày lịch) = ⌈ Duration (tuần) × 7 ⌉
   - Duy nhất `01` nút kết thúc không có Successor: **`1.6.2`** (`#20`).
   - Toàn bộ mạng là **DAG hợp lệ**, không có vòng lặp.
 
-> *Ghi chú phân công rà soát: Phụ trách biên soạn `HuuLuan-Nguyen` — chờ nhóm rà soát & xác nhận commit `[task04]`.*
+> *Xác nhận rà soát: HuuLuan-Nguyen — 2026-12-21.*
