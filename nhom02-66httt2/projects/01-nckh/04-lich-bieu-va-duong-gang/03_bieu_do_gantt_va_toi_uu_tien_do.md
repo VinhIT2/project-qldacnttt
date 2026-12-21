@@ -97,8 +97,6 @@ gantt
 
 > *Sau khi PM (`VinhIT2`) cập nhật nhãn `critical-path` (`#B60205`), kiểm tra `Start Date`/`Target Date` và `Due Date` các Milestone trên **GitHub Project #4**, chụp ảnh màn hình chế độ **Roadmap View** và lưu vào `images/roadmap_baseline.png`.*
 
-```markdown
 ![GitHub Projects Roadmap Baseline](./images/roadmap_baseline.png)
-```
 
-> *Trạng thái ảnh minh chứng: **PM (`VinhIT2`) chụp và bổ sung tệp `images/roadmap_baseline.png`**.*
+> *Xác nhận rà soát: Hoangde-v — 2026-12-21.*
