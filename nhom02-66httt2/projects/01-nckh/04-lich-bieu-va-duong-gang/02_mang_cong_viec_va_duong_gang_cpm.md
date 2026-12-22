@@ -135,4 +135,4 @@ Quy đổi độ lệch chuẩn `σ_E` (giờ) từ Task 03 sang đơn vị **ng
 - **Kết luận bắt buộc:** Nếu giữ nguyên quan hệ `FS` cứng và để các gói AI (`1.2.2`, `1.2.3`, `1.5.2`) cùng gói `Could-Have` (`1.3.3`) chạy tuần tự 1 người/gói thì dự án **chắc chắn trễ hạn 31 ngày**. Nhóm **bắt buộc phải nén tiến độ** ở tệp [`03_bieu_do_gantt_va_toi_uu_tien_do.md`](./03_bieu_do_gantt_va_toi_uu_tien_do.md) *(Crashing + Fast Tracking + ưu tiên MoSCoW)*.
 - **Đối chiếu nhanh nếu nén về `D_CP = 60 ngày`:** `Z = (69 - 60) / 5.51 = +1.63` → **`P(X ≤ 69 ngày) ≈ 94.85%`** *(sát ngưỡng tin cậy khuyến nghị `95%`!)*.
 
-> *Ghi chú phân công rà soát: Phụ trách biên soạn `tranduclap` — chờ nhóm rà soát & xác nhận commit `[task04]`.*
+> *Xác nhận rà soát: tranduclap — 2026-12-21.*
