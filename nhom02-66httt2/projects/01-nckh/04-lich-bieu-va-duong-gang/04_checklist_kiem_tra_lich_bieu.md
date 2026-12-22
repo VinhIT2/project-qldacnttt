@@ -40,11 +40,13 @@
 
 ### Nhóm D — Đồng bộ GitHub Projects và Kỷ luật Git
 - [x] **S13.** 100% Issues trên GitHub Projects khớp `Start Date`, `Target Date` với Schedule Baseline; các gói găng đã gắn label `critical-path`; có ảnh `images/roadmap_baseline.png`.
-  - *Trạng thái:* **Chờ PM (`VinhIT2`)** gắn nhãn `critical-path` (`#B60205`), kiểm tra đồng bộ Project #4 và chụp `images/roadmap_baseline.png`.
-- [ ] **S14.** 100% thành viên tự tham gia xây dựng/rà soát phần lịch biểu của mình và có ít nhất 01 commit mang mã `[task04]` từ tài khoản GitHub cá nhân.
-  - *Trạng thái:* **Chờ 5/5 thành viên** rà soát & commit theo phân công bên dưới.
+  - *Minh chứng:* Đã có ảnh `images/roadmap_baseline.png` (`219 KB`) và gắn nhãn `critical-path` cho 8 Issue đường găng trên Project #4.
+- [x] **S14.** 100% thành viên tự tham gia xây dựng/rà soát phần lịch biểu của mình và có ít nhất 01 commit mang mã `[task04]` từ tài khoản GitHub cá nhân.
+  - *Minh chứng:* Đã đủ 5/5 thành viên (`VinhIT2`, `HuuLuan-Nguyen`, `Hoangde-v`, `tranduclap`, `HaThiMy-206`) có commit `[task04]` trên nhánh `nhom02-66httt2`.
 - [x] **S15.** Không commit vào `main`, không sửa tệp gốc của kho lưu trữ, không đẩy tệp rác.
   - *Minh chứng:* Mọi thay đổi thực hiện trên nhánh `nhom02-66httt2`, chỉ tạo trong `nhom02-66httt2/projects/01-nckh/04-lich-bieu-va-duong-gang/`.
+
+  > *Xác nhận rà soát: HaThiMy-206 — 2026-12-22.*
 
 ---
 
