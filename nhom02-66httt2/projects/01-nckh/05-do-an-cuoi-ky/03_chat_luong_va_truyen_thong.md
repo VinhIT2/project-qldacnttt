@@ -33,8 +33,9 @@ Một GitHub Issue chỉ được phép kéo từ `In Review` sang **`Done`** kh
 | 2 | `2026-12-16` | `03-uoc-luong-nguon-luc/02` | Kiểm tra lại công thức `E`, `σ`, `V` cho 18 gói (`E = 285.00h`) | `HaThiMy-206` | **Pass** | Khớp `285.00h` & `ΣV = 88.78h²`. |
 | 3 | `2026-12-19` | `03-uoc-luong-nguon-luc/01, 05` | Rà soát đủ 4 nhóm RBS & hạn mức tài nguyên `0 VNĐ` | `VinhIT2` | **Fail → Pass** | Lần 1 thiếu GPU laptop/IDE/Colab quota → đã bổ sung tại commit `28005d6`. |
 | 4 | `2026-12-21` | `04-lich-bieu-va-duong-gang/01` | Kiểm tra tính hợp lệ DAG (`0` vòng lặp, 1 nút đầu, 1 nút cuối) | `HuuLuan-Nguyen` | **Pass** | Duy nhất đầu `1.1.1`, cuối `1.6.2`. |
-| 5 | `2026-12-22` | `04-lich-bieu-va-duong-gang/02` | Kiểm chứng `0 ≤ FF ≤ TF` toàn bộ 18 gói & `σ_CP = 5.51d` | `tranduclap` | **Pass** | Xác nhận đường găng `100` ngày chưa nén & cận găng `TF=3d`. |
-| 6 | `2026-12-22` | `04-lich-bieu-va-duong-gang/04` | Kiểm tra ảnh `roadmap_baseline.png` & nhãn `critical-path` | `HaThiMy-206` | **Pass** | Đã gắn 8 Issue đường găng; lưu ý bản `final` chụp zoom `Quarter`. |
+| 5 | `2026-12-22` | `04-lich-bieu-va-duong-gang/02` | Kiểm chứng `0 ≤ FF ≤ TF` toàn bộ 18 gói & `σ_CP = 5.51d` | `tranduclap` | **Pass** | Bản Baseline TH4 ban đầu (`100` ngày chưa nén, cận găng `TF=3d`). |
+| 6 | `2026-12-22` | `04-lich-bieu-va-duong-gang/04` | Kiểm tra ảnh `roadmap_baseline.png` & nhãn `critical-path` | `HaThiMy-206` | **Pass** | Bản TH4 gắn 8 Issue đường găng; bản `final` chụp zoom `Quarter`. |
+| 7 | `2026-12-30` | `02_bang_anh_xa` & `04-lich-bieu` | Điều chỉnh `1.3.3 (#24)` sau `1.5.3 (#26)`, tái tính CPM & đồng bộ `#37–#47` | `VinhIT2` | **Pass** | `D_CP = 107d`, `σ_CP = 5.58d`, `9` Issue `critical-path`, Project #4 đủ `30` Issues. |
 
 ---
 

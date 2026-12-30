@@ -30,7 +30,7 @@ Toàn bộ 18 gói công việc trong cây WBS được gom vào **06 Milestones
 | :-: | :--- | :---: | :---: | :--- |
 | 1 | `1.1 Quản lý dự án & Hạ tầng` | `1.1.1` → `1.1.3` | `2026-12-01` → `2026-12-14` | Khóa Scope Baseline, RACI, nhánh Git & môi trường GPU `16GB` |
 | 2 | `1.2 Dữ liệu & Huấn luyện mô hình` | `1.2.1` → `1.2.3` | `2026-12-15` → `2027-01-20` | Bộ dữ liệu sạch (**Cổng 1**), Cold-start SFT và RL (`GRPO + SymPy`) |
-| 3 | `1.3 Kiểm chứng SymPy & Tích hợp nâng cao` | `1.3.1` → `1.3.3` | `2026-12-15` → `2027-02-04` | Bộ kiểm chứng SymPy đạt 100% Unit Test (**Cổng 2**); mở rộng có điều kiện |
+| 3 | `1.3 Kiểm chứng SymPy & Tích hợp nâng cao` | `1.3.1` → `1.3.3` | `2026-12-15` → `2027-02-05` | Bộ kiểm chứng SymPy đạt 100% Unit Test (**Cổng 2**); mở rộng `1.3.3` sau `1.5.3` |
 | 4 | `1.4 Ứng dụng Web Demo & Đóng gói` | `1.4.1` → `1.4.4` | `2026-12-15` → `2027-02-03` | Giao diện Web Mock song song, KaTeX/SymPy, Docker & tiện ích Demo |
 | 5 | `1.5 Kiểm thử & Đánh giá đối chứng` | `1.5.1` → `1.5.3` | `2027-01-21` → `2027-02-04` | Kiểm thử tích hợp, đối chứng 3 mốc KPI (**Cổng 3**), Reward curve & Error Analysis |
 | 6 | `1.6 Báo cáo, Theo dõi & Nghiệm thu` | `1.6.1` → `1.6.2` | `2026-12-01` → `2027-02-07` | Biên bản họp định kỳ, hướng dẫn Demo, báo cáo cuối kỳ & Pull Request |
