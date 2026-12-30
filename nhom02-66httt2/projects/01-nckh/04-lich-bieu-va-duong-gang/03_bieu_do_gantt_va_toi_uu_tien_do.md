@@ -62,7 +62,7 @@ gantt
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **Fast Tracking** | `1.5.2` (`#28`) chạy chồng lấn `1.2.3` (`FS - 5d`): bắt đầu đánh giá mốc Gốc & SFT trước khi RL hoàn tất | **`-5 ngày`** | **Không tăng giờ công / chi phí tiền mặt** (tái cấu trúc script eval sớm) | Rủi ro phải chạy lại script đối chứng nếu thay đổi format output/checkpoint cuối (`rework ~2–3h`). | **Chọn (Ưu tiên 1)** |
 | **Crashing** | `1.2.3` (`#19`): bổ sung `HaThiMy-206` (Backup SFT/Python `4`) ghép cặp chạy song song nhiều tài khoản Kaggle + thuê Vast.ai nếu cần | **`-4 ngày`** | Tăng tải `HaThiMy-206` thêm `~6h` (`83.0% → 91.2%`, vẫn `<= 100%`) + chi tối đa `~80.000 VNĐ` (từ quỹ GPU dự phòng `160.000 VNĐ`) | Cần `~2h` đầu để bàn giao log/checkpoint GRPO; có nguy cơ `1.3.1 → 1.3.2` (`TF = 3d`) trở thành **đường găng mới** nếu trễ. | **Chọn kết hợp (Ưu tiên 2)** |
-| **Cắt giảm `Could-Have` (dự phòng cuối)** | Hoãn `1.3.3` (`#24` — TIR Sandbox, `14 ngày` chưa nén / `6 ngày` lịch nén) sang `v2.0` | **`-6 ngày`** *(hoặc `-14 ngày` chưa nén)* | Giảm tải `HaThiMy-206` (`-15.0h`), giải phóng GPU cho `1.2.3` | Không ảnh hưởng phạm vi `Must-Have` của `v1.0` (đúng quy tắc MoSCoW). | **Dự phòng nếu trễ > 7 ngày** |
+| **Cắt giảm `Could-Have` (dự phòng cuối)** | Hoãn `1.3.3` (`#24` — TIR Sandbox, `14 ngày` chưa nén / `3 ngày` lịch nén sau `1.5.3`) sang `v2.0` | **`-3 ngày`** *(hoặc `-14 ngày` chưa nén)* | Giảm tải `HaThiMy-206` (`-15.0h`), giải phóng GPU cho `1.2.3` | Không ảnh hưởng phạm vi `Must-Have` của `v1.0` (đúng quy tắc MoSCoW). | **Dự phòng nếu trễ > 7 ngày** |
 
 > **Kết quả kiểm tra sau nén:** Kết hợp **Fast Tracking (`-5d`) + Crashing (`-4d`)** rút tổng **`-9 ngày`** (bù trọn `7 ngày` trễ + dư đệm `2 ngày`), giữ nguyên `100% Must-Have` và không thành viên nào vượt `100% Capacity`. *(Lưu ý: do nén `1.2.3`, nhánh `1.3.1 → 1.3.2` với `TF = 3 ngày` cần được theo dõi sát để không trở thành đường găng mới).*
 
@@ -85,9 +85,9 @@ gantt
 | **`1.4.2`** | `#33` | `1.4 Ứng dụng Web Demo & Đóng gói` (`2027-02-03`) | `2027-01-11` | `2027-01-28` | Không |
 | **`1.4.3`** | `#32` | `1.4 Ứng dụng Web Demo & Đóng gói` (`2027-02-03`) | `2027-01-02` | `2027-01-10` | Không |
 | **`1.4.4`** | `#34` | `1.4 Ứng dụng Web Demo & Đóng gói` (`2027-02-03`) | `2027-01-29` | `2027-02-03` | Không |
-| **`1.5.1`** | `#29` | `1.5 Kiểm thử & Đánh giá đối chứng` (`2027-02-04`) | `2027-01-21` | `2027-01-28` | Không |
-| **`1.5.2`** | `#28` | `1.5 Kiểm thử & Đánh giá đối chứng` (`2027-02-04`) | `2027-01-21` | `2027-01-29` | **Có (`critical-path`)** |
-| **`1.5.3`** | `#26` | `1.5 Kiểm thử & Đánh giá đối chứng` (`2027-02-04`) | `2027-01-30` | `2027-02-02` | **Có (`critical-path`)** |
+| **`1.5.1`** | `#29` | `1.5 Kiểm thử & Đánh giá đối chứng` (`2027-02-02`) | `2027-01-21` | `2027-01-28` | Không |
+| **`1.5.2`** | `#28` | `1.5 Kiểm thử & Đánh giá đối chứng` (`2027-02-02`) | `2027-01-21` | `2027-01-29` | **Có (`critical-path`)** |
+| **`1.5.3`** | `#26` | `1.5 Kiểm thử & Đánh giá đối chứng` (`2027-02-02`) | `2027-01-30` | `2027-02-02` | **Có (`critical-path`)** |
 | **`1.6.1`** | `#25` | `1.6 Báo cáo, Theo dõi & Nghiệm thu` (`2027-02-07`) | `2026-12-01` | `2027-02-05` | Không |
 | **`1.6.2`** | `#20` | `1.6 Báo cáo, Theo dõi & Nghiệm thu` (`2027-02-07`) | `2027-01-30` | `2027-02-07` | **Có (`critical-path`)** |
 

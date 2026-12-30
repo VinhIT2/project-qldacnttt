@@ -32,8 +32,9 @@ Toàn bộ 18 gói công việc trong cây WBS được gom vào **06 Milestones
 | 2 | `1.2 Dữ liệu & Huấn luyện mô hình` | `1.2.1` → `1.2.3` | `2026-12-15` → `2027-01-20` | Bộ dữ liệu sạch (**Cổng 1**), Cold-start SFT và RL (`GRPO + SymPy`) |
 | 3 | `1.3 Kiểm chứng SymPy & Tích hợp nâng cao` | `1.3.1` → `1.3.3` | `2026-12-15` → `2027-02-05` | Bộ kiểm chứng SymPy đạt 100% Unit Test (**Cổng 2**); mở rộng `1.3.3` sau `1.5.3` |
 | 4 | `1.4 Ứng dụng Web Demo & Đóng gói` | `1.4.1` → `1.4.4` | `2026-12-15` → `2027-02-03` | Giao diện Web Mock song song, KaTeX/SymPy, Docker & tiện ích Demo |
-| 5 | `1.5 Kiểm thử & Đánh giá đối chứng` | `1.5.1` → `1.5.3` | `2027-01-21` → `2027-02-04` | Kiểm thử tích hợp, đối chứng 3 mốc KPI (**Cổng 3**), Reward curve & Error Analysis |
+| 5 | `1.5 Kiểm thử & Đánh giá đối chứng` | `1.5.1` → `1.5.3` | `2027-01-21` → `2027-02-02` | Kiểm thử tích hợp, đối chứng 3 mốc KPI (**Cổng 3**), Reward curve & Error Analysis |
 | 6 | `1.6 Báo cáo, Theo dõi & Nghiệm thu` | `1.6.1` → `1.6.2` | `2026-12-01` → `2027-02-07` | Biên bản họp định kỳ, hướng dẫn Demo, báo cáo cuối kỳ & Pull Request |
+| 7 | `M_FINAL - Đồ án Cuối kỳ CSE392` | `FINAL-01` → `08`, `RISK-01` → `03` | `2026-12-30` → `2027-01-13` | Khóa 3 Baseline, BAC/EVM, Risk, ISO 25010/Comm, HSMT, Slide PDF & khóa kho (`2027-01-12`) |
 
 ---
 

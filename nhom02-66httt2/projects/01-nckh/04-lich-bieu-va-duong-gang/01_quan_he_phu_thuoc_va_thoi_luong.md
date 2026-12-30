@@ -59,7 +59,7 @@ Duration (ngày lịch) = ⌈ Duration (tuần) × 7 ⌉
 | **`1.5.1`** | `#29` | Kiểm thử tích hợp toàn hệ thống (E2E) | `Hoangde-v`, `HuuLuan-Nguyen`, `tranduclap` | `17.00` | `24.38` | **`5`** | `1.2.3 (FS)`, `1.3.2 (FS)`, `1.4.1 (FS)` | Cần đủ 3 thành phần thật: mô hình RL (`1.2.3`), SymPy (`1.3.2`) và Web Demo (`1.4.1`). |
 | **`1.5.2`** | `#28` | Đánh giá đối chứng 3 mốc (`Gốc vs. SFT vs. RL`) & KPI | `HuuLuan-Nguyen` | `17.00` | `7.88` | **`16`** | `1.2.3 (FS)` | Cần đủ cả 3 checkpoint (sau khi xong `1.2.3`) để chạy đánh giá trên tập Test sạch. |
 | **`1.5.3`** | `#26` | Nhật ký/Biểu đồ Reward curve, Phân tích lỗi & Mở rộng | `HaThiMy-206`, `tranduclap` | `14.00` | `15.75` | **`7`** | `1.2.3 (FS)`, `1.5.2 (FS)` | Cần log huấn luyện GRPO (`1.2.3`) và bảng kết quả đối chứng (`1.5.2`) để phân tích lỗi. |
-| **`1.6.1`** | `#25` | Biên bản họp nhóm định kỳ & Hướng dẫn Demo | `HaThiMy-206` | `12.00` | `7.88` | **`11`** | `1.1.2 (FS)` | Bắt đầu ghi biên bản và theo dõi tiến độ ngay sau khi chốt kế hoạch WBS/Gantt (`1.1.2`). |
+| **`1.6.1`** | `#25` | Biên bản họp nhóm định kỳ & Hướng dẫn Demo | `HaThiMy-206` | `12.00` | `7.88` | **`11`** | `1.1.2 (FS)` | Khởi động họp đầu tiên song song `1.1.1` (`2026-12-01`); lịch theo dõi chính thức khóa theo WBS/Gantt (`1.1.2`, `ES = 8` trên mạng CPM). |
 | **`1.6.2`** | `#20` | Báo cáo tổng kết cuối kỳ, Slide bảo vệ & Hồ sơ nộp QLDA | Cả nhóm (`VinhIT2` chủ trì) | `22.00` | `40.50` | **`4`** | `1.5.1`, `1.5.2`, `1.5.3`, `1.4.3`, `1.4.4`, `1.3.3`, `1.6.1` (`FS`) | Nút kết thúc duy nhất — tổng hợp mọi đầu ra kiểm thử, demo, nghiên cứu và biên bản. |
 
 ---

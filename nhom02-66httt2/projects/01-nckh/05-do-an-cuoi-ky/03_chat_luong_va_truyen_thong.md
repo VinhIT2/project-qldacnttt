@@ -36,6 +36,7 @@ Một GitHub Issue chỉ được phép kéo từ `In Review` sang **`Done`** kh
 | 5 | `2026-12-22` | `04-lich-bieu-va-duong-gang/02` | Kiểm chứng `0 ≤ FF ≤ TF` toàn bộ 18 gói & `σ_CP = 5.51d` | `tranduclap` | **Pass** | Bản Baseline TH4 ban đầu (`100` ngày chưa nén, cận găng `TF=3d`). |
 | 6 | `2026-12-22` | `04-lich-bieu-va-duong-gang/04` | Kiểm tra ảnh `roadmap_baseline.png` & nhãn `critical-path` | `HaThiMy-206` | **Pass** | Bản TH4 gắn 8 Issue đường găng; bản `final` chụp zoom `Quarter`. |
 | 7 | `2026-12-30` | `02_bang_anh_xa` & `04-lich-bieu` | Điều chỉnh `1.3.3 (#24)` sau `1.5.3 (#26)`, tái tính CPM & đồng bộ `#37–#47` | `VinhIT2` | **Pass** | `D_CP = 107d`, `σ_CP = 5.58d`, `9` Issue `critical-path`, Project #4 đủ `30` Issues. |
+| 8 | `2026-12-30` | Toàn repo & GitHub Project #4 | Rà soát chéo mô tả `#19–#35`, Milestone `1.5`, `Status`/`Start Date`, làm tròn `EAC` & căn cứ pháp lý HSMT | `VinhIT2` | **Fail → Pass** | Đã sửa placeholder phụ thuộc cũ, Milestone `1.5` (`2027-02-02`), `#35` (`2026-12-15`) & `#23/#25/#37` (`In Progress`). |
 
 ---
 

@@ -12,7 +12,7 @@
 - **Chủ đầu tư / Bên mời thầu:** Khoa CNTT — Nhóm nghiên cứu đề tài `01-nckh` (`Nhóm 02 — 66HTTT2`, giả định mô phỏng mời thầu)
 - **Giá gói thầu:** **`47.586.000 VNĐ`** *(Khớp 100% `BAC` tại [`02_chi_phi_evm_va_rui_ro.md`](./02_chi_phi_evm_va_rui_ro.md), đã bao gồm thuế, hạ tầng và dự phòng `10%`)*
 - **Tiến độ thực hiện:** **`69` ngày lịch (`10 tuần`)** *(Khớp Schedule Baseline Task 04: `2026-12-01 → 2027-02-07`)*
-- **Hình thức lựa chọn nhà thầu (Luật Đấu thầu 2023):** **Chỉ định thầu rút gọn** *(do giá gói thầu `< 500 triệu VNĐ` đối với gói tư vấn/dịch vụ CNTT nhỏ theo hạn mức)* **hoặc mô phỏng Đấu thầu rộng rãi qua mạng (1 giai đoạn 2 túi hồ sơ)** để thực hành chấm kết hợp *Kỹ thuật (30%) + Giá (70%)*.
+- **Hình thức lựa chọn nhà thầu (Luật Đấu thầu 2023):** **Chỉ định thầu rút gọn** *(theo Điểm m Khoản 1 Điều 23 **Luật Đấu thầu 22/2023/QH15** & **Nghị định 24/2024/NĐ-CP**: hạn mức `≤ 500 triệu VNĐ` đối với gói dịch vụ tư vấn, `≤ 1 tỷ VNĐ` đối với hàng hóa/phi tư vấn thuộc dự án; lưu ý kiểm tra cập nhật nếu áp dụng nghị định sửa đổi như `NĐ 214/2025/NĐ-CP`)* **hoặc mô phỏng Đấu thầu rộng rãi qua mạng (1 giai đoạn 2 túi hồ sơ)** để thực hành chấm kết hợp *Kỹ thuật (30%) + Giá (70%)*.
 - **Loại hợp đồng:** **Hợp đồng trọn gói** — phù hợp với gói phần mềm có phạm vi WBS 18 gói và tiêu chí nghiệm thu đã xác định rõ ngay từ đầu.
 
 ### 1.2. Yêu cầu năng lực & kinh nghiệm
@@ -36,8 +36,8 @@
   - Đợt 1 (`30%` giá hợp đồng): Sau khi nghiệm thu **Cổng 1** (Dữ liệu sạch `1.2.1` & Hạ tầng `1.1.3`).
   - Đợt 2 (`40%` giá hợp đồng): Sau khi nghiệm thu **Cổng 2** (Cold-start SFT `1.2.2` & Test SymPy `1.3.2`).
   - Đợt 3 (`30%` giá hợp đồng): Sau khi nghiệm thu **Cổng 3** & bàn giao trọn bộ báo cáo/Docker (`1.6.2`).
-- **Bảo đảm dự thầu:** `1% – 3%` giá gói thầu (chọn **`2%` = `951.720 VNĐ`**).
-- **Bảo đảm thực hiện hợp đồng:** `2% – 10%` giá hợp đồng (chọn **`5%` = `2.379.300 VNĐ`**).
+- **Bảo đảm dự thầu:** `1% – 3%` giá gói thầu (chọn **`2%` × `47.586.000` = `951.720 VNĐ`**).
+- **Bảo đảm thực hiện hợp đồng:** `2% – 10%` giá hợp đồng (chọn **`5%`**, ước tính theo giá gói thầu là **`2.379.300 VNĐ`**; khi ký hợp đồng theo giá trúng thầu của `NT-C` `44.800.000 VNĐ` sẽ nộp **`5% × 44.800.000 = 2.240.000 VNĐ`**).
 - **Bảo hành:** **`12 tháng`** kể từ ngày ký biên bản nghiệm thu cuối cùng.
 - **Phạt chậm tiến độ:** `0.1%` giá trị phần chậm/ngày (tối đa không quá `8%` giá trị hợp đồng).
 - **Thang 100 điểm kỹ thuật (Ngưỡng đạt tối thiểu: `≥ 75/100`):**

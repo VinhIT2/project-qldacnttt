@@ -9,7 +9,7 @@
 
 | Trục đánh giá | Kế hoạch (`Plan`) | Thực tế (`Actual`) | Chênh lệch / Nhận xét |
 | :--- | :--- | :--- | :--- |
-| **1. Phạm vi** *(Scope)* | `18` Issues WBS + `08` Issues `[FINAL]` + `03` Issues `risk:high` (`29` Issues) | *Cập nhật số Issue đã đóng / tổng Issue ngay trước khóa kho 24h* | `0%` hạng mục `Won't-Have` lọt vào In-Scope. |
+| **1. Phạm vi** *(Scope)* | `18` Issues WBS + `08` Issues `[FINAL]` + `03` Issues `risk:high` + `01` CR (`30` thẻ Project #4) | *Hiện tại (`2026-12-30`):* `4` WBS Done (`#18, #22, #27, #30`), `4` WBS In Progress (`#23, #25, #31, #35`), `1` CR Closed (`#21`), `1` FINAL In Progress (`#37`); *cập nhật lại trước khóa kho `12/01`*. | `0%` hạng mục `Won't-Have` lọt vào In-Scope. |
 | **2. Tiến độ** *(Schedule)* | Hoàn thành `TH1–TH4` (`2026-12-01 → 2026-12-22`); khóa kho **trước buổi bảo vệ 24 giờ**. | `TH1–TH4` hoàn tất đúng hạn (`490f611`); *cập nhật ngày chốt `[final]` thực tế*. | Tuân thủ đúng lịch 3 giai đoạn từ `28/12/2026`. |
 | **3. Đóng góp** *(Team)* | `5/5` thành viên có commit thực chất trên cả `task03`, `task04` và `[final]`. | `TH3`: `5/5` đạt · `TH4`: `5/5` đạt · `[final]`: *điền SHA thật sau khi cả 5 bạn push*. | Đảm bảo không có thành viên commit hình thức 1–2 dòng chữ ký. |
 | **4. Chất lượng** *(Quality)* | `100%` checklist `S01–S15` (TH4) & `F01–F12` (Final). | `TH4`: `15/15 [x]` · `Final`: *cập nhật `12/12 [x]` sau khi đủ ảnh live & slide PDF*. | Đã rà soát chéo đồng bộ WBS–PERT–CPM–BAC. |
@@ -32,11 +32,9 @@
 
 ## 3. Minh Chứng Ảnh Chụp Live GitHub Project #4 & Slide Bảo Vệ
 
-- **Slide thuyết trình bảo vệ (12–15 trang):** [`./slide_bao_ve_cuoi_ky.pdf`](./slide_bao_ve_cuoi_ky.pdf)
-- **Ảnh Board live (`board_final.png`):**
-  ![GitHub Projects Board Final](./images/board_final.png)
-- **Ảnh Roadmap live (`roadmap_final.png`):**
-  ![GitHub Projects Roadmap Final](./images/roadmap_final.png)
+- **Slide thuyết trình bảo vệ (12–15 trang):** *Bản `.pptx` đã tạo sẵn (`slide_bao_ve_cuoi_ky.pptx`); bản PDF **`slide_bao_ve_cuoi_ky.pdf`** sẽ xuất & bổ sung trước hạn khóa kho `2027-01-12` sau khi chèn 2 ảnh live và Commit SHA thật.*
+- **Ảnh Board live (`images/board_final.png`):** *Chụp MỚI trước hạn khóa kho `2027-01-12` (không dùng ảnh cũ).*
+- **Ảnh Roadmap live (`images/roadmap_final.png`):** *Chụp MỚI ở chế độ zoom **`Quarter`** trước hạn khóa kho `2027-01-12`.*
 
 ---
 
