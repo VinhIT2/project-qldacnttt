@@ -1,0 +1,52 @@
+# 01. Tổng Hợp Dự Án & Khóa 3 Đường Cơ Sở (Baseline)
+
+- **Học phần:** Quản Lý Dự Án CNTT (`CSE392`) — Đồ án Cuối kỳ (**60%** điểm kết thúc học phần)
+- **Nhóm thực hiện:** Nhóm 02 — Lớp `66HTTT2` (`nhom02-66httt2`)
+- **Kho lưu trữ / Nhánh:** `https://github.com/VinhIT2/project-qldacnttt` (`nhom02-66httt2`)
+- **GitHub Project:** `https://github.com/users/VinhIT2/projects/4`
+- **Phụ trách biên soạn:** Bùi Quang Vinh (`VinhIT2` — PM / AI RL Lead)
+
+---
+
+## 1. Project Charter Rút Gọn (1 Trang)
+
+| Hạng mục | Nội dung chốt |
+| :--- | :--- |
+| **Tên đề tài** | *Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu* (`v1.0`) |
+| **Bài toán thực tiễn** | Các mô hình ngôn ngữ lớn (LLM) cỡ nhỏ (`1.5B–3B`) thường giải sai biến đổi đại số và tạo lời giải ảo giác với toán Giải tích tiếng Việt. Nhóm xây dựng hệ thống kết hợp **Cold-start SFT + Học tăng cường GRPO** với bộ kiểm chứng ký hiệu **SymPy** (có cơ chế Timeout chống treo) và giao diện **Web Demo** trực quan hóa công thức bằng `KaTeX`. |
+| **Mục tiêu SMART 1 (Dữ liệu)** | Xây dựng bộ dữ liệu **400–600 bài toán Giải tích tiếng Việt** chuẩn LaTeX (3 chủ đề lõi: *Giới hạn, Đạo hàm, Tích phân*), **0% trùng lặp** giữa tập Train và Test trước mốc **Cổng 1 (`2026-12-28`)**. |
+| **Mục tiêu SMART 2 (Kỹ thuật AI/SymPy)** | Huấn luyện thành công mô hình `1.5B–3B` (QLoRA 4-bit trên GPU `16GB VRAM`) đạt mức cải thiện **`Pass@1` từ `+5%` đến `+10%`** so với mô hình gốc/SFT, với bộ chấm SymPy vượt **100%** bộ test biên (`30–40` case) trước **Cổng 3 (`2027-01-29`)**. |
+| **Mục tiêu SMART 3 (Sản phẩm & Tiến độ)** | Đóng gói Web Demo (`FastAPI + KaTeX + Docker`) chạy thông suốt luồng E2E, hoàn tất hồ sơ QLDA (Task 01–04 + Đồ án cuối kỳ) trước hạn khóa kho (**trước buổi bảo vệ 24 giờ**) trong trần ngân sách tiền mặt `586.500 VNĐ` (và `BAC = 47.586.000 VNĐ` theo đơn giá dự toán hợp đồng). |
+| **Ràng buộc chính** | - **Thời gian:** `10 tuần` (`2026-12-01 → 2027-02-07`), có `02 tuần` thi cuối kỳ/cận Tết.<br>- **Phần cứng:** GPU Cloud miễn phí `16GB VRAM` (Kaggle `150h/tuần` cho 5 TK + Colab T4), dự phòng Vast.ai/RunPod tối đa `20h`.<br>- **Phạm vi:** Tuyệt đối loại trừ `Won't-Have` (`PV04–05`, `CN07`, `HT09`, `UI08–10`, `QL08`, `CR-01/#21`). |
+
+### Thành viên & Phân vai (`PM / BA / Dev / QA`)
+
+| STT | Họ tên | MSV | Lớp | GitHub | Vai trò chính |
+| :-: | :--- | :---: | :---: | :--- | :--- |
+| 1 | **Bùi Quang Vinh** | `2451160856` | `66HTTT2` | `VinhIT2` | **PM / AI RL Lead** |
+| 2 | **Nguyễn Huy Hoàng** | `2451160781` | `66HTTT2` | `Hoangde-v` | **Hạ tầng / Frontend (Dev)** |
+| 3 | **Nguyễn Hữu Luân** | `2451160808` | `66HTTT2` | `HuuLuan-Nguyen` | **BA / Data & Đánh giá** |
+| 4 | **Hà Thị My** | `2451160812` | `66HTTT2` | `HaThiMy-206` | **AI SFT & Theo dõi tiến độ** |
+| 5 | **Trần Đức Lập** | `2251172404` | `64KTPM2` | `tranduclap` | **Backend / QA (SymPy)** |
+
+---
+
+## 2. Tóm Tắt 3 Đường Cơ Sở (Baseline) Kế Thừa Từ Task 01–04
+
+| Đường cơ sở | Chỉ số khóa cứng (Baseline) | Nguồn đối chiếu trong Repo |
+| :--- | :--- | :--- |
+| **1. Scope Baseline** *(Phạm vi — Task 01 & 02)* | - **18/18 gói WBS Cấp 3 (`In-Scope`)** trải trên 6 Milestones (`1.1 → 1.6`), ánh xạ 1-1 với **18 GitHub Issues** (`#18–#36`, trừ `#21`).<br>- **`Out-of-Scope` (`Won't-Have`):** Loại bỏ 8 mã (`PV04–05`, `CN07`, `HT09`, `UI08–10`, `QL08`); **`CR-01 (#21)`** Math OCR đã **Từ chối (`Close as not planned`)**. | [`../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md`](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md)<br>[`../02-github-projects/02_bang_anh_xa_wbs_issues.md`](../02-github-projects/02_bang_anh_xa_wbs_issues.md) |
+| **2. Resource Baseline** *(Nguồn lực — Task 03)* | - **Tổng PERT Effort:** **`E = 285.00 giờ công`** (`σ_tổng = 9.42h`, `ΣV = 88.78h²`, `Contingency TH3 = 15% / 42.75h`).<br>- **Quỹ giờ khả dụng:** **`376.50 giờ`** (`Focus Factor = 0.75`).<br>- **Utilization sau cân bằng tải:** **`68.0% – 83.0%`** (chênh lệch Max–Min **`15.0% <= 20%`**, `0` người quá tải).<br>- **Skill Matrix:** Chuẩn sinh viên `2–4` (mức `5` là Chuyên gia), `0` SPOF hở. | [`../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md`](../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md)<br>[`../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md`](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md)<br>[`../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md`](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) |
+| **3. Schedule Baseline** *(Lịch biểu — Task 04)* | - **Khung thời gian Baseline:** `2026-12-01 → 2027-02-07` (**10 tuần = 69 ngày lịch**).<br>- **Mạng CPM chưa nén:** **`D_CP = 100 ngày`** (`1.1.1 → 1.1.3 → 1.2.1 → 1.2.2 → 1.2.3 → 1.5.2 → 1.3.3 → 1.6.2`), **`σ_CP = 5.51 ngày`**.<br>- **Cận găng:** `1.3.1 → 1.3.2` (`TF = 3 ngày`).<br>- **`Z-score`:** Trước nén `Z = -5.63` (`≈ 0%`); mục tiêu nén về `60 ngày` đạt **`Z = +1.63` (`≈ 94.85%`)**. | [`../04-lich-bieu-va-duong-gang/01_quan_he_phu_thuoc_va_thoi_luong.md`](../04-lich-bieu-va-duong-gang/01_quan_he_phu_thuoc_va_thoi_luong.md)<br>[`../04-lich-bieu-va-duong-gang/02_mang_cong_viec_va_duong_gang_cpm.md`](../04-lich-bieu-va-duong-gang/02_mang_cong_viec_va_duong_gang_cpm.md)<br>[`../04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md`](../04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md) |
+
+---
+
+## 3. Nhật Ký Sửa Lỗi Tồn Đọng Từ Task 01–04
+
+| STT | Tệp / Hạng mục bị phản biện | Mô tả lỗi tồn đọng cũ | Cách khắc phục & Đồng bộ | Commit SHA |
+| :-: | :--- | :--- | :--- | :---: |
+| 1 | `03-uoc-luong-nguon-luc/` (`02`, `03`, `04`) | Ngưỡng cảnh báo rủi ro không thống nhất; `E` cũ `151.00h` quá thấp so với vùng chuẩn Loại B (`280–550h`); Hoàng quá tải CS3 (`143.0%`). | Nâng & chuẩn hóa `E = 285.00h`, thống nhất ngưỡng `σ >= 2.33h` (8 gói cao), dãn lịch `#33 (1.4.2)` sang `2027-01-11` → CS3 Hoàng còn **`85.0%`**. | `e0d34bb`, `b0cb35f`, `81bfa22` |
+| 2 | `03-uoc-luong-nguon-luc/` (`01`, `05`) | Thiếu GPU/VRAM laptop cá nhân, tên IDE, hạn mức phiên Colab Free & thông số Rate Limit API theo chuẩn RBS 4 nhóm. | Bổ sung `iGPU laptop`, `VS Code`, `FastAPI 30 req/phút/IP`, `Free API <= 15 RPM`, giới hạn phiên Colab Free `4–12h` và phương án dự phòng. | `28005d6` |
+| 3 | `03-uoc-luong-nguon-luc/` (`01`, `03`) | Một số kỹ năng sinh viên tự chấm mức `5` (mức dành cho Chuyên gia / Senior). | Điều chỉnh toàn bộ bảng Skill Matrix về mức thực tế **`2–4`** cho sinh viên (giữ mức `5` làm mốc tham chiếu trần); cập nhật phân tích SPOF. | `27cacfb` |
+| 4 | `04-lich-bieu-va-duong-gang/` (`01`–`04`) | Bổ sung đầy đủ quy đổi `Effort → Duration` (cả 2 tuần thi), sơ đồ PDM Mermaid, tính `Z-score`, ảnh `roadmap_baseline.png` & nhãn `critical-path`. | Hoàn tất đủ 4 tệp `.md`, ảnh `roadmap_baseline.png` và 5/5 commit `[task04]`. | `ff8f970` → `490f611` |
+| 5 | `04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md` | Còn 1 dòng ghi chú hướng dẫn thừa *"Sau khi PM cập nhật nhãn..."* ngay trên ảnh Roadmap. | Xóa dòng ghi chú thừa trước khi khóa Baseline cuối kỳ. | *Cập nhật cùng commit `[final]`* |
