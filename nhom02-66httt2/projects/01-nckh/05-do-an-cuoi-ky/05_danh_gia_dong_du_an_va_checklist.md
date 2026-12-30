@@ -20,7 +20,7 @@
 
 ### 3 Điểm làm tốt
 1. **Giữ vững kỷ luật nhánh Git & liên thông dữ liệu:** Làm việc 100% trên nhánh `nhom02-66httt2`, chưa từng commit nhầm vào `main`, dùng `Refs #<id>` / `Closes #<id>` xuyên suốt từ TH1 đến Final.
-2. **Phát hiện sớm quá tải & rủi ro đường găng:** Nhờ tách quỹ giờ khả dụng theo cửa sổ thời gian (tính cả 2 tuần thi & `Focus Factor = 0.75`), nhóm phát hiện ngay Hoàng quá tải CS3 (`143.0%`) và `D_CP` chưa nén (`100d > 69d`) để chủ động cân bằng tải & nén tiến độ trước khi vào giai đoạn code nặng.
+2. **Phát hiện sớm quá tải & rủi ro đường găng:** Nhờ tách quỹ giờ khả dụng theo cửa sổ thời gian (tính cả 2 tuần thi & `Focus Factor = 0.75`), nhóm phát hiện ngay Hoàng quá tải CS3 (`143.0%`) và `D_CP` chưa nén (`107d > 69d`) để chủ động cân bằng tải & nén tiến độ trước khi vào giai đoạn code nặng.
 3. **Kiểm soát chặt phạm vi bằng MoSCoW & Change Request:** Từ chối dứt khoát `CR-01 (#21)` Math OCR giúp bảo vệ nguồn lực cho 12 gói `Must-Have` cốt lõi.
 
 ### 3 Hạn chế & Giải pháp cải tiến
@@ -42,7 +42,7 @@
 
 ## 4. Checklist Tự Kiểm Tra Trước Khi Nộp Bài (`F01–F12`)
 
-- [x] **F01:** Sửa đủ lỗi tồn đọng Task 01–04; số liệu `WBS (18) – PERT (285h) – CPM (100d/69d) – BAC (47.586.000 VNĐ)` đồng bộ.
+- [x] **F01:** Sửa đủ lỗi tồn đọng Task 01–04; số liệu `WBS (18) – PERT (285h) – CPM (107d/69d) – BAC (47.586.000 VNĐ)` đồng bộ.
 - [x] **F02:** Đủ Milestone `M_FINAL`, `≥ 06` Issues cuối kỳ & `≥ 03` Issues `risk:high`. *(Đã tạo `#37–#44` `[FINAL-01..08]` & `#45–#47` `[RISK-01..03]` trên GitHub).*
 - [x] **F03:** Đủ dự toán `BAC` (gồm dự phòng `10%`), phân bổ `PV` theo 6 Milestones & tính đúng 6 chỉ số `EVM`.
 - [x] **F04:** Risk Register `10` rủi ro (`≥ 08`) đủ `P, I, P × I`, chiến lược & Risk Owner.

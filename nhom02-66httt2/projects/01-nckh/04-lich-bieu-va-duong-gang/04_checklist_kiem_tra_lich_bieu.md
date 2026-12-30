@@ -20,15 +20,15 @@
 
 ### Nhóm B — Độ chính xác của CPM và PERT–CPM
 - [x] **S05.** Duyệt xuôi (`ES, EF`) tính đúng 100% cho toàn bộ các gói công việc.
-  - *Minh chứng:* Bảng CPM mục 1 tệp [`02_mang_cong_viec_va_duong_gang_cpm.md`](./02_mang_cong_viec_va_duong_gang_cpm.md) (`EF_1.6.2 = 100 ngày`).
+  - *Minh chứng:* Bảng CPM mục 1 tệp [`02_mang_cong_viec_va_duong_gang_cpm.md`](./02_mang_cong_viec_va_duong_gang_cpm.md) (`EF_1.6.2 = 107 ngày`).
 - [x] **S06.** Duyệt ngược (`LS, LF`) tính đúng 100% cho toàn bộ các gói công việc.
   - *Minh chứng:* Bảng CPM mục 1 tệp `02` (`LS_1.1.1 = 0`).
 - [x] **S07.** Tính đúng `Total Float` và `Free Float` (`FF_i <= TF_i` ở mọi gói).
   - *Minh chứng:* Đã kiểm tra bằng script tự động trên cả 18/18 gói trong bảng CPM tệp `02`.
 - [x] **S08.** Xác định đúng chuỗi Đường găng (`TF = 0`) liên tục từ đầu đến cuối dự án và tô nổi bật trên sơ đồ Mermaid PDM.
-  - *Minh chứng:* Chuỗi `1.1.1 → 1.1.3 → 1.2.1 → 1.2.2 → 1.2.3 → 1.5.2 → 1.3.3 → 1.6.2` tô viền đỏ đậm tại mục 2 tệp `02`.
+  - *Minh chứng:* Chuỗi `1.1.1 → 1.1.3 → 1.2.1 → 1.2.2 → 1.2.3 → 1.5.2 → 1.5.3 → 1.3.3 → 1.6.2` tô viền đỏ đậm tại mục 2 tệp `02`.
 - [x] **S09.** Tính đúng `D_CP`, `σ_CP = √(Σσ²_(D,i))` và xác suất hoàn thành đúng hạn `P(X <= T)` qua `Z-score`.
-  - *Minh chứng:* Mục 3 tệp `02` (`D_CP = 100`, `σ_CP = 5.51`, `Z = -5.63` trước nén; nén về `60 ngày` đạt `Z = +1.63 ≈ 94.85%`).
+  - *Minh chứng:* Mục 3 tệp `02` (`D_CP = 107`, `σ_CP = 5.58`, `Z = -6.81` trước nén; nén về `60 ngày` đạt `Z = +1.61 ≈ 94.63%`).
 
 ### Nhóm C — Biểu đồ Gantt và Nén tiến độ
 - [x] **S10.** Biểu đồ Gantt (Mermaid) khớp 100% ngày bắt đầu, thời lượng và đánh dấu `crit` đúng với bảng CPM/Đường găng.
@@ -40,7 +40,7 @@
 
 ### Nhóm D — Đồng bộ GitHub Projects và Kỷ luật Git
 - [x] **S13.** 100% Issues trên GitHub Projects khớp `Start Date`, `Target Date` với Schedule Baseline; các gói găng đã gắn label `critical-path`; có ảnh `images/roadmap_baseline.png`.
-  - *Minh chứng:* Đã có ảnh `images/roadmap_baseline.png` (`219 KB`) và gắn nhãn `critical-path` cho 8 Issue đường găng trên Project #4.
+  - *Minh chứng:* Đã có ảnh `images/roadmap_baseline.png` (`219 KB`) và gắn nhãn `critical-path` cho 9 Issue đường găng (sau khi đẩy `1.3.3` về sau `1.5.3`) trên Project #4.
 - [x] **S14.** 100% thành viên tự tham gia xây dựng/rà soát phần lịch biểu của mình và có ít nhất 01 commit mang mã `[task04]` từ tài khoản GitHub cá nhân.
   - *Minh chứng:* Đã đủ 5/5 thành viên (`VinhIT2`, `HuuLuan-Nguyen`, `Hoangde-v`, `tranduclap`, `HaThiMy-206`) có commit `[task04]` trên nhánh `nhom02-66httt2`.
 - [x] **S15.** Không commit vào `main`, không sửa tệp gốc của kho lưu trữ, không đẩy tệp rác.
