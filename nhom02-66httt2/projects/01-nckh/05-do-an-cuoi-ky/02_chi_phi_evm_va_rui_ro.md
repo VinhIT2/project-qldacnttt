@@ -2,14 +2,14 @@
 
 - **Học phần:** Quản Lý Dự Án CNTT (`CSE392`) — Chương 5 & Chương 9
 - **Phụ trách biên soạn:**
-  - **Phần 1 & 2 (Dự toán `BAC`, phân bổ `PV` & `EVM`):** Nguyễn Hữu Luân (`HuuLuan-Nguyen` — MSV: `2451160808`)
-  - **Phần 3 (Sổ đăng ký rủi ro — `Risk Register`):** Trần Đức Lập (`tranduclap` — MSV: `2251172404`)
+  - **Phần 1 & 2 (Dự toán `BAC`, phân bổ `PV` & `EVM`):** Nguyễn Hữu Luân (`HuuLuan-Nguyen` — MSV: `2451160808`) — [`#38`](https://github.com/VinhIT2/project-qldacnttt/issues/38), [`#46`](https://github.com/VinhIT2/project-qldacnttt/issues/46)
+  - **Phần 3 (Sổ đăng ký rủi ro — `Risk Register`):** Trần Đức Lập (`tranduclap` — MSV: `2251172404`) — [`#39`](https://github.com/VinhIT2/project-qldacnttt/issues/39), [`#47`](https://github.com/VinhIT2/project-qldacnttt/issues/47)
 
 ---
 
 ## 1. Dự Toán Chi Phí & Ngân Sách Hoàn Thành (`BAC`)
 
-> **Giải trình đồng bộ đơn giá với Task 03:** Ở **Task 03** (`05_du_toan_chi_phi_va_ha_tang.md`), nhóm sử dụng mức lương thuần tham khảo sinh viên **`65.000 VNĐ/h`** (cộng dự phòng `15%`). Sang **Đồ án Cuối kỳ (`CSE392`)**, để lập dự toán hợp đồng phần mềm đầy đủ (gồm lương, bảo hiểm, chi phí quản lý và lợi nhuận nhà thầu) phục vụ **EVM** và **HSMT (Tệp 04)**, nhóm chuẩn hóa sang đơn giá **`150.000 VNĐ/giờ công`** *(nằm trong khung `150.000 – 250.000 VNĐ/h` cho Junior/Fresher IT Việt Nam)* và quỹ dự phòng **`10%`** theo đúng yêu cầu học phần. **Tổng nỗ lực `E = 285.00 giờ công` được giữ nguyên 100%.**
+> **Giải trình đồng bộ đơn giá với Task 03:** Ở **Task 03** (`05_du_toan_chi_phi_va_ha_tang.md`), nhóm sử dụng mức lương thuần tham khảo sinh viên **`65.000 VNĐ/h`** (cộng dự phòng `15%`). Sang **Đồ án Cuối kỳ (`CSE392`)**, để lập dự toán hợp đồng phần mềm đầy đủ (gồm lương, bảo hiểm, chi phí quản lý và lợi nhuận nhà thầu) phục vụ **EVM** và **HSMT (Tệp 04)**, nhóm chuẩn hóa sang đơn giá **`150.000 VNĐ/giờ công`** *(mức sàn trong khung `150.000 – 250.000 VNĐ/h` cho Junior/Fresher IT Việt Nam)* và quỹ dự phòng **`10%`** theo đúng yêu cầu học phần. **Tổng nỗ lực `E = 285.00 giờ công` được giữ nguyên 100%, không cộng lặp dự phòng `15%` cũ.**
 
 ### 1.1. Bảng tổng hợp `BAC`
 
@@ -22,6 +22,11 @@
 | **I** | **Tổng chi phí cơ sở (1 + 2 + 3 + 4)** | | **`43.260.000`** |
 | **II** | **Quỹ dự phòng rủi ro (`Contingency Reserve — 10%`)** | `10% × 43.260.000` | **`4.326.000`** |
 | **III** | **NGÂN SÁCH KHI HOÀN THÀNH (`BAC = I + II`)** | *Dùng chung cho EVM & HSMT (Tệp 04)* | **`47.586.000`** |
+
+> **Phân tích độ nhạy đơn giá thị trường (tham chiếu, không đổi `BAC` khóa cứng):**
+> - **Mức khóa chính thức (`150.000đ/h` đồng giá):** **`47.586.000 VNĐ`** *(Single Source of Truth cho Tệp 01–05)*.
+> - **Kịch bản phân tầng theo vai trò** (`PM/AI RL 56h × 200k`, `FE/Infra 62h × 170k`, `AI SFT 61h × 170k`, `BA/Data 50h × 160k`, `BE/QA 56h × 160k` + `510k` + `10%`): **`54.538.000 VNĐ`** (`+14,6%`).
+> - **Cận trên đề bài (`250.000đ/h` đồng giá):** **`78.936.000 VNĐ`**.
 
 ### 1.2. Phân bổ Giá trị kế hoạch (`PV`) theo 6 Milestones
 
@@ -45,7 +50,7 @@
 - **`EV` (Giá trị thu được thực tế — hoàn thành `46%` do gói SFT `1.2.2` gặp lỗi OOM nhẹ):** `46% × BAC = 21.889.560 VNĐ`
 - **`AC` (Chi phí thực tế đã bỏ ra — phát sinh thêm giờ sửa lỗi & thuê GPU thử nghiệm):** `23.500.000 VNĐ`
 
-### 2.1. Bảng tính đủ 6 chỉ số `EVM`
+### 2.1. Bảng tính đầy đủ 8 chỉ số `EVM` (`6` chỉ số bắt buộc + `ETC` & `TCPI`)
 
 | Chỉ số | Công thức | Phép tính | Kết quả | Đánh giá trạng thái |
 | :---: | :--- | :--- | :---: | :--- |
@@ -54,11 +59,28 @@
 | **`SPI`** | `EV / PV` | `21.889.560 / 23.793.000` | **`0.92`** | `< 1.0` → Tiến độ đạt `92%` kế hoạch |
 | **`CPI`** | `EV / AC` | `21.889.560 / 23.500.000` | **`0.9315`** *(`0.93147...`)* | `< 1.0` → Hiệu suất chi phí đạt `93.15%` |
 | **`EAC`** | `BAC / CPI` *(chính xác)* | `47.586.000 / (21.889.560 / 23.500.000)` | **`51.086.957 VNĐ`** | Dự báo tổng chi khi kết thúc dự án *(không làm tròn trung gian)* |
+| **`ETC`** | `EAC - AC` | `51.086.957 - 23.500.000` | **`27.586.957 VNĐ`** | Chi phí còn phải bỏ thêm nếu giữ hiệu suất `CPI = 0.9315` |
 | **`VAC`** | `BAC - EAC` | `47.586.000 - 51.086.957` | **`-3.500.957 VNĐ`** | Dự báo **vượt ngân sách ~`3.50` triệu VNĐ** |
+| **`TCPI`** | `(BAC - EV) / (BAC - AC)` | `(47.586.000 - 21.889.560) / (47.586.000 - 23.500.000)` | **`1.0669`** *(≈ **`1.07`**)* | Nửa sau phải đạt hiệu suất chi phí **`1.07`** mới kéo kịp về `BAC` |
 
-### 2.2. Hai hành động điều chỉnh cụ thể
+### 2.2. Biểu đồ đường cong `PV` lũy kế (`W1 → W10`) & điểm kiểm tra `50%` (`W5`)
+
+```mermaid
+xychart-beta
+    title "Đường cong PV tuyến tính (W1–W10) và Mốc giả lập EVM tại W5 (triệu VNĐ)"
+    x-axis ["W1", "W2", "W3", "W4", "W5 (50%)", "W6", "W7", "W8", "W9", "W10"]
+    y-axis "Giá trị lũy kế (triệu VNĐ)" 0 --> 50
+    line [4.76, 9.52, 14.28, 19.03, 23.79, 28.55, 33.31, 38.07, 42.83, 47.59]
+    bar [0, 0, 0, 0, 21.89, 0, 0, 0, 0, 0]
+```
+
+> *Ghi chú đọc biểu đồ:* Đường liền là **`PV` lũy kế** (`4,76 → 47,59 triệu VNĐ`). Cột tại **`W5 (50%)`** là **`EV = 21,89 triệu`** (thấp hơn `PV = 23,79 triệu` và **`AC = 23,50 triệu`** → vùng cảnh báo kép cần can thiệp).
+
+### 2.3. Hai hành động điều chỉnh cụ thể
 1. **Khắc phục tiến độ (`SPI = 0.92`):** Áp dụng **Fast Tracking** cho gói `1.5.2` (chuẩn bị sẵn script đánh giá cho mốc Gốc & SFT trước khi RL `1.2.3` kết thúc, rút `-5 ngày`) và **Crashing** nhẹ bằng cách ghép cặp `HaThiMy-206` hỗ trợ `VinhIT2` chạy luân phiên 5 tài khoản Kaggle.
-2. **Kiểm soát chi phí (`CPI = 0.9315`):** Kích hoạt quy tắc MoSCoW ưu tiên toàn bộ 12 gói **Must-Have**, tạm hoãn kích hoạt các hạng mục **Could-Have** (`1.3.3`, `1.4.4`) nếu hết tuần 7 `CPI` vẫn dưới `0.95` nhằm kéo `EAC` về sát `BAC` (`47.586.000 VNĐ`).
+2. **Kiểm soát chi phí (`CPI = 0.9315 → TCPI = 1.07`):** Kích hoạt quy tắc MoSCoW ưu tiên toàn bộ 12 gói **Must-Have**, tạm hoãn kích hoạt các hạng mục **Could-Have** (`1.3.3`, `1.4.4`) nếu hết tuần 7 `CPI` vẫn dưới `0.95` nhằm kéo `EAC` về sát `BAC` (`47.586.000 VNĐ`).
+
+*(Ghi chú phân công `F11` — **`HuuLuan-Nguyen` (`#38`)**: Tự viết bổ sung **Mục `2.4. Bảng Theo Dõi EVM Lũy Kế Theo Từng Tuần (`W1 → W10`) & Phân Tích Phục Hồi** ngay tại đây rồi commit bằng tài khoản cá nhân kèm `Closes #38`.)*
 
 ---
 
@@ -66,11 +88,11 @@
 
 **Thang chấm:** Xác suất `P` (`1–5`) × Tác động `I` (`1–5`) → Điểm rủi ro `P × I` (`15–25`: **Cao — gắn Issue `risk:high`**; `8–14`: **Trung bình**; `1–7`: **Thấp**).
 
-| Mã | Mô tả rủi ro thực tế | Gói WBS | `P` | `I` | **`P × I`** | Mức | Chiến lược | Kế hoạch ứng phó cụ thể | Risk Owner | Issue `#` |
+| Mã | Mô tả rủi ro thực tế | Gói WBS | `P` | `I` | **`P × I`** | Mức | Chiến lược | Phòng ngừa & Ứng phó cụ thể | Risk Owner | Issue `#` |
 | :-: | :--- | :---: | :-: | :-: | :-: | :-: | :---: | :--- | :--- | :---: |
-| **R01** | Ngắt phiên / hết quota GPU `16GB` khi huấn luyện GRPO | `1.2.3` | 4 | 5 | **`20`** | **Cao** | **Mitigate** | Luân phiên 5 TK Kaggle (`150h/tuần`) + Colab Free + lưu checkpoint mỗi 50 step; dự phòng Vast.ai `160k`. | `VinhIT2` | [`#45`](https://github.com/VinhIT2/project-qldacnttt/issues/45) |
-| **R02** | Dữ liệu Giải tích tiếng Việt lỗi định dạng LaTeX / trùng Train–Test | `1.2.1` | 4 | 4 | **`16`** | **Cao** | **Mitigate** | Viết script lọc trùng 0% tự động và chuẩn hóa `\boxed{...}` từ tuần 2; review chéo 2 thành viên. | `HuuLuan-Nguyen` | [`#46`](https://github.com/VinhIT2/project-qldacnttt/issues/46) |
-| **R03** | Biểu thức Giải tích phức tạp làm bộ chấm SymPy treo vô hạn | `1.3.1` | 4 | 4 | **`16`** | **Cao** | **Mitigate** | Bọc cơ chế process/signal Timeout cứng (ví dụ `3–5s`/bài); kiểm thử 30–40 case biên trước Cổng 2. | `tranduclap` | [`#47`](https://github.com/VinhIT2/project-qldacnttt/issues/47) |
+| **R01** | Ngắt phiên / hết quota GPU `16GB` khi huấn luyện GRPO | `1.2.3` | 4 | 5 | **`20`** | **Cao** | **Mitigate** | **Phòng ngừa:** Luân phiên 5 TK Kaggle (`150h/tuần`) + lưu checkpoint mỗi 50 step.<br>**Ứng phó:** Chuyển Colab Free / Vast.ai (`160k`). | `VinhIT2` | [`#45`](https://github.com/VinhIT2/project-qldacnttt/issues/45) |
+| **R02** | Dữ liệu Giải tích tiếng Việt lỗi định dạng LaTeX / trùng Train–Test | `1.2.1` | 4 | 4 | **`16`** | **Cao** | **Mitigate** | **Phòng ngừa:** Script lọc trùng `0%` & chuẩn hóa `\boxed{...}` từ tuần 2.<br>**Ứng phó:** Review chéo 2 TV, loại ngay mẫu lỗi trước Cổng 1. | `HuuLuan-Nguyen` | [`#46`](https://github.com/VinhIT2/project-qldacnttt/issues/46) |
+| **R03** | Biểu thức Giải tích phức tạp làm bộ chấm SymPy treo vô hạn | `1.3.1` | 4 | 4 | **`16`** | **Cao** | **Mitigate** | **Phòng ngừa:** Bọc process/signal Timeout cứng `≤ 5s`/bài & 30–40 test biên.<br>**Ứng phó:** Ghi nhận lỗi timeout → chấm `0` điểm an toàn, không treo batch. | `tranduclap` | [`#47`](https://github.com/VinhIT2/project-qldacnttt/issues/47) |
 | **R04** | Tràn VRAM (`OOM`) khi chạy QLoRA Cold-start SFT `1.5B–3B` | `1.2.2` | 3 | 4 | `12` | TB | **Mitigate** | Giảm batch size, bật gradient checkpointing, test trước 50 bài mẫu trong `2.0h` đầu cùng `VinhIT2`. | `HaThiMy-206` | `#23` |
 | **R05** | Hàm thưởng GRPO dao động / suy giảm chất lượng sinh lời giải | `1.2.3` | 3 | 4 | `12` | TB | **Mitigate** | Theo dõi Reward curve liên tục, lưu checkpoint tốt nhất (`best_val`) và giữ mốc SFT làm phương án dự phòng. | `VinhIT2` | `#19` |
 | **R06** | Thành viên quá tải cục bộ trong 2 tuần thi cuối kỳ / cận Tết | `1.4.x` | 3 | 3 | `9` | TB | **Mitigate** | Đã cân bằng tải `68%–83%` và dãn lịch `#33 (1.4.2)` sang `2027-01-11`; Pair Work `1.4.3`, `1.4.4`. | `Hoangde-v` | `#33` |
@@ -79,4 +101,20 @@
 | **R09** | Mất checkpoint hoặc file báo cáo do lỗi máy cá nhân | `1.1.3` | 2 | 4 | `8` | TB | **Transfer** | Sao lưu chéo lên Google Drive nhóm (`75GB`), HF Hub Free và quản lý mã nguồn trên GitHub. | `Hoangde-v` | `#30` |
 | **R10** | Trễ tiến độ gói mở rộng `Could-Have` (`TIR Sandbox`, tiện ích UI) | `1.3.3`, `1.4.4` | 2 | 2 | `4` | Thấp | **Accept** | Chấp nhận cắt bỏ/chuyển sang `v2.0` nếu đường găng `Must-Have` chậm quá `3` ngày. | `HaThiMy-206` | `#24` |
 
-> *Đã gắn đủ 3 Issues rủi ro mức cao (`risk:high`): `#45` (`R01`), `#46` (`R02`), `#47` (`R03`) thuộc Milestone `M_FINAL - Đồ án Cuối kỳ CSE392`.*
+### 3.1. Ma trận Rủi ro `5×5` & Mức rủi ro còn lại (`Residual Risk`) cho 3 rủi ro Cao
+
+| `P \ I` | `1` (Rất thấp) | `2` (Thấp) | `3` (TB) | `4` (Cao) | `5` (Rất cao) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **`5` (Rất cao)** | — | — | — | — | — |
+| **`4` (Cao)** | — | — | — | **`R02 (16)`**, **`R03 (16)`** *(🔴)* | **`R01 (20)`** *(🔴)* |
+| **`3` (TB)** | — | — | `R06 (9)`, `R08 (9)` | `R04 (12)`, `R05 (12)` | — |
+| **`2` (Thấp)** | — | `R10 (4)` | — | `R07 (8)`, `R09 (8)` | — |
+| **`1` (Rất thấp)** | — | — | — | — | — |
+
+| Mã RR (`risk:high`) | Issue `#` | Trước ứng phó (`P × I`) | Mục tiêu còn lại sau ứng phó (`P' × I'`) | Trạng thái kiểm soát |
+| :---: | :---: | :---: | :---: | :--- |
+| **`R01`** *(GPU 16GB)* | [`#45`](https://github.com/VinhIT2/project-qldacnttt/issues/45) | `4 × 5 = 20` (**Cao**) | `2 × 4 = 8` (**TB**) | Đang theo dõi trên Project `#4` |
+| **`R02`** *(LaTeX / Trùng)* | [`#46`](https://github.com/VinhIT2/project-qldacnttt/issues/46) | `4 × 4 = 16` (**Cao**) | `2 × 3 = 6` (**Thấp**) | Đang theo dõi trên Project `#4` |
+| **`R03`** *(SymPy Timeout)* | [`#47`](https://github.com/VinhIT2/project-qldacnttt/issues/47) | `4 × 4 = 16` (**Cao**) | `1 × 4 = 4` (**Thấp**) | Đang theo dõi trên Project `#4` |
+
+*(Ghi chú phân công `F11` — **`tranduclap` (`#39`)**: Tự viết bổ sung **Mục `3.2. Bảng Dấu Hiệu Cảnh Báo Sớm (Trigger Định Lượng) & Nguồn Lực Dự Phòng Cho R01–R10`** ngay dưới bảng này rồi commit bằng tài khoản cá nhân kèm `Closes #39`.)*
