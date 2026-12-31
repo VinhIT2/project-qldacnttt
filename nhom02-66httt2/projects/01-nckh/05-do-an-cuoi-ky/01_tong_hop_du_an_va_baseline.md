@@ -7,6 +7,12 @@
 - **Milestone cuối kỳ:** `M_FINAL - Đồ án Cuối kỳ CSE392` (`#7`, hạn khóa kho `2027-01-12`, bảo vệ `2027-01-13`)
 - **Phụ trách biên soạn:** Bùi Quang Vinh (`VinhIT2` — PM / AI RL Lead) — [`#37`](https://github.com/VinhIT2/project-qldacnttt/issues/37)
 
+## Quy Ước Dữ Liệu Cho Đồ Án Quản Lý
+
+Đồ án CSE392 tập trung vào lập kế hoạch và quản lý dự án. Các chỉ tiêu mô hình, dữ liệu, GPU, kiểm thử SymPy và Web Demo trong hồ sơ là mục tiêu hoặc giả định của kịch bản quản lý. Nhóm không khẳng định đã chạy huấn luyện hay kiểm thử kỹ thuật nếu chưa có artefact xác nhận.
+
+Trong các bảng `Plan vs Actual`, `Actual` được dùng cho trạng thái quản lý có thể kiểm chứng từ GitHub, commit, tài liệu và biên bản thật tại ngày chốt. Chỉ số kỹ thuật chưa có bằng chứng phải ghi rõ là giả định/mô phỏng, không trộn với actual. Tài nguyên GPU miễn phí cũng là ước lượng lập kế hoạch, không phải quota đã được bảo đảm.
+
 ---
 
 ## 1. Project Charter Rút Gọn (1 Trang)
@@ -55,6 +61,8 @@
 | **1. Scope Baseline** *(Phạm vi — Task 01 & 02)* | - **18/18 gói WBS Cấp 3 (`In-Scope`)** trải trên 6 Milestones (`1.1 → 1.6`), ánh xạ 1-1 với **18 GitHub Issues** (`#18–#36`, trừ `#21`).<br>- **`Out-of-Scope` (`Won't-Have`):** Loại bỏ 8 mã (`PV04–05`, `CN07`, `HT09`, `UI08–10`, `QL08`); **`CR-01 (#21)`** Math OCR đã **Từ chối (`Close as not planned`)**. | [`../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md`](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md)<br>[`../02-github-projects/02_bang_anh_xa_wbs_issues.md`](../02-github-projects/02_bang_anh_xa_wbs_issues.md) |
 | **2. Resource Baseline** *(Nguồn lực — Task 03)* | - **Tổng PERT Effort:** **`E = 285.00 giờ công`** (`σ_tổng = 9.42h`, `ΣV = 88.78h²`, `Contingency TH3 = 15% / 42.75h`).<br>- **Quỹ giờ khả dụng:** **`376.50 giờ`** (`Focus Factor = 0.75`).<br>- **Utilization sau cân bằng tải:** **`68.0% – 83.0%`** (chênh lệch Max–Min **`15.0% <= 20%`**, `0` người quá tải).<br>- **Skill Matrix:** Chuẩn sinh viên `2–4` (mức `5` là Chuyên gia), `0` SPOF hở. | [`../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md`](../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md)<br>[`../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md`](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md)<br>[`../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md`](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) |
 | **3. Schedule Baseline** *(Lịch biểu — Task 04)* | - **Khung thời gian Baseline:** `2026-12-01 → 2027-02-07` (**10 tuần = 69 ngày lịch**).<br>- **Mạng CPM chưa nén:** **`D_CP = 107 ngày`** (`1.1.1 → 1.1.3 → 1.2.1 → 1.2.2 → 1.2.3 → 1.5.2 → 1.5.3 → 1.3.3 → 1.6.2`), **`σ_CP = 5.58 ngày`**.<br>- **Cận găng:** `1.3.1 → 1.3.2` (`TF = 3 ngày`).<br>- **`Z-score`:** Trước nén `Z = -6.81` (`≈ 0%`); mục tiêu nén về `60 ngày` đạt **`Z = +1.61` (`≈ 94.63%`)**. | [`../04-lich-bieu-va-duong-gang/01_quan_he_phu_thuoc_va_thoi_luong.md`](../04-lich-bieu-va-duong-gang/01_quan_he_phu_thuoc_va_thoi_luong.md)<br>[`../04-lich-bieu-va-duong-gang/02_mang_cong_viec_va_duong_gang_cpm.md`](../04-lich-bieu-va-duong-gang/02_mang_cong_viec_va_duong_gang_cpm.md)<br>[`../04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md`](../04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md) |
+
+> **Điểm cần đối chiếu trước khi gọi lịch là baseline đã nén:** Task 04 nêu kịch bản `D_CP = 60 ngày`, trong khi phương án được lượng hóa ở Tệp 04-03 chỉ rút `5 + 4 = 9 ngày` khi kết hợp Fast Tracking và Crashing (`12 ngày` nếu cộng thêm phương án hoãn Could-Have `-3 ngày`). Các phương án này chưa chứng minh được mức rút `47 ngày` từ `107` xuống `60`, cũng chưa giải thích đủ cách các gói trên Gantt hoàn tất trong khung `69 ngày`. Vì vậy `107 ngày` là kết quả CPM chưa nén được kế thừa; `60 ngày` và `94.63%` hiện là kịch bản mục tiêu cần người phụ trách lịch biểu xác minh, chưa được dùng như một kết quả nén đã đạt.
 
 ### 2.1. Hộp Kiểm Toán `Single Source of Truth` (Đồng Nhất 5/5 Tệp Cuối Kỳ)
 
