@@ -7,13 +7,13 @@
 
 ## 1. Bảng Đối Chiếu `Plan vs Actual` (Snapshot `2026-12-31`)
 
-> Snapshot được đối chiếu bằng trạng thái GitHub Issues và lịch sử commit của nhánh `nhom02-66httt2` ngày `2026-12-31`. Trạng thái cột của Project `#4` và dữ liệu kỹ thuật chưa có artefact không được suy ra từ trạng thái Issue.
+> Snapshot được đối chiếu bằng trạng thái GitHub Issues, Project `#4` và lịch sử commit của nhánh `nhom02-66httt2` ngày `2026-12-31`. Dữ liệu kỹ thuật chưa có artefact không được suy ra từ trạng thái Issue hoặc Board.
 
 | Trục đánh giá | Kế hoạch (`Plan`) | Thực tế có thể kiểm chứng (`Actual`) | Chênh lệch / Nhận xét |
 | :--- | :--- | :--- | :--- |
-| **1. Phạm vi** *(Scope)* | `18` Issues WBS + `08` Issues `[FINAL]` + `03` Issues `risk:high` + `01` CR. | `6/18` WBS đã đóng (`#18, #22, #27, #30, #31, #35`), `12/18` WBS còn mở. CR `#21` đã đóng. Cả `8/8` FINAL (`#37–#44`) và `3/3` risk (`#45–#47`) còn mở. | Đây là số trạng thái Issue, không phải xác nhận hoàn thành kỹ thuật hay trạng thái cột Project `#4`. |
+| **1. Phạm vi** *(Scope)* | `18` Issues WBS + `08` Issues `[FINAL]` + `03` Issues `risk:high` + `01` CR. | `6/18` WBS đã đóng (`#18, #22, #27, #30, #31, #35`), `12/18` WBS còn mở. CR `#21` đã đóng. Cả `8/8` FINAL (`#37–#44`) và `3/3` risk (`#45–#47`) còn mở. Project `#4` có `30` items với trạng thái live `18 Todo`, `5 In Progress`, `0 In Review`, `7 Done`. | Số trạng thái Issue và trạng thái Board là hai góc nhìn riêng. Trạng thái Done của Board không thay cho nghiệm thu kỹ thuật. |
 | **2. Tiến độ** *(Schedule)* | Sprint Final `2026-12-30 → 2027-01-12`; khóa kho `2027-01-12`; bảo vệ `2027-01-13`. | Tại snapshot, cả `#37–#44` đều còn mở. Trạng thái Issue không chứng minh ngày bắt đầu/kết thúc thực tế. | Lịch Task 04 nêu `D_CP = 107 ngày` chưa nén, khung dự án `69 ngày`, mục tiêu `60 ngày`. Fast Tracking và Crashing mới lượng hóa `-5` và `-4` ngày, hoặc `-12` nếu tính thêm Could-Have `-3`; chưa giải thích mức giảm `47` ngày để đạt `60`. |
-| **3. Đóng góp** *(Team)* | `5/5` thành viên có commit `[final]` thực chất trên nhánh nhóm. | Tại thời điểm snapshot, nhánh có commit `[final]` của Vinh `28e1d9c` (Tệp `05`) và `24422a8` (Tệp `01`), cùng commit của Hoàng `96510a7`. Chưa thấy commit `[final]` của Luân, Lập hoặc My trên nhánh này tại snapshot. | Cần từng thành viên push phần việc thực chất và ghi SHA sau khi commit. Commit Hoàng có `Closes #42` nhưng `#42` vẫn mở vì commit chưa vào nhánh mặc định. |
+| **3. Đóng góp** *(Team)* | `5/5` thành viên có commit `[final]` thực chất trên nhánh nhóm. | Tại mốc cập nhật, nhánh có commit `[final]` của Vinh `d45e481` (Tệp `05` + slide), `24422a8` (Tệp `01`) và Hoàng `96510a7`. Chưa thấy commit `[final]` của Luân, Lập hoặc My trên nhánh này. | Cần từng thành viên push phần việc thực chất và ghi SHA sau khi commit. Commit Hoàng có `Closes #42` nhưng `#42` vẫn mở vì commit chưa vào nhánh mặc định. |
 | **4. Chất lượng** *(Quality)* | Hoàn tất checklist `F01–F12`, thống nhất số liệu giữa Tệp `01–05` và slide. | Các Issue FINAL `#37–#44` đều còn mở, tổng `49` tiêu chí acceptance trong mô tả Issue vẫn chưa tick. PPTX 13 slide đã được rà nội dung và sửa các câu vượt quá bằng chứng; vẫn còn hai khung ảnh live. Kiểm tra cấu trúc tệp đạt, nhưng chưa render để kiểm tra tràn chữ/giao diện. | Chưa phát hành PDF final. Cần chụp hai ảnh live, kiểm tra hiển thị toàn bộ slide và cập nhật checklist theo artefact thật trước khi khóa kho. |
 
 ---
@@ -35,8 +35,8 @@
 ## 3. Minh Chứng Ảnh Chụp Live GitHub Project `#4`, Slide Bảo Vệ & Git Hygiene (`F12`)
 
 - **Slide thuyết trình bảo vệ (12–15 trang):** Bản `.pptx` có `13` slide, đã sửa nội dung về dữ liệu mô phỏng, trạng thái họp, checklist và tiến độ. Hai khung ảnh live vẫn chờ ảnh thật; kiểm tra cấu trúc tệp đạt nhưng chưa render để kiểm tra bố cục. Chưa có `slide_bao_ve_cuoi_ky.pdf` final. Chỉ xuất bản nộp sau khi chèn ảnh live, kiểm tra hiển thị và cập nhật SHA có thật.
-- **Ảnh Board live (`images/board_final.png`):** Chưa có ảnh mới trong thư mục Final. Cần chụp từ trạng thái live trước hạn khóa kho `2027-01-12`.
-- **Ảnh Roadmap live (`images/roadmap_final.png`):** Chưa có ảnh mới trong thư mục Final. Cần chụp view `Road Map` ở zoom `Quarter` trước hạn khóa kho `2027-01-12`.
+- **Ảnh Board live (`images/board_final.png`):** Đã mở và kiểm tra trực tiếp ngày `2026-12-31`; Board có `18 Todo`, `5 In Progress`, `0 In Review`, `7 Done`. Chưa có file ảnh trong thư mục Final.
+- **Ảnh Roadmap live (`images/roadmap_final.png`):** Đã mở view `Road Map` và chọn zoom `Quarter` trong phiên kiểm tra ngày `2026-12-31`. Chưa có file ảnh trong thư mục Final. Cần lưu ảnh live trước hạn khóa kho `2027-01-12`.
 
 **Lệnh tự kiểm toán Git Hygiene (`F12`) trước khi khóa kho:**
 ```powershell
@@ -52,7 +52,7 @@ git ls-files nhom02-66httt2 | findstr /I ".zip ~$ node_modules .env"   # Kết q
 > *Nguyên tắc trung thực: Chỉ tick `[x]` khi bằng chứng thực tế đã có mặt trong repo/GitHub!*
 
 - [ ] **F01:** Tệp `01` đã có commit `24422a8` để ghi rõ dữ liệu giả định và lệch lịch. Chưa nghiệm thu baseline vì CPM `107/69/60 ngày` cần người phụ trách lịch biểu đối chiếu.
-- [ ] **F02:** Các Issue `#37–#44`, risk `#45–#47` và CR `#21` tồn tại. Chưa xác nhận đủ `M_FINAL`, 03 view và trạng thái Project `#4` bằng ảnh live tại snapshot này.
+- [ ] **F02:** Các Issue `#37–#44`, risk `#45–#47` và CR `#21` tồn tại. API/UI live xác nhận Project `#4` công khai, có `30` items, ba view Table/Board/Road Map và milestone `M_FINAL`; ảnh live chưa được lưu trong repo nên minh chứng chưa hoàn tất.
 - [ ] **F03:** Tệp `02` cần Luân hoàn tất/commit; chưa nghiệm thu đủ BAC, PV, EVM `W1–W10` và 8 chỉ số theo FINAL-02 `#38`.
 - [ ] **F04:** Risk Register cần Lập hoàn tất/commit, gồm trigger định lượng và residual risk theo FINAL-03 `#39`.
 - [ ] **F05:** Kế hoạch QA/QC và log của My cần review, commit và đối chiếu theo FINAL-04 `#40`.
@@ -70,7 +70,7 @@ git ls-files nhom02-66httt2 | findstr /I ".zip ~$ node_modules .env"   # Kết q
 
 | STT | Họ tên | GitHub Username | Issue `#` phụ trách | Phần việc thực chất đã thực hiện | Commit SHA `[final]` |
 | :-: | :--- | :--- | :---: | :--- | :---: |
-| 1 | **Bùi Quang Vinh** | `VinhIT2` | `#37`, `#43`, `#44`, `#45` | Đã push cập nhật baseline/giả định và lệch lịch vào Tệp `01`, cập nhật snapshot Plan vs Actual trong Tệp `05`; ảnh live và nghiệm thu slide còn mở. | `28e1d9c` (Tệp `05`), `24422a8` (Tệp `01`) |
+| 1 | **Bùi Quang Vinh** | `VinhIT2` | `#37`, `#43`, `#44`, `#45` | Đã push cập nhật baseline, snapshot Plan vs Actual và sửa nội dung slide theo bằng chứng. Ảnh live và nghiệm thu slide còn mở. | `d45e481` (Tệp `05` + slide), `24422a8` (Tệp `01`) |
 | 2 | **Nguyễn Hữu Luân** | `HuuLuan-Nguyen` | `#38`, `#46` | Phần BAC/EVM của Tệp `02` cần hoàn tất và push lên nhánh nhóm. | *Chưa thấy SHA `[final]` trên nhánh* |
 | 3 | **Trần Đức Lập** | `tranduclap` | `#39`, `#47` | Phần Risk Register/trigger của Tệp `02` cần hoàn tất và push lên nhánh nhóm. | *Chưa thấy SHA `[final]` trên nhánh* |
 | 4 | **Hà Thị My** | `HaThiMy-206` | `#40`, `#41` | QA/QC và biên bản cần ghi theo dữ kiện review/họp thật rồi push lên nhánh nhóm. | *Chưa thấy SHA `[final]` trên nhánh* |
