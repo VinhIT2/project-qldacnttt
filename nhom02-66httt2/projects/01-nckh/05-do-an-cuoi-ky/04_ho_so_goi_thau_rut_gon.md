@@ -130,4 +130,28 @@
 - **So sánh `NT-C` vs `NT-B`:** `NT-B` cao hơn `NT-C` `6` điểm kỹ thuật (`+1,80` điểm quy đổi ở trọng số `30%`), nhưng giá cao hơn **`1.700.000 VNĐ`** (`+3,66%`, thua `-2,56` điểm quy đổi ở trọng số `70%`). Tổng chênh lệch: **`-1,80 + 2,56 = +0,76` điểm** nghiêng về **`NT-C`** — đạt **giá trị tối ưu nhất trên mỗi đồng chi phí (*Best Value for Money*)** trong khi vẫn đáp ứng đủ yêu cầu kỹ thuật cốt lõi (`80/100`).
 - **Vì sao loại `NT-A`:** Dù rẻ nhất (`41M`), `NT-A` thiếu phương án Timeout cứng SymPy (`KT3: 14 < 15`) và không có chiến lược chống OOM QLoRA trên GPU `16GB` (`KT2: 19 < 20`), dễ gây treo hệ thống và phát sinh chi phí sửa lỗi (*rework*) lớn.
 
-*(Ghi chú phân công `F11` — **`Hoangde-v` (`#42`)**: Tự rà soát các bảng trên và viết bổ sung **Mục `2.4. Nhận Xét Chi Tiết Từng Nhà Thầu & Kiểm Soát Rủi Ro Hợp Đồng`** — phân tích sâu điểm mạnh/yếu từng nhà thầu `NT-A/B/C` và cách dùng điều khoản phạt/bảo đảm khi nhà thầu `NT-C` trễ Cổng 2 — rồi commit bằng tài khoản cá nhân kèm `Closes #42`.)*
+### 2.4. Nhận Xét Chi Tiết Từng Nhà Thầu & Kiểm Soát Rủi Ro Hợp Đồng
+
+#### A. Đánh giá điểm mạnh, điểm yếu và rủi ro triển khai của 03 nhà thầu
+
+* **Nhà thầu NT-A (Điểm KT: `68/100` — Loại | Giá dự thầu: `41.000.000 VNĐ`):**
+  * **Điểm mạnh:** Chào giá thấp nhất trong 3 đơn vị (thấp hơn `BAC` khoảng `13,8%`), phù hợp nếu chủ đầu tư chỉ ưu tiên cắt giảm chi phí ngắn hạn.
+  * **Điểm yếu & Rủi ro:** Không đạt ngưỡng điểm sàn kỹ thuật (`68 < 75`), đặc biệt thiếu giải pháp **Timeout cứng cho SymPy** và phương án xử lý **OOM trên GPU 16GB** (`R01`, `R03`). Nếu chọn NT-A chỉ vì giá rẻ, dự án đối mặt nguy cơ treo tiến trình kiểm thử, tràn VRAM phải huấn luyện lại nhiều lần và phát sinh chi phí khắc phục vượt xa phần chênh lệch `3.800.000 VNĐ` so với NT-C. Do không đạt kỹ thuật, giá `41.000.000 VNĐ` tuyệt đối không được đưa vào làm `G_min`.
+
+* **Nhà thầu NT-B (Điểm KT: `86/100` — Hạng 2 | Giá dự thầu: `46.500.000 VNĐ` | Tổng hợp: `93.24`):**
+  * **Điểm mạnh:** Hồ sơ kỹ thuật mạnh nhất nhóm (`86/100`), kinh nghiệm triển khai hệ thống AI/Web vững vàng, đáp ứng tốt các yêu cầu khắt khe về `SLA P1–P3` và kiểm soát lỗi mô hình.
+  * **Điểm yếu & Rủi ro:** Giá chào thầu cao hơn NT-C `1.700.000 VNĐ` (sát mức `BAC = 47.586.000 VNĐ`), làm giảm biên độ dự phòng tài chính của chủ đầu tư. Trong khi đó, các tiêu chí kỹ thuật vượt trội của NT-B nằm ngoài phạm vi tối thiểu của `v1.0`, dẫn đến hiệu quả chi phí thấp hơn (`93.24 < 94.00`).
+
+* **Nhà thầu NT-C (Điểm KT: `80/100` — Trúng thầu | Giá dự thầu: `44.800.000 VNĐ` | Tổng hợp: `94.00`):**
+  * **Điểm mạnh:** Cân bằng tốt nhất giữa năng lực kỹ thuật đạt chuẩn (`80 ≥ 75`) và chi phí cạnh tranh (giảm `5,85%` so với `BAC`, giữ vai trò `G_min` để tính điểm giá). Thắng thầu thuyết phục theo nguyên tắc *Best Value for Money* (hơn NT-B `+0,76` điểm tổng hợp) và đáp ứng đầy đủ cam kết `SLA P1–P3`, thanh toán theo 3 mốc `30/40/30`.
+  * **Điểm yếu & Rủi ro cần kiểm soát:** Điểm kỹ thuật ở mức khá (`80`, thấp hơn NT-B `6` điểm), do đó chủ đầu tư cần siết chặt nghiệm thu ở **Cổng 2** (kiểm thử tích hợp & timeout SymPy ≤ 5s) và giám sát chặt rủi ro trượt tiến độ trên đường găng thay vì chỉ dựa vào cam kết trên giấy.
+
+#### B. Tình huống giả lập xử lý vi phạm tiến độ hợp đồng (Cổng 2)
+
+Giả sử nhà thầu trúng thầu **NT-C** chậm bàn giao **Cổng 2** mất **`10 ngày`** so với mốc cam kết trong hợp đồng (không thuộc trường hợp bất khả kháng):
+
+1. **Xử lý phạt vi phạm (`Điều 301 Luật Thương mại 2005`):**
+   * Mức phạt áp dụng theo ngày chậm trên giá trị hợp đồng (`44.800.000 VNĐ`): **`10 × 44.800 VNĐ = 448.000 VNĐ`**.
+   * Số tiền này nằm hoàn toàn trong **trần phạt tối đa `8%` = `3.584.000 VNĐ`**, được khấu trừ trực tiếp vào đợt thanh toán tiếp theo (`40%` Cổng 2).
+2. **Ngưỡng kích hoạt đơn phương chấm dứt hợp đồng:**
+   * Nếu thời gian chậm **vượt `15 ngày`** trên đường găng (làm vỡ mốc bảo vệ/triển khai tổng thể) và NT-C không có phương án *Crashing / Fast Tracking* khả thi được chủ đầu tư chấp thuận, chủ đầu tư có quyền **đơn phương chấm dứt hợp đồng**, đồng thời **tịch thu bảo đảm thực hiện hợp đồng (`2.240.000 VNĐ` — tương đương `5%` giá trị hợp đồng)** để chuyển sang đàm phán với nhà thầu xếp hạng 2 (**NT-B**).
