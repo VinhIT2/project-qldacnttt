@@ -40,6 +40,10 @@
 | **`1.6`** | Báo cáo, Theo dõi & Nghiệm thu | `34.00` | `11.93%` | `5.676.927` | **`47.586.000`** |
 | **Tổng** | **6 Milestones (`1.1 → 1.6`)** | **`285.00`** | **`100.00%`** | **`47.586.000`** | — |
 
+> **Công thức & Quy tắc làm tròn phân bổ `PV`:**
+> - Công thức phân bổ theo tỷ trọng nỗ lực: `PV_i = (E_i / 285.00) × BAC` (với `BAC = 47.586.000 VNĐ`).
+> - Quy tắc làm tròn: Làm tròn đến hàng đơn vị `VNĐ` cho 5 mốc đầu (`1.1 → 1.5`), riêng mốc cuối `1.6` tính phần bù `PV_1.6 = BAC − ΣPV(1.1 → 1.5) = 5.676.927 VNĐ` (điều chỉnh `+1đ` so với `5.676.926,32`) để tổng `PV` lũy kế khớp chính xác `47.586.000 VNĐ`.
+
 ---
 
 ## 2. Bài Toán Quản Trị Giá Trị Thu Được (`EVM`) Tại Mốc Giả Lập `50%` Thời Gian
@@ -77,10 +81,29 @@ xychart-beta
 > *Ghi chú đọc biểu đồ:* Đường liền là **`PV` lũy kế** (`4,76 → 47,59 triệu VNĐ`). Cột tại **`W5 (50%)`** là **`EV = 21,89 triệu`** (thấp hơn `PV = 23,79 triệu` và **`AC = 23,50 triệu`** → vùng cảnh báo kép cần can thiệp).
 
 ### 2.3. Hai hành động điều chỉnh cụ thể
-1. **Khắc phục tiến độ (`SPI = 0.92`):** Áp dụng **Fast Tracking** cho gói `1.5.2` (chuẩn bị sẵn script đánh giá cho mốc Gốc & SFT trước khi RL `1.2.3` kết thúc, rút `-5 ngày`) và **Crashing** nhẹ bằng cách ghép cặp `HaThiMy-206` hỗ trợ `VinhIT2` chạy luân phiên 5 tài khoản Kaggle.
-2. **Kiểm soát chi phí (`CPI = 0.9315 → TCPI = 1.07`):** Kích hoạt quy tắc MoSCoW ưu tiên toàn bộ 12 gói **Must-Have**, tạm hoãn kích hoạt các hạng mục **Could-Have** (`1.3.3`, `1.4.4`) nếu hết tuần 7 `CPI` vẫn dưới `0.95` nhằm kéo `EAC` về sát `BAC` (`47.586.000 VNĐ`).
+1. **Khắc phục tiến độ (`SPI < 0.95` — tại `W5` là `0.92`):** Giao **`HuuLuan-Nguyen` + `HaThiMy-206` + `VinhIT2`** áp dụng **Fast Tracking** cho gói `1.5.2` (chuẩn bị sẵn script đánh giá cho mốc Gốc & SFT trước khi RL `1.2.3` kết thúc, rút `-5 ngày`) và **Crashing** nhẹ bằng cách ghép cặp `HaThiMy-206` hỗ trợ `VinhIT2` chạy luân phiên 5 tài khoản Kaggle. **Tác động dự kiến:** Kéo `SPI` từ `0.92` (`W5`) lên `>= 1.00` vào `W8` và giữ đúng mốc `2027-02-07`.
+2. **Kiểm soát chi phí (`CPI < 0.95` / `TCPI > 1.05` — tại `W5` là `CPI = 0.9315`, `TCPI = 1.07`):** Giao **`VinhIT2` + `Hoangde-v`** kích hoạt quy tắc MoSCoW ưu tiên toàn bộ 12 gói **Must-Have**, tạm hoãn kích hoạt các hạng mục **Could-Have** (`1.3.3`, `1.4.4`) nếu hết `W7` `CPI` vẫn dưới `0.95`. **Tác động dự kiến:** Đưa `CPI` phục hồi lên `>= 1.00` từ `W8` và kéo `EAC` về trong ngưỡng `BAC = 47.586.000 VNĐ`.
 
-*(Ghi chú phân công `F11` — **`HuuLuan-Nguyen` (`#38`)**: Tự viết bổ sung **Mục `2.4. Bảng Theo Dõi EVM Lũy Kế Theo Từng Tuần (`W1 → W10`) & Phân Tích Phục Hồi** ngay tại đây rồi commit bằng tài khoản cá nhân kèm `Closes #38`.)*
+### 2.4. Bảng Theo Dõi EVM Lũy Kế Theo Từng Tuần (`W1 → W10`) & Phân Tích Phục Hồi
+
+> **Lưu ý minh bạch:** Toàn bộ số liệu từ `W1 → W10` dưới đây là **kịch bản mô phỏng** phục vụ kiểm soát tiến độ – chi phí cho đồ án `CSE392` (trong đó `PV` tuyến tính `10% BAC/tuần` và `W5` khớp đúng mốc kiểm tra `50%` ở Mục `2.1`).
+
+| Tuần | % Kế hoạch | `PV` lũy kế (VNĐ) | `EV` lũy kế (VNĐ) | `AC` lũy kế (VNĐ) | `SV = EV - PV` | `CV = EV - AC` | `SPI` | `CPI` | Diễn biến kịch bản |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`W1`** | `10%` | `4.758.600` | `4.758.600` | `4.758.600` | `0` | `0` | `1.00` | `1.00` | Khởi động đúng kế hoạch (`1.1.1–1.1.3`) |
+| **`W2`** | `20%` | `9.517.200` | `9.517.200` | `9.517.200` | `0` | `0` | `1.00` | `1.00` | Chuẩn hóa dữ liệu & SymPy ổn định |
+| **`W3`** | `30%` | `14.275.800` | `13.799.940` | `14.275.800` | `-475.860` | `-475.860` | `0.97` | `0.97` | Bắt đầu chậm nhẹ do lọc trùng LaTeX (`1.2.1`) |
+| **`W4`** | `40%` | `19.034.400` | `17.606.820` | `19.000.000` | `-1.427.580` | `-1.393.180` | `0.93` | `0.93` | Cold-start SFT (`1.2.2`) gặp lỗi OOM VRAM |
+| **`W5`** | **`50%`** | **`23.793.000`** | **`21.889.560`** | **`23.500.000`** | **`-1.903.440`** | **`-1.610.440`** | **`0.92`** | **`0.93`** | **Mốc kiểm tra `50%`** — kích hoạt 2 hành động |
+| **`W6`** | `60%` | `28.551.600` | `27.124.020` | `28.400.000` | `-1.427.580` | `-1.275.980` | `0.95` | `0.96` | Ghép cặp GRPO & chuẩn bị script eval (`1.5.2`) |
+| **`W7`** | `70%` | `33.310.200` | `32.834.340` | `33.400.000` | `-475.860` | `-565.660` | `0.99` | `0.98` | Fast Tracking phát huy tác dụng, gần kịp `PV` |
+| **`W8`** | `80%` | `38.068.800` | `38.068.800` | `38.200.000` | `0` | `-131.200` | `1.00` | `1.00` | Khớp lại tiến độ `PV`; chi phí sát kế hoạch |
+| **`W9`** | `90%` | `42.827.400` | `42.827.400` | `42.800.000` | `0` | `+27.400` | `1.00` | `1.00` | Hoàn tất tích hợp & đối chứng (`Cổng 3`) |
+| **`W10`** | **`100%`** | **`47.586.000`** | **`47.586.000`** | **`47.426.000`** | **`0`** | **`+160.000`** | **`1.00`** | **`1.00`** | **Nghiệm thu đúng hạn, trong ngưỡng `BAC`** |
+
+**Nhận xét xu hướng (`W1 → W10`):**
+- **Giai đoạn suy giảm (`W3 → W5`):** `SPI` giảm từ `1.00` xuống `0.92` và `CPI` xuống `0.93` (`0.9315`) do lỗi OOM khi chạy SFT `1.2.2` làm phát sinh giờ debug và chậm tiến độ `4%` so với `PV`.
+- **Giai đoạn phục hồi (`W6 → W10`):** Sau khi kích hoạt đồng thời Fast Tracking `1.5.2`, Crashing `1.2.3` và kiểm soát phạm vi `Could-Have` tại `W5`, cả `SPI` và `CPI` tăng đều qua từng tuần, đưa tiến độ về đúng `100%` tại `W8` và hoàn thành dự án với `AC = 47.426.000 VNĐ <= BAC` (tiết kiệm `160.000 VNĐ` chi phí thuê GPU dự phòng).
 
 ---
 
