@@ -46,7 +46,7 @@ Trong các bảng `Plan vs Actual`, `Actual` được dùng cho trạng thái qu
 
 | STT | Họ tên | MSV | Lớp | GitHub | Vai trò chính |
 | :-: | :--- | :---: | :---: | :--- | :--- |
-| 1 | **Bùi Quang Vinh** | `2451160856` | `66HTTT2` | `VinhIT2` | **PM / AI RL Lead** |
+| 1 | **Bùi Quang Vinh** | `2451160852` | `66HTTT2` | `VinhIT2` | **PM / AI RL Lead** |
 | 2 | **Nguyễn Huy Hoàng** | `2451160781` | `66HTTT2` | `Hoangde-v` | **Hạ tầng / Frontend (Dev)** |
 | 3 | **Nguyễn Hữu Luân** | `2451160808` | `66HTTT2` | `HuuLuan-Nguyen` | **BA / Data & Đánh giá** |
 | 4 | **Hà Thị My** | `2451160812` | `66HTTT2` | `HaThiMy-206` | **AI SFT & Theo dõi tiến độ** |
